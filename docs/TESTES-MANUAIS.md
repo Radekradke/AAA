@@ -810,7 +810,13 @@ Removido. Os vídeos de fundo (menu, Entrar, Forja, raças) e a opção "Vídeos
    - **Palavras Cortantes** (reação) rola e gasta o dado.
    - **Habilidade Incomparável** (14º) soma ao último teste.
 9. Colégio da Bravura: Dar Inspiração explica dano/CA; Ataque Extra no 6º.
-10. Relatórios: `docs/auditoria/clerigo.md` e `docs/auditoria/bardo.md`.
+10. Colégio do Glamour: **Manto de Inspiração** gasta o dado e oferece "Em mim"; **Atuação Fascinante**, **Manto de Majestade** (6º, liga a concentração) e **Majestade Inquebrável** (14º) gastam o uso.
+11. Colégio das Espadas: Cimitarra e armadura média sem aviso de proficiência; Estilo de Luta (Duelo ou Duas Armas) em Escolhas; no dano da arma, **Floreio** Defensivo/Cortante/Móvel rola o dado, soma e gasta 1 Inspiração (14º: opção de 1d6 sem gastar); Ataque Extra no 6º.
+12. Colégio dos Sussurros: no dano da arma, **Lâminas Psíquicas** soma 2d6 psíquico (3d6 no 5º) e gasta 1 Inspiração, 1× por turno; painel com Palavras de Terror, Manto de Sussurros (6º) e Saber das Sombras (14º).
+13. Colégio da Criação: Dar Inspiração explica a Partícula; **Atuação da Criação** e **Atuação Animadora** (6º) gastam o uso e, sem uso, um espaço de 2º/3º.
+14. Colégio da Eloquência: Persuasão com d20 baixo mostra "Língua de Prata (d20 3 → 10)"; **Palavras Perturbadoras** rola o dado; Fala Universal (6º) e Inspiração Contagiante (14º).
+15. Colégio dos Espíritos: orientação na aba Magias; **Contos do Além** rola, guarda o conto e "Contar" rola o efeito com a CD; no 14º, escolhe entre dois contos; descanso curto apaga o conto.
+16. Relatórios: `docs/auditoria/clerigo.md` e `docs/auditoria/bardo.md`.
 
 ## 82. Patrulheiro: auditoria do 1 ao 20
 

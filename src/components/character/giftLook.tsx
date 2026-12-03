@@ -111,6 +111,7 @@ const SUBCLASS_ICON: Readonly<Record<string, string>> = {
   life: 'gift-heart', light: 'gift-sun', war: 'swords', knowledge: 'spark',
   nature: 'tree-face', tempest: 'gift-bolt', trickery: 'gift-mask',
   berserker: 'sword', totem: 'bear-head', lore: 'quill', valor: 'banner',
+  glamour: 'fairy', swords: 'swords', whispers: 'bat', creation: 'crystal-growth', eloquence: 'inspiration', spirits: 'ghost',
   land: 'stone-pile', moon: 'wolf-head', champion: 'banner', battlemaster: 'swords', eldritch: 'spark',
   openhand: 'class-monk', shadow: 'bat', elements: 'tornado',
   devotion: 'gift-sun', ancients: 'tree-face', vengeance: 'sword',

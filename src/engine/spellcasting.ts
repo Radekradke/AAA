@@ -473,6 +473,8 @@ export function grantedSpellsForClass(char: Character, classId: string): Granted
   else if (sub.classId === 'paladin') table = OATH_SPELLS[sub.id];
   else if (sub.id === 'land') table = LAND_SPELLS[char.choices?.['druid.land']?.[0] ?? ''];
   if (sub.id === 'light') out.push({ id: 'sp-luz', source: sub.label });
+  // Colégio dos Espíritos (3º): Sussurros Orientadores — orientação como truque de bardo (alcance 18 m)
+  if (sub.id === 'spirits' && lv >= 3) out.push({ id: 'sp-orientacao', source: sub.label });
   for (const [need, ids] of Object.entries(table ?? {})) {
     if (lv >= Number(need)) for (const id of ids) if (!out.some((g) => g.id === id)) out.push({ id, source: sub.label });
   }

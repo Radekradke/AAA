@@ -62,6 +62,8 @@ export const DRAGON_EN: Record<string, string> = {
 export const SUBCLASS_EN: Record<string, string> = Object.fromEntries(
   ([
     ['Path of the Berserker', 'berserker'], ['Path of the Totem Warrior', 'totem'], ['College of Lore', 'lore'], ['College of Valor', 'valor'],
+    ['College of Glamour', 'glamour'], ['College of Swords', 'swords'], ['College of Whispers', 'whispers'],
+    ['College of Creation', 'creation'], ['College of Eloquence', 'eloquence'], ['College of Spirits', 'spirits'],
     ['Life Domain', 'life'], ['Light Domain', 'light'], ['War Domain', 'war'], ['Knowledge Domain', 'knowledge'], ['Nature Domain', 'nature'],
     ['Tempest Domain', 'tempest'], ['Trickery Domain', 'trickery'], ['Circle of the Land', 'land'], ['Circle of the Moon', 'moon'],
     ['Champion', 'champion'], ['Battle Master', 'battlemaster'], ['Eldritch Knight', 'eldritch'], ['Way of the Open Hand', 'openhand'],

@@ -85,7 +85,7 @@ export const FEATURE_INFO: Record<string, string> = {
   'Inspiração de Bardo': 'Ação bônus: uma criatura a 18 m que ouve você ganha um dado (d6 → d8 no 5º → d10 no 10º → d12 no 15º) para somar a um teste, ataque ou salvaguarda nos próximos 10 min. Usos = CAR (mín. 1).',
   'Pau pra Toda Obra': 'Soma metade da proficiência (arredondada para baixo) em testes de atributo sem proficiência — iniciativa inclusive. Já aplicado.',
   'Canção de Descanso': 'Num descanso curto, aliados que gastarem Dados de Vida recuperam PV extras: d6, d8 (9º), d10 (13º), d12 (17º).',
-  'Colégio de Bardo': 'Colégio do Conhecimento ou da Bravura. Dá características nos níveis 3, 6 e 14.',
+  'Colégio de Bardo': 'Um dos 8 colégios: Conhecimento, Bravura (Livro do Jogador), Glamour, Espadas, Sussurros (Xanathar), Criação, Eloquência (Tasha) ou Espíritos (Van Richten). Dá características nos níveis 3, 6 e 14.',
   'Especialização': 'Dobra a proficiência em perícias escolhidas (ou Ferramentas de Ladrão para o Ladino). Marque na aba Ficha → Perícias.',
   'Fonte de Inspiração': 'A Inspiração de Bardo passa a voltar no descanso curto ou longo.',
   'Contra-encanto': 'Ação: música que dura até o fim do seu próximo turno; você e aliados a 9 m têm vantagem em salvaguardas contra amedrontar e encantar.',
@@ -99,6 +99,39 @@ export const FEATURE_INFO: Record<string, string> = {
   'Proficiências Marciais': 'Proficiência com armadura média, escudos e armas marciais.',
   'Inspiração de Combate': 'Quem tem sua Inspiração também pode somar o dado ao dano de uma arma ou, como reação, à CA contra um ataque.',
   'Magia de Batalha': 'Ao usar a ação para conjurar uma magia de bardo, pode fazer um ataque com arma como ação bônus.',
+  // Colégio do Glamour (Xanathar)
+  'Manto de Inspiração': 'Ação bônus: gaste uma Inspiração; até CAR criaturas a 18 m ganham PV temporários (5, 8 no 5º, 11 no 10º, 14 no 15º) e podem usar a reação para andar sem provocar ataques de oportunidade.',
+  'Atuação Fascinante': 'Depois de 1 minuto de atuação, até CAR humanoides a 18 m fazem salvaguarda de SAB ou ficam enfeitiçados por 1 hora. Volta no descanso curto ou longo.',
+  'Manto de Majestade': 'Ação bônus: conjura comando sem espaço e, por 1 minuto (concentração), de novo como ação bônus a cada turno. Quem está enfeitiçado por você falha. 1× por descanso longo.',
+  'Majestade Inquebrável': 'Ação bônus, 1 minuto: quem for te atacar faz salvaguarda de CAR ou escolhe outro alvo; se passar, tem desvantagem contra suas magias no seu próximo turno. Volta no descanso curto ou longo.',
+  // Colégio das Espadas (Xanathar)
+  'Proficiências de Lâmina': 'Proficiência com armadura média e cimitarra. Uma arma corpo a corpo com que você é proficiente serve de foco de conjuração.',
+  'Estilo de Luta (Colégio das Espadas)': 'Duelo ou Combate com Duas Armas — escolha em "Escolhas"; o dano já vem calculado.',
+  'Floreio de Lâmina': 'Na ação Atacar, +3 m de deslocamento. Ao acertar com arma (1× por turno), gaste uma Inspiração: soma o dado ao dano e escolhe Defensivo (+CA), Cortante (dano em quem está a 1,5 m) ou Móvel (empurra). Escolha no dano da arma.',
+  'Floreio do Mestre': 'Ao usar o Floreio de Lâmina, pode rolar 1d6 em vez de gastar uma Inspiração.',
+  // Colégio dos Sussurros (Xanathar)
+  'Lâminas Psíquicas': 'Ao acertar com arma, gaste uma Inspiração para somar dano psíquico: 2d6 (3d6 no 5º, 5d6 no 10º, 8d6 no 15º). 1× por turno, no seu turno. Escolha no dano da arma.',
+  'Palavras de Terror': 'Depois de 1 minuto conversando a sós, a criatura faz salvaguarda de SAB ou fica amedrontada por 1 hora. Volta no descanso curto ou longo.',
+  'Manto de Sussurros': 'Reação quando um humanoide morre a 9 m: guarda a sombra dele e pode assumir a aparência dele por 1 hora (Enganação +5 para se passar por ele). Volta no descanso curto ou longo.',
+  'Saber das Sombras': 'Ação: uma criatura a 9 m faz salvaguarda de SAB ou fica enfeitiçada por 8 horas, temendo que você conte o segredo dela. 1× por descanso longo.',
+  // Colégio da Criação (Tasha)
+  'Partícula de Potencial': 'Quem recebe sua Inspiração ganha uma partícula: no teste, rola o dado 2× e fica com o maior; no ataque que acerta, explosão trovejante (salvaguarda de CON); na salvaguarda, PV temporários = dado + CAR.',
+  'Atuação da Criação': 'Ação: cria um objeto não mágico de até 20 × nível de bardo po (Médio; Grande no 6º, Enorme no 14º) que dura horas = proficiência. 1× por descanso longo ou gastando um espaço de 2º+.',
+  'Atuação Animadora': 'Ação: anima um objeto Grande ou menor como Item Dançante por 1 hora (CA 16, PV 10 + 5 × nível). 1× por descanso longo ou gastando um espaço de 3º+.',
+  'Crescendo Criativo': 'A Atuação da Criação faz vários objetos de uma vez (CAR, mínimo 2): um no tamanho máximo, os outros Pequenos ou menores. Acaba o limite de valor em po.',
+  // Colégio da Eloquência (Tasha)
+  'Língua de Prata': 'Em Persuasão e Enganação, um d20 de 9 ou menos conta como 10. A ficha aplica sozinha.',
+  'Palavras Perturbadoras': 'Ação bônus: gaste uma Inspiração e role o dado; uma criatura a 18 m subtrai o número da próxima salvaguarda antes do início do seu próximo turno.',
+  'Inspiração Infalível': 'Se a jogada com sua Inspiração falhar mesmo com o dado, a criatura continua com ele.',
+  'Fala Universal': 'Ação: até CAR criaturas a 18 m entendem você por 1 hora, em qualquer idioma. 1× por descanso longo ou gastando qualquer espaço.',
+  'Inspiração Contagiante': 'Reação: quando alguém tem sucesso com sua Inspiração, dá uma Inspiração a outra criatura sem gastar a sua. CAR vezes por descanso longo.',
+  // Colégio dos Espíritos (Van Richten)
+  'Sussurros Orientadores': 'Aprende o truque orientação (conta como de bardo), com alcance de 18 m.',
+  'Foco Espiritual': 'Vela, bola de cristal, crânio, instrumento de cordas ou varinha entalhada servem de foco de conjuração.',
+  'Foco Espiritual (+1d6)': 'Magia de bardo que cause dano ou cure, conjurada pelo Foco Espiritual: +1d6 numa das rolagens.',
+  'Contos do Além': 'Ação bônus: gaste uma Inspiração e role o dado na tabela de contos; guarde o conto (um por vez, some no descanso) e conte-o com uma ação a uma criatura a 9 m (pode ser você).',
+  'Sessão Espiritual': 'Ritual de 1 hora com até 5 criaturas: aprende uma magia de adivinhação ou necromancia de círculo até o número de participantes, até o próximo descanso longo. 1× por descanso longo.',
+  'Conexão Mística': 'Nos Contos do Além, rola duas vezes e escolhe; se os dois derem igual, escolhe qualquer conto da tabela.',
 
   /* ---------- Clérigo ---------- */
   'Domínio Divino': 'Domínio da Vida, da Luz ou da Guerra. Dá magias de domínio e características nos níveis 1, 2, 6, 8 e 17.',

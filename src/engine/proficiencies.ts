@@ -68,6 +68,8 @@ const MULTICLASS_PROFS: Record<string, ProfGrant> = {
 
 const SUBCLASS_PROFS: Record<string, ProfGrant> = {
   valor: { armor: ['média', 'escudo'], weaponTypes: MARTIAL },
+  // Colégio das Espadas (XGE): armadura média e cimitarra
+  swords: { armor: ['média'], weapons: ['w-scimitar'] },
   life: { armor: ['pesada'] },
   nature: { armor: ['pesada'] },
   tempest: { armor: ['pesada'], weaponTypes: MARTIAL },

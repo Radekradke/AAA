@@ -2,6 +2,8 @@ import type { Subclass } from '@/types/dnd';
 
 /**
  * Subclasses do PHB 2014 (nomes e resumos em português, sem texto oficial).
+ * Exceção: o Bardo tem os 8 colégios de 2014 — PHB, Xanathar (XGE),
+ * Caldeirão de Tasha (TCE) e Van Richten (VRGR); `source` marca os de fora do PHB.
  * `features`: nível de classe → características daquela subclasse.
  */
 export const SUBCLASSES: Subclass[] = [
@@ -11,6 +13,15 @@ export const SUBCLASSES: Subclass[] = [
   // Bardo
   { id: 'lore', classId: 'bard', label: 'Colégio do Conhecimento', desc: 'Segredos e verdades cortantes.', features: { 3: ['Proficiências Adicionais', 'Palavras Cortantes'], 6: ['Segredos Mágicos Adicionais'], 14: ['Habilidade Incomparável'] } },
   { id: 'valor', classId: 'bard', label: 'Colégio da Bravura', desc: 'Cantos que inspiram heróis em batalha.', features: { 3: ['Proficiências Marciais', 'Inspiração de Combate'], 6: ['Ataque Extra'], 14: ['Magia de Batalha'] }, bonuses: { proficiencies: ['Armadura média', 'Escudos', 'Armas marciais'] } },
+  // Xanathar (XGE)
+  { id: 'glamour', classId: 'bard', label: 'Colégio do Glamour', desc: 'Encanto feérico que enfeitiça plateias e campos de batalha.', source: 'XGE', features: { 3: ['Manto de Inspiração', 'Atuação Fascinante'], 6: ['Manto de Majestade'], 14: ['Majestade Inquebrável'] } },
+  { id: 'swords', classId: 'bard', label: 'Colégio das Espadas', desc: 'Lâminas que dançam: o bardo duelista e malabarista.', source: 'XGE', features: { 3: ['Proficiências de Lâmina', 'Estilo de Luta (Colégio das Espadas)', 'Floreio de Lâmina'], 6: ['Ataque Extra'], 14: ['Floreio do Mestre'] }, bonuses: { proficiencies: ['Armadura média', 'Cimitarra'] } },
+  { id: 'whispers', classId: 'bard', label: 'Colégio dos Sussurros', desc: 'Segredos, medo e lâminas psíquicas.', source: 'XGE', features: { 3: ['Lâminas Psíquicas', 'Palavras de Terror'], 6: ['Manto de Sussurros'], 14: ['Saber das Sombras'] } },
+  // Caldeirão de Tasha (TCE)
+  { id: 'creation', classId: 'bard', label: 'Colégio da Criação', desc: 'A Canção da Criação dá forma às coisas.', source: 'TCE', features: { 3: ['Partícula de Potencial', 'Atuação da Criação'], 6: ['Atuação Animadora'], 14: ['Crescendo Criativo'] } },
+  { id: 'eloquence', classId: 'bard', label: 'Colégio da Eloquência', desc: 'Retórica afiada que convence e desarma.', source: 'TCE', features: { 3: ['Língua de Prata', 'Palavras Perturbadoras'], 6: ['Inspiração Infalível', 'Fala Universal'], 14: ['Inspiração Contagiante'] } },
+  // Van Richten (VRGR)
+  { id: 'spirits', classId: 'bard', label: 'Colégio dos Espíritos', desc: 'Histórias contadas pelos mortos.', source: 'VRGR', features: { 3: ['Sussurros Orientadores', 'Foco Espiritual', 'Contos do Além'], 6: ['Sessão Espiritual', 'Foco Espiritual (+1d6)'], 14: ['Conexão Mística'] } },
   // Clérigo
   { id: 'life', classId: 'cleric', label: 'Domínio da Vida', desc: 'Curandeiro supremo da fé.', features: { 1: ['Magias de Domínio', 'Discípulo da Vida', 'Proficiência com armadura pesada'], 3: ['Magias de Domínio (+2)'], 5: ['Magias de Domínio (+2)'], 7: ['Magias de Domínio (+2)'], 9: ['Magias de Domínio (+2)'], 2: ['Canalizar: Preservar a Vida'], 6: ['Curandeiro Abençoado'], 8: ['Golpe Divino'], 17: ['Cura Suprema'] }, bonuses: { proficiencies: ['Armadura pesada'] } },
   { id: 'light', classId: 'cleric', label: 'Domínio da Luz', desc: 'Chama sagrada que queima a escuridão.', features: { 1: ['Magias de Domínio', 'Truque Luz', 'Labareda Protetora'], 3: ['Magias de Domínio (+2)'], 5: ['Magias de Domínio (+2)'], 7: ['Magias de Domínio (+2)'], 9: ['Magias de Domínio (+2)'], 2: ['Canalizar: Radiância da Alvorada'], 6: ['Labareda Aprimorada'], 8: ['Conjuração Potente'], 17: ['Coroa de Luz'] } },

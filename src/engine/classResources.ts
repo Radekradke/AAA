@@ -52,6 +52,21 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       const die = lv >= 15 ? 'd12' : lv >= 10 ? 'd10' : lv >= 5 ? 'd8' : 'd6';
       // usos = modificador de Carisma (mín. 1); Fonte de Inspiração (5º) recupera no descanso curto
       add({ id: 'inspiration', label: 'Inspiração de Bardo', desc: `Um aliado soma 1${die} a um teste, ataque ou salvaguarda`, recharge: lv >= 5 ? 'short' : 'long', max: Math.max(1, m.cha), die });
+      const cha1 = Math.max(1, m.cha);
+      if (lv >= 3) {
+        // Colégios do Xanathar, do Tasha e do Van Richten: usos por descanso
+        if (subclassId === 'glamour') add({ id: 'enthralling', label: 'Atuação Fascinante', desc: `1 minuto de atuação: até ${cha1} humanoide(s) a 18 m fazem salvaguarda de SAB ou ficam enfeitiçados por 1 hora`, recharge: 'short', max: 1 });
+        if (subclassId === 'glamour' && lv >= 6) add({ id: 'majesty', label: 'Manto de Majestade', desc: 'Ação bônus: conjura comando sem espaço e, por 1 minuto (concentração), de novo como ação bônus a cada turno', recharge: 'long', max: 1 });
+        if (subclassId === 'glamour' && lv >= 14) add({ id: 'unbreakable', label: 'Majestade Inquebrável', desc: 'Ação bônus, 1 minuto: quem for te atacar faz salvaguarda de CAR ou escolhe outro alvo', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers') add({ id: 'wordsTerror', label: 'Palavras de Terror', desc: 'Depois de 1 minuto de conversa a sós: salvaguarda de SAB ou o alvo fica amedrontado por 1 hora', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers' && lv >= 6) add({ id: 'mantleWhispers', label: 'Manto de Sussurros', desc: 'Reação quando um humanoide morre a 9 m: guarda a sombra dele e pode assumir a aparência dele por 1 hora', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers' && lv >= 14) add({ id: 'shadowLore', label: 'Saber das Sombras', desc: 'Ação: uma criatura a 9 m faz salvaguarda de SAB ou fica enfeitiçada por 8 horas, temendo que você revele o segredo dela', recharge: 'long', max: 1 });
+        if (subclassId === 'creation') add({ id: 'creationPerf', label: 'Atuação da Criação', desc: `Ação: cria um objeto não mágico de até ${20 * lv} po (ou gaste um espaço de 2º círculo ou maior)`, recharge: 'long', max: 1 });
+        if (subclassId === 'creation' && lv >= 6) add({ id: 'animatingPerf', label: 'Atuação Animadora', desc: 'Ação: anima um objeto Grande ou menor como Item Dançante por 1 hora (ou gaste um espaço de 3º círculo ou maior)', recharge: 'long', max: 1 });
+        if (subclassId === 'eloquence' && lv >= 6) add({ id: 'universalSpeech', label: 'Fala Universal', desc: `Ação: até ${cha1} criatura(s) a 18 m entendem você por 1 hora (ou gaste qualquer espaço de magia)`, recharge: 'long', max: 1 });
+        if (subclassId === 'eloquence' && lv >= 14) add({ id: 'infectious', label: 'Inspiração Contagiante', desc: 'Reação: quando alguém tem sucesso com sua Inspiração, dá uma Inspiração a outra criatura sem gastar a sua', recharge: 'long', max: cha1 });
+        if (subclassId === 'spirits' && lv >= 6) add({ id: 'spiritSession', label: 'Sessão Espiritual', desc: 'Ritual de 1 hora com até 5 criaturas: aprende uma magia de adivinhação ou necromancia até o próximo descanso longo', recharge: 'long', max: 1 });
+      }
       break;
     }
     case 'cleric': {

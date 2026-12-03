@@ -148,7 +148,7 @@ Leal e Bom, Neutro e Bom, Caótico e Bom, Leal e Neutro, Neutro, Caótico e Neut
 ### Bardo
 - Dado de vida d8 · atributo principal CAR · resistências DES e CAR
 - Perícias: escolha **3** entre quaisquer
-- Subclasse no nível 3: Colégio do Conhecimento, Colégio da Bravura
+- Subclasse no nível 3: Colégio do Conhecimento, Colégio da Bravura, Colégio do Glamour, Colégio das Espadas, Colégio dos Sussurros, Colégio da Criação, Colégio da Eloquência, Colégio dos Espíritos
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 2 truques no nível 1 (3 no 4, 4 no 10); conhece **4 no nível 1, 5 no nível 2, 6 no nível 3, 8 no nível 5, 14 no nível 10**
 

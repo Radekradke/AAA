@@ -4,6 +4,13 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+### Adicionado
+- **Bardo com os 8 colégios de 2014:** além de Conhecimento e Bravura, Glamour, Espadas e Sussurros (Xanathar), Criação e Eloquência (Tasha) e Espíritos (Van Richten).
+  - **No dano da arma:** Floreio de Lâmina (Espadas, com Floreio do Mestre) e Lâminas Psíquicas (Sussurros) gastam a Inspiração e somam sozinhos.
+  - **No painel do Bardo:** Manto de Inspiração, Majestade, Palavras de Terror, Atuação da Criação e Animadora, Palavras Perturbadoras, Contos do Além e os demais, com CD e usos por descanso.
+  - **Automático:** Língua de Prata (d20 mínimo 10), orientação dos Espíritos, armadura média e cimitarra das Espadas, Ataque Extra no 6º.
+  - **Auditoria:** `docs/auditoria/bardo.md`.
+
 ### Mudado
 - **Temas em teste:** o app oferece 4 temas, Véu Astral, Corte Carmesim, Eclipse e Guilda Rubra.
   - **Escondidos:** Noite Arcana, Forja Dourada, Bosque Élfico e Ouro Velho continuam no código, mas não aparecem no seletor, no alternador nem na impressão. O CSS deles não é baixado.

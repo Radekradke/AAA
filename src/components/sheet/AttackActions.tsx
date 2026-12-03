@@ -10,6 +10,8 @@ import { damageExpr } from '@/engine/combat';
 import { modStr } from '@/engine/dice';
 import { hasMark, rollWeaponDamage, smiteDice, weaponExtras } from '@/engine/damageExtras';
 import type { ExtrasChoice, MarkId } from '@/engine/damageExtras';
+import { BLADE_FLOURISHES } from '@/engine/bard';
+import type { FlourishId } from '@/engine/bard';
 import { LoreTooltip } from '@/components/ui/LoreTooltip';
 import { calcLore } from '@/lib/lore';
 import { attacksPerAction } from '@/engine/extraAttack';
@@ -67,13 +69,16 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
   const [stun, setStun] = useState(false);
   // Golpe poderoso: −5 no ataque escolhido ANTES de rolar; o +10 vai junto para o dano
   const [power, setPower] = useState(false);
+  // Bardo das Espadas: qual Floreio de Lâmina (o número é rolado ao confirmar o dano)
+  const [flourish, setFlourish] = useState<{ id: FlourishId; free: boolean } | null>(null);
   const hasOptions =
-    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk;
+    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish;
 
   const openDamage = (crit: boolean, powered = false) => {
     // Furtivo já ligado por padrão quando ainda não foi usado neste turno
     setChoice({ crit, sneak: !!avail.sneak && !avail.sneak.used, divineStrike: !!avail.divineStrike && !avail.divineStrike.used, lifedrinker: !!avail.lifedrinker, power: powered });
     setStun(false);
+    setFlourish(null);
     setStage({ kind: 'damage' });
   };
 
@@ -121,9 +126,26 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
     setStage((st) => (st?.kind === 'attack' ? { ...st, shot: undefined } : st));
   };
 
-  const rollIt = async (c: ExtrasChoice) => {
+  const rollIt = async (c0: ExtrasChoice) => {
+    let c = c0;
+    // Floreio de Lâmina: rola o dado de Inspiração (ou o d6 do Floreio do Mestre) antes do dano
+    const fl = avail.flourish && !avail.flourish.used && flourish ? BLADE_FLOURISHES.find((f) => f.id === flourish.id) : undefined;
+    if (fl && avail.flourish) {
+      const free = flourish!.free && avail.flourish.master;
+      if (!free && avail.flourish.left <= 0) return void toast('Sem Inspiração de Bardo para o Floreio.', { tone: 'danger' });
+      const r = await rollDice(free ? 6 : avail.flourish.die, { label: fl.label });
+      if (!r) return;
+      c = { ...c, flourish: { id: fl.id, label: fl.label, value: r.total, free } };
+    }
     // o dano sai antes de gastar Ataque Furtivo, espaço do Destruir etc.: desistiu, nada se gasta
     if (!(await rollWith(() => rollWeaponDamage(char, atk, avail, c)))) return;
+    const spentInsp = (avail.psychicBlades && c.psychicBlades && !avail.psychicBlades.used && avail.psychicBlades.left > 0 ? 1 : 0) + (c.flourish && !c.flourish.free ? 1 : 0);
+    if (spentInsp) store.setResource(char.id, 'inspiration', Math.max(0, (avail.psychicBlades?.left ?? avail.flourish?.left ?? 0) - spentInsp));
+    if (spentInsp && avail.psychicBlades && c.psychicBlades) store.markTurn(char.id, 'psychicBlades');
+    if (c.flourish && fl) {
+      store.markTurn(char.id, 'flourish');
+      toast(`${fl.label}${c.flourish.free ? ' (Floreio do Mestre, d6)' : ''}: +${c.flourish.value} no dano; ${fl.effect(c.flourish.value)}.`, { tone: 'info' });
+    }
     if (avail.sneak && c.sneak && !avail.sneak.used) store.useSneakAttack(char.id);
     if (avail.divineStrike && c.divineStrike && !avail.divineStrike.used) store.useDivineStrike(char.id);
     if (avail.colossus && c.colossus && !avail.colossus.used) store.markTurn(char.id, 'colossus');
@@ -323,6 +345,38 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
                   }),
                 )}
               </span>
+            </span>
+          )}
+
+          {avail.psychicBlades && (
+            <span className="fv-atk-group">
+              {chip(!!choice.psychicBlades && !avail.psychicBlades.used && avail.psychicBlades.left > 0, `Lâminas Psíquicas +${avail.psychicBlades.dice}d6 psíquico`, () => setChoice((c) => ({ ...c, psychicBlades: !c.psychicBlades })), {
+                disabled: avail.psychicBlades.used || avail.psychicBlades.left <= 0,
+                title: 'Colégio dos Sussurros: ao acertar com arma, gaste 1 Inspiração de Bardo para somar dano psíquico. Uma vez por turno.',
+              })}
+              <small>{avail.psychicBlades.used ? 'já usado neste turno' : avail.psychicBlades.left <= 0 ? 'sem Inspiração' : `gasta 1 Inspiração (${avail.psychicBlades.left}) · 1× por turno`}</small>
+            </span>
+          )}
+
+          {avail.flourish && (
+            <span className="fv-atk-group">
+              <small>
+                Floreio de Lâmina · {avail.flourish.used ? 'já usado neste turno' : `1× por turno · gasta 1 Inspiração (1d${avail.flourish.die}) · ${avail.flourish.left} sobrando`}
+              </small>
+              <span className="fv-atk-chips">
+                {chip(!flourish, 'Nenhum', () => setFlourish(null))}
+                {BLADE_FLOURISHES.map((f) =>
+                  chip(flourish?.id === f.id, f.label, () => setFlourish((cur) => (cur?.id === f.id ? null : { id: f.id, free: avail.flourish!.master && avail.flourish!.left <= 0 })), {
+                    disabled: avail.flourish!.used || (!avail.flourish!.master && avail.flourish!.left <= 0),
+                    title: `Soma o número rolado ao dano; ${f.desc}. Ao usar a ação Atacar, seu deslocamento também sobe 3 m neste turno.`,
+                  }),
+                )}
+              </span>
+              {avail.flourish.master &&
+                !!flourish &&
+                chip(flourish.free, 'Floreio do Mestre: rolar 1d6 sem gastar Inspiração', () => setFlourish((cur) => (cur ? { ...cur, free: !cur.free } : cur)), {
+                  disabled: avail.flourish.left <= 0,
+                })}
             </span>
           )}
 

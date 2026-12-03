@@ -11,6 +11,7 @@ import { effectiveAbilities } from './levelUp';
  *   que você vê — some se estiver cego, surdo ou incapacitado.
  * · Força Indomável (Bárbaro 18º): teste de FOR nunca abaixo do valor de FOR.
  * · Talento Confiável (Ladino 11º): em teste com proficiência, d20 de 9 ou menos conta como 10.
+ * · Língua de Prata (Bardo da Eloquência 3º): o mesmo em Persuasão e Enganação, com ou sem proficiência.
  * · Esquivar (Defesa Paciente): vantagem em salvaguardas de DES até o seu próximo turno.
  * · Furtividade Suprema (Ladrão 9º): vantagem em Furtividade se andou no máximo metade do deslocamento.
  */
@@ -49,6 +50,8 @@ export function rollRule(char: Character, kind: 'check' | 'save', ability: Abili
     sources.push('Furtividade Suprema');
   }
   const floor = kind === 'check' && ability === 'str' && barb >= 18 ? { value: effectiveAbilities(char).str, source: 'Força Indomável' } : undefined;
-  const d20Min = kind === 'check' && ctx.proficient && rogue >= 11 ? { value: 10, source: 'Talento Confiável' } : undefined;
+  // Língua de Prata (Colégio da Eloquência 3º): Persuasão e Enganação nunca abaixo de 10 no d20
+  const silver = kind === 'check' && (ctx.skill === 'persuasion' || ctx.skill === 'deception') && subclassOf(char, 'bard') === 'eloquence' && levelIn(char, 'bard') >= 3;
+  const d20Min = kind === 'check' && ctx.proficient && rogue >= 11 ? { value: 10, source: 'Talento Confiável' } : silver ? { value: 10, source: 'Língua de Prata' } : undefined;
   return { advantage: sources.length > 0, sources, floor, d20Min };
 }

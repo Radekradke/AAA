@@ -504,6 +504,9 @@ export const SUBCLASS_CHOICES: Record<string, Record<number, ChoiceSpec[]>> = {
     3: [{ key: 'loreSkills', catalog: 'skill', label: 'Proficiências Adicionais', count: 3, hint: 'Proficiência em três perícias à sua escolha.' }],
     6: [{ key: 'loreSecrets', catalog: 'spell', label: 'Segredos Mágicos Adicionais', count: 2, spell: { upToSlots: true }, bonusSpells: true, hint: 'Duas magias de qualquer classe, de um círculo que você consegue conjurar. NÃO contam no total de magias conhecidas.' }],
   },
+  swords: {
+    3: [{ key: 'fightingStyle', catalog: 'fightingStyle', label: 'Estilo de Luta (Colégio das Espadas)', count: 1, only: ['dueling', 'twf'], hint: 'O Colégio das Espadas escolhe entre Duelo e Combate com Duas Armas.' }],
+  },
   land: {
     3: [{ key: 'land', catalog: 'druidLand', label: 'Terreno do Círculo', count: 1, hint: 'A terra onde você se tornou druida. Define as Magias de Círculo (sempre preparadas, não contam no limite) ganhas nos níveis 3, 5, 7 e 9.' }],
   },

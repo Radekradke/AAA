@@ -63,6 +63,8 @@ export function applyRest(c: Character, kind: RestKind): void {
         c.combat.marks = (c.combat.marks ?? []).filter((m) => !['rage', 'frenzy', 'reckless', 'assassinate', 'dodge', 'sacredWeapon', 'vow', 'camouflage', 'draconicWard'].includes(m));
         // Fúria Implacável: a CD volta a 10 depois de um descanso
         delete c.combat.resources.relentless;
+        // Contos do Além (Bardo dos Espíritos): o conto guardado se perde no descanso
+        delete c.combat.resources.spiritTale;
   } else {
         c.combat.hpTemp = 0;
         c.combat.deathSaves = { success: 0, fail: 0 };

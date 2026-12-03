@@ -7,6 +7,9 @@ import { rollDamage } from './combat';
 import { grantedSpells, syncSpellSlots, knownSpellIds } from './spellcasting';
 import { bonusSpellIds } from './classChoices';
 import { currentAbilities as effectiveAbilities } from './currentAbilities';
+import { inspirationDie, psychicBladeDice } from './bard';
+import { characterResources } from './classResources';
+import type { FlourishId } from './bard';
 
 /**
  * Dano extra somado no acerto — PHB 2014:
@@ -17,6 +20,8 @@ import { currentAbilities as effectiveAbilities } from './currentAbilities';
  * · Bruxaria: +1d6 necrótico em todo acerto (qualquer ataque, inclusive magia).
  * · Marca do Caçador: +1d6 em todo acerto com arma.
  * · Fúria (Bárbaro): +2/+3/+4 no dano corpo a corpo com FOR.
+ * · Lâminas Psíquicas (Bardo dos Sussurros 3º): gasta 1 Inspiração, +2d6/3d6/5d6/8d6 psíquico, 1× por turno.
+ * · Floreio de Lâmina (Bardo das Espadas 3º): gasta 1 Inspiração (ou d6 no 14º) e soma o número ao dano, 1× por turno.
  * No crítico, TODOS os dados dobram (os bônus fixos não).
  */
 export type MarkId = 'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel';
@@ -82,6 +87,10 @@ export interface ExtrasAvailable {
   colossus: { used: boolean } | null;
   /** Matador de Inimigos (Patrulheiro 20º): + SAB contra inimigo favorito, 1× por turno. */
   foeSlayer: { bonus: number; used: boolean } | null;
+  /** Lâminas Psíquicas (Sussurros 3º): gasta Inspiração, 1× por turno. */
+  psychicBlades: { dice: number; left: number; used: boolean } | null;
+  /** Floreio de Lâmina (Espadas 3º): dado de Inspiração (ou d6 grátis no 14º), 1× por turno. */
+  flourish: { die: number; left: number; master: boolean; used: boolean } | null;
 }
 
 export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailable {
@@ -90,6 +99,8 @@ export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailab
   const barb = levelIn(char, 'barbarian');
   const strike = divineStrike(char);
   const ranger = levelIn(char, 'ranger');
+  const bard = levelIn(char, 'bard');
+  const college = bard >= 3 ? subclassOf(char, 'bard') : null;
   const melee = (atk.range ?? 'melee') === 'melee';
   const slots = syncSpellSlots(char);
   const openSlots = Object.entries(slots)
@@ -111,7 +122,15 @@ export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailab
     lifedrinker: !!atk.weapon && melee && (char.choices?.['warlock.invocation'] ?? []).includes('lifedrinker')
       ? { bonus: Math.max(1, Math.floor((effectiveAbilities(char).cha - 10) / 2)) }
       : null,
+    psychicBlades: atk.weapon && bard >= 3 && college === 'whispers' ? { dice: psychicBladeDice(bard), left: inspirationLeft(char), used: !!char.combat.turn.psychicBlades } : null,
+    flourish: atk.weapon && bard >= 3 && college === 'swords' ? { die: inspirationDie(bard), left: inspirationLeft(char), master: bard >= 14, used: !!char.combat.turn.flourish } : null,
   };
+}
+
+/** Inspirações de Bardo que sobram (cheio quando a ficha ainda não registrou gasto). */
+function inspirationLeft(char: Character): number {
+  const max = characterResources(char).find((r) => r.id === 'inspiration')?.max ?? 0;
+  return Math.min(max, char.combat.resources?.inspiration ?? max);
 }
 
 export interface ExtrasChoice {
@@ -133,6 +152,10 @@ export interface ExtrasChoice {
   colossus?: boolean;
   /** Matador de Inimigos: o alvo é um inimigo favorito. */
   foeSlayer?: boolean;
+  /** Lâminas Psíquicas neste acerto (gasta 1 Inspiração). */
+  psychicBlades?: boolean;
+  /** Floreio de Lâmina: qual e o número já rolado (soma ao dano; não dobra no crítico). */
+  flourish?: { id: FlourishId; label: string; value: number; free: boolean };
 }
 
 /** Dados extras e bônus fixo que valem para este acerto. */
@@ -146,12 +169,15 @@ export function resolveExtras(char: Character, atk: DerivedAttack, avail: Extras
   if (avail.divineStrike && choice.divineStrike && !avail.divineStrike.used) dice.push({ count: avail.divineStrike.dice, die: 8, type: avail.divineStrike.type, source: 'Golpe Divino' });
   if (avail.colossus && choice.colossus && !avail.colossus.used) dice.push({ count: 1, die: 8, type: atk.damageType, source: 'Matador de Colossos' });
   if (choice.maneuver) dice.push({ count: 1, die: choice.maneuver.die, type: atk.damageType, source: choice.maneuver.label });
+  if (avail.psychicBlades && choice.psychicBlades && !avail.psychicBlades.used && avail.psychicBlades.left > 0) dice.push({ count: avail.psychicBlades.dice, die: 6, type: 'psíquico', source: 'Lâminas Psíquicas' });
   const rage = avail.rage && hasMark(char, 'rage') ? avail.rage.bonus : 0;
   const life = avail.lifedrinker && choice.lifedrinker ? avail.lifedrinker.bonus : 0;
   const power = atk.powerAttack && choice.power ? 10 : 0;
   const foe = avail.foeSlayer && choice.foeSlayer && !avail.foeSlayer.used ? avail.foeSlayer.bonus : 0;
-  const flatSource = [rage ? 'Fúria' : '', life ? `Bebedor de Vida +${life} necrótico` : '', power ? `${atk.powerAttack} +10` : '', foe ? `Matador de Inimigos +${foe}` : ''].filter(Boolean).join(' · ') || null;
-  return { dice, flat: rage + life + power + foe, flatSource };
+  // o Floreio soma "o número rolado" (não é dado de dano: não dobra no crítico)
+  const flourish = avail.flourish && choice.flourish && !avail.flourish.used ? choice.flourish.value : 0;
+  const flatSource = [rage ? 'Fúria' : '', life ? `Bebedor de Vida +${life} necrótico` : '', power ? `${atk.powerAttack} +10` : '', foe ? `Matador de Inimigos +${foe}` : '', flourish ? `${choice.flourish!.label} +${flourish}` : ''].filter(Boolean).join(' · ') || null;
+  return { dice, flat: rage + life + power + foe + flourish, flatSource };
 }
 
 /** Rola dados extras e junta numa rolagem só (crítico dobra os dados extras). */
