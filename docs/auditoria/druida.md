@@ -1,4 +1,4 @@
-# Auditoria — Druida (PHB 2014), nível 1 ao 20
+# Auditoria — Druida (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -27,6 +27,14 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 10 | Guarda da Natureza (imune a veneno e doenças) | 🔧 ✅ | Não deixa marcar Envenenado; nas resistências |
 | 14 | Santuário da Natureza | 📋 | Lembrete |
 
+## Círculo dos Sonhos (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 2 | Bálsamo da Corte de Verão (reserva de d6 = nível, até metade por vez) | 🎲 | Painel: rola a cura, gasta os dados, "Em mim" com PV temporários |
+| 6 | Lar de Luar e Sombra | 📋 | Lembrete |
+| 10 | Caminhos Ocultos (SAB vezes) | 🎲 | Painel |
+| 14 | Andarilho dos Sonhos | 🎲 | Painel |
+
 ## Testes
 - `src/engine/__tests__/druidArc.test.ts`:
   - Conjuração.
@@ -41,3 +49,4 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 - `e2e/druida.e2e.ts`:
   - Urso-pardo: ataques e volta à forma normal.
   - Recuperação Natural.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Círculo dos Sonhos.

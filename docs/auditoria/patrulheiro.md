@@ -1,4 +1,4 @@
-# Auditoria — Patrulheiro (PHB 2014), nível 1 ao 20
+# Auditoria — Patrulheiro (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -31,6 +31,16 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 11 | Fúria Bestial (2 ataques) | ✅ | Ficha do companheiro |
 | 15 | Compartilhar Magias | 📋 | Ficha do companheiro |
 
+## Perseguidor Sombrio (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Magias do Perseguidor Sombrio | ✅ | Aba Magias, fora do limite |
+| 3 | Emboscada Temível (+SAB na iniciativa; +1d8 no 1º turno) | ✅ | Iniciativa; dano da arma |
+| 3 | Visão Umbral (18 m) | ✅ | Sentidos |
+| 7 | Mente de Ferro (salvaguarda de SAB, ou INT) | ✅ | Salvaguardas |
+| 11 | Rajada do Perseguidor | 📋 | Lembrete |
+| 15 | Esquiva Sombria (reação) | 🎲 | Painel |
+
 ## Testes
 - `src/engine/__tests__/rangerArc.test.ts`:
   - Inimigos e terrenos.
@@ -44,3 +54,4 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
   - Consciência Primitiva.
   - Camuflado soma +10 no Desaparecer.
   - Matador de Colossos 1× por turno.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Perseguidor Sombrio.

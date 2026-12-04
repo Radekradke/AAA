@@ -130,8 +130,9 @@ describe('Bardo, Patrulheiro, Druida, Monge, Bárbaro, Paladino, Ladino', () => 
 describe('subclasses completas do PHB (Clérigo e Mago)', () => {
   it('existem as 7 de Clérigo e as 8 de Mago', async () => {
     const { subclassesFor } = await import('@/data/subclasses');
-    expect(subclassesFor('cleric').length).toBe(7);
-    expect(subclassesFor('wizard').length).toBe(8);
+    // só as do Livro do Jogador (as do Xanathar/Tasha têm `source`)
+    expect(subclassesFor('cleric').filter((s) => !s.source).length).toBe(7);
+    expect(subclassesFor('wizard').filter((s) => !s.source).length).toBe(8);
   });
 
   it('Conhecimento: 2 idiomas + 2 perícias com proficiência dobrada', () => {

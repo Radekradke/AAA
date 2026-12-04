@@ -1,4 +1,4 @@
-# Auditoria — Monge (PHB 2014), nível 1 ao 20
+# Auditoria — Monge (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -37,6 +37,17 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 ## Quatro Elementos
 | 3+ | Disciplinas Elementais | 🔧 🎲 | Cada disciplina escolhida vira botão com o custo de ki; as de dano (Punho do Ar Inquebrável, Chicote d’Água, Presas da Serpente) rolam o dano; mostra o máximo de ki por uso |
 
+## Caminho do Kensei (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Armas Kensei (contam como armas de monge, inclusive à distância) | ✅ | Escolhas; ataque usa DES e o dado de artes marciais |
+| 3 | Aparar Ágil (+2 CA) | ✅ | Painel liga; some no próximo turno |
+| 3 | Tiro do Kensei (+1d4 à distância) | ✅ | Painel liga; dano da arma |
+| 6 | Uno com a Lâmina e Golpe Hábil (1 ki, + dado de artes marciais) | ✅ | Dano da arma: gasta o ki |
+| 11 | Afiar a Lâmina (+1 a +3) | ✅ | Painel: gasta o ki; ataque e dano já somam |
+| 17 | Precisão Infalível | 📋 | Lembrete |
+
 ## Testes
 - `src/engine/__tests__/monkArc.test.ts`: CA, dado de Artes Marciais, ki e CD, deslocamento, Defletir/Queda Lenta, Ataque Extra, Evasão e Pureza do Corpo, Alma de Diamante e Ser Perfeito, Esquivar, Mão Aberta, Sombra e disciplinas.
 - `e2e/monge-paladino.e2e.ts`: Defesa Paciente gasta ki e liga o Esquivar, Integridade do Corpo cura, Defletir Projéteis reduz o dano e gasta a reação.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Caminho do Kensei.

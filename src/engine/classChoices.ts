@@ -236,7 +236,7 @@ export function catalogFor(spec: SpecContext, char?: Character): ChoiceOption[] 
   // perícias: só as que o personagem ainda não tem
   if (char && spec.catalog === 'skill') {
     const has = new Set<string>([...char.skillProfs, ...getBackground(char.backgroundId).skills, ...raceSkillProfs(char)]);
-    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill)$/.test(k)).flatMap(([, v]) => v));
+    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill)$/.test(k)).flatMap(([, v]) => v));
     all = all.filter((o) => !has.has(o.id) || own.has(o.id));
   }
   // ferramentas: esconde as que o personagem já tem por outra fonte
@@ -248,7 +248,7 @@ export function catalogFor(spec: SpecContext, char?: Character): ChoiceOption[] 
   // idiomas: só os que o personagem ainda não fala
   if (char && spec.catalog === 'language') {
     const speaks = new Set([...(raceOf(char).languages ?? []), ...(char.extraLanguages ?? []), ...(char.subclassId === 'draconic' ? ['Dracônico'] : [])]);
-    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(knowledgeLanguages|prodigyLanguage|favoredLanguage)$/.test(k)).flatMap(([, v]) => v));
+    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(knowledgeLanguages|prodigyLanguage|favoredLanguage|mastermindLanguages)$/.test(k)).flatMap(([, v]) => v));
     all = all.filter((o) => !speaks.has(o.id) || own.has(o.id));
   }
   // magias: esconde as que o personagem já conhece por outro caminho

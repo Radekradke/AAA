@@ -193,6 +193,8 @@ export interface Subclass {
   features: Record<number, string[]>;
   /** Bônus mecânicos passivos (aplicados automaticamente na ficha). */
   bonuses?: SubclassBonus;
+  /** Livro de origem quando não é o Livro do Jogador (não é SRD). */
+  source?: 'XGE' | 'TCE' | 'VRGR';
 }
 
 export interface DndClass {

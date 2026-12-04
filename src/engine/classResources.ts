@@ -37,7 +37,7 @@ function mods(char: Character): Mods {
 }
 
 /** Recursos de UMA classe no nível dado (subclasse só vale para a classe dela). */
-function classResources(classId: string, lv: number, m: Mods, subclassId: string | null, choices: Record<string, string[]> = {}): ResourceState[] {
+function classResources(classId: string, lv: number, m: Mods, subclassId: string | null, choices: Record<string, string[]> = {}, pb = 2): ResourceState[] {
   const out: ResourceState[] = [];
   const add = (r: ResourceState) => out.push(r);
 
@@ -46,12 +46,28 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       const uses = lv >= 17 ? 6 : lv >= 12 ? 5 : lv >= 6 ? 4 : lv >= 3 ? 3 : 2;
       const dmg = lv >= 16 ? 4 : lv >= 9 ? 3 : 2;
       add({ id: 'rage', label: 'Fúria', desc: `Vantagem em FOR, +${dmg} de dano corpo a corpo com FOR, resistência a concussão/cortante/perfurante`, recharge: 'long', max: lv >= 20 ? 0 : uses, unlimited: lv >= 20 });
+      if (subclassId === 'zealot' && lv >= 10) add({ id: 'zealousPresence', label: 'Presença Zelosa', desc: 'Ação bônus: até 10 criaturas a 18 m têm vantagem em ataques e salvaguardas até o início do seu próximo turno', recharge: 'long', max: 1 });
       break;
     }
     case 'bard': {
       const die = lv >= 15 ? 'd12' : lv >= 10 ? 'd10' : lv >= 5 ? 'd8' : 'd6';
       // usos = modificador de Carisma (mín. 1); Fonte de Inspiração (5º) recupera no descanso curto
       add({ id: 'inspiration', label: 'Inspiração de Bardo', desc: `Um aliado soma 1${die} a um teste, ataque ou salvaguarda`, recharge: lv >= 5 ? 'short' : 'long', max: Math.max(1, m.cha), die });
+      const cha1 = Math.max(1, m.cha);
+      if (lv >= 3) {
+        // Colégios do Xanathar, do Tasha e do Van Richten: usos por descanso
+        if (subclassId === 'glamour') add({ id: 'enthralling', label: 'Atuação Fascinante', desc: `1 minuto de atuação: até ${cha1} humanoide(s) a 18 m fazem salvaguarda de SAB ou ficam enfeitiçados por 1 hora`, recharge: 'short', max: 1 });
+        if (subclassId === 'glamour' && lv >= 6) add({ id: 'majesty', label: 'Manto de Majestade', desc: 'Ação bônus: conjura comando sem espaço e, por 1 minuto (concentração), de novo como ação bônus a cada turno', recharge: 'long', max: 1 });
+        if (subclassId === 'glamour' && lv >= 14) add({ id: 'unbreakable', label: 'Majestade Inquebrável', desc: 'Ação bônus, 1 minuto: quem for te atacar faz salvaguarda de CAR ou escolhe outro alvo', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers') add({ id: 'wordsTerror', label: 'Palavras de Terror', desc: 'Depois de 1 minuto de conversa a sós: salvaguarda de SAB ou o alvo fica amedrontado por 1 hora', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers' && lv >= 6) add({ id: 'mantleWhispers', label: 'Manto de Sussurros', desc: 'Reação quando um humanoide morre a 9 m: guarda a sombra dele e pode assumir a aparência dele por 1 hora', recharge: 'short', max: 1 });
+        if (subclassId === 'whispers' && lv >= 14) add({ id: 'shadowLore', label: 'Saber das Sombras', desc: 'Ação: uma criatura a 9 m faz salvaguarda de SAB ou fica enfeitiçada por 8 horas, temendo que você revele o segredo dela', recharge: 'long', max: 1 });
+        if (subclassId === 'creation') add({ id: 'creationPerf', label: 'Atuação da Criação', desc: `Ação: cria um objeto não mágico de até ${20 * lv} po (ou gaste um espaço de 2º círculo ou maior)`, recharge: 'long', max: 1 });
+        if (subclassId === 'creation' && lv >= 6) add({ id: 'animatingPerf', label: 'Atuação Animadora', desc: 'Ação: anima um objeto Grande ou menor como Item Dançante por 1 hora (ou gaste um espaço de 3º círculo ou maior)', recharge: 'long', max: 1 });
+        if (subclassId === 'eloquence' && lv >= 6) add({ id: 'universalSpeech', label: 'Fala Universal', desc: `Ação: até ${cha1} criatura(s) a 18 m entendem você por 1 hora (ou gaste qualquer espaço de magia)`, recharge: 'long', max: 1 });
+        if (subclassId === 'eloquence' && lv >= 14) add({ id: 'infectious', label: 'Inspiração Contagiante', desc: 'Reação: quando alguém tem sucesso com sua Inspiração, dá uma Inspiração a outra criatura sem gastar a sua', recharge: 'long', max: cha1 });
+        if (subclassId === 'spirits' && lv >= 6) add({ id: 'spiritSession', label: 'Sessão Espiritual', desc: 'Ritual de 1 hora com até 5 criaturas: aprende uma magia de adivinhação ou necromancia até o próximo descanso longo', recharge: 'long', max: 1 });
+      }
       break;
     }
     case 'cleric': {
@@ -59,12 +75,16 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       if (subclassId === 'light') add({ id: 'wardingFlare', label: 'Labareda Protetora', desc: 'Reação: impõe desvantagem no ataque de quem você vê a 9 m (não funciona em quem não pode ser cegado)', recharge: 'long', max: Math.max(1, m.wis) });
       if (subclassId === 'tempest') add({ id: 'wrathStorm', label: 'Ira da Tempestade', desc: 'Reação ao ser atingido por criatura a 1,5 m: 2d8 elétrico ou trovejante (salvaguarda de DES para metade)', recharge: 'long', max: Math.max(1, m.wis) });
       if (subclassId === 'war') add({ id: 'warPriest', label: 'Sacerdote da Guerra', desc: 'Ao usar a ação de Ataque, faz um ataque com arma como ação bônus', recharge: 'long', max: Math.max(1, m.wis) });
+      if (subclassId === 'forge') add({ id: 'forgeBlessing', label: 'Bênção da Forja', desc: 'No fim do descanso longo: +1 numa armadura (CA) ou arma (ataque e dano) não mágica até o próximo descanso longo', recharge: 'long', max: 1 });
       if (lv >= 10) add({ id: 'intervention', label: 'Intervenção Divina', desc: `Chance de ${lv >= 20 ? '100%' : `${lv}%`} (d100 ≤ nível); se funcionar, 7 dias até poder de novo`, recharge: 'long', max: 1 });
       break;
     }
     case 'druid': {
       if (lv >= 2) add({ id: 'wildshape', label: 'Forma Selvagem', desc: `Vira uma fera de ND até ${lv >= 8 ? '1' : lv >= 4 ? '1/2 (sem voo)' : '1/4 (sem voo nem natação)'}`, recharge: 'short', max: lv >= 20 ? 0 : 2, unlimited: lv >= 20 });
       if (lv >= 2 && subclassId === 'land') add({ id: 'naturalRecovery', label: 'Recuperação Natural', desc: `Recupera espaços somando até ${Math.ceil(lv / 2)} níveis (nenhum de 6º+) num descanso curto`, recharge: 'long', max: 1 });
+      if (subclassId === 'dreams' && lv >= 2) add({ id: 'balm', label: 'Bálsamo da Corte de Verão', desc: `Reserva de d6: ação bônus, gasta até ${Math.floor(lv / 2)} dados para curar uma criatura a 36 m (+1 PV temporário por dado)`, recharge: 'long', max: lv, die: 'd6' });
+      if (subclassId === 'dreams' && lv >= 10) add({ id: 'hiddenPaths', label: 'Caminhos Ocultos', desc: 'Ação bônus: teleporta até 18 m; ou ação: teleporta uma criatura voluntária que você toca até 9 m', recharge: 'long', max: Math.max(1, m.wis) });
+      if (subclassId === 'dreams' && lv >= 14) add({ id: 'walkerDreams', label: 'Andarilho dos Sonhos', desc: 'Depois de um descanso curto: sonho, vidência ou círculo de teletransporte sem espaço nem componentes materiais', recharge: 'long', max: 1 });
       break;
     }
     case 'fighter': {
@@ -74,6 +94,15 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       if (subclassId === 'battlemaster' && lv >= 3) {
         const die = lv >= 18 ? 'd12' : lv >= 10 ? 'd10' : 'd8';
         add({ id: 'superiority', label: 'Dados de Superioridade', desc: `Alimentam as manobras (${die})`, recharge: 'short', max: lv >= 15 ? 6 : lv >= 7 ? 5 : 4, die });
+      }
+      if (subclassId === 'samurai' && lv >= 3) add({ id: 'fightingSpirit', label: 'Espírito de Luta', desc: `Ação bônus: vantagem nos ataques com arma neste turno e ${lv >= 15 ? 15 : lv >= 10 ? 10 : 5} PV temporários`, recharge: 'long', max: 3 });
+      if (subclassId === 'samurai' && lv >= 18) add({ id: 'strengthDeath', label: 'Força Antes da Morte', desc: 'Reação ao cair a 0 PV sem morrer: adia a queda e faz um turno extra na hora', recharge: 'long', max: 1 });
+      if (subclassId === 'runeknight' && lv >= 3) {
+        const die = lv >= 18 ? 'd10' : lv >= 10 ? 'd8' : 'd6';
+        add({ id: 'giantsMight', label: 'Poder do Gigante', desc: `Ação bônus, 1 minuto: fica Grande, vantagem em FOR e +1${die} de dano 1× por turno`, recharge: 'long', max: pb, die });
+        if (lv >= 7) add({ id: 'runicShield', label: 'Escudo Rúnico', desc: 'Reação: quem atingiu uma criatura a 18 m rola o ataque de novo e fica com o novo resultado', recharge: 'long', max: pb });
+        const RUNE_LABEL: Record<string, string> = { cloud: 'Runa da Nuvem', fire: 'Runa do Fogo', frost: 'Runa do Gelo', stone: 'Runa da Pedra', hill: 'Runa da Colina', storm: 'Runa da Tempestade' };
+        for (const id of choices['fighter.runes'] ?? []) if (RUNE_LABEL[id]) add({ id: `rune-${id}`, label: RUNE_LABEL[id], desc: 'Invocar a runa', recharge: 'short', max: lv >= 15 ? 2 : 1 });
       }
       break;
     }
@@ -92,6 +121,8 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
           devotion: ['Nimbo Sagrado', 'Aura de luz solar por 1 min: 10 de dano radiante em inimigos que começam o turno a 9 m; vantagem contra magias de corruptores e mortos-vivos'],
           ancients: ['Campeão Ancião', 'Forma ancestral por 1 min: regenera 10 PV/turno, conjura magias de paladino de 1 ação como ação bônus, inimigos a 3 m têm desvantagem contra suas magias'],
           vengeance: ['Anjo Vingador', 'Forma angelical por 1 h: voo de 18 m e aura de terror de 9 m'],
+          watchers: ['Baluarte Mortal', 'Ação bônus, 1 min: visão verdadeira de 36 m, vantagem contra aberrações, celestiais, elementais, fadas e corruptores; ao acertar um, salvaguarda de CAR ou ele volta ao plano de origem'],
+          conquest: ['Conquistador Invencível', 'Ação, 1 min: resistência a todo dano, um ataque a mais na ação Atacar e crítico em 19–20'],
         };
         const a = avatar[subclassId];
         if (a) add({ id: 'oathAvatar', label: a[0], desc: a[1], recharge: 'long', max: 1 });
@@ -100,11 +131,16 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       break;
     }
     case 'rogue': {
+      if (subclassId === 'inquisitive' && lv >= 13) add({ id: 'unerringEye', label: 'Olho Infalível', desc: 'Ação: percebe ilusões, metamorfos e disfarces mágicos a 9 m por 1 minuto (sem ver através)', recharge: 'long', max: Math.max(1, m.wis) });
+      if (subclassId === 'swashbuckler' && lv >= 17) add({ id: 'masterDuelist', label: 'Mestre Duelista', desc: 'Ao errar um ataque, rola de novo com vantagem', recharge: 'short', max: 1 });
       if (lv >= 20) add({ id: 'strokeOfLuck', label: 'Golpe de Sorte', desc: 'Transforma um erro em acerto ou um teste em 20', recharge: 'short', max: 1 });
       break;
     }
     case 'sorcerer': {
       if (lv >= 2) add({ id: 'sorcery', label: 'Pontos de Feitiçaria', desc: 'Alimentam a Metamagia e viram espaços de magia (Fonte de Magia)', recharge: 'long', max: lv });
+      if (subclassId === 'divinesoul') add({ id: 'favoredGods', label: 'Favorecido pelos Deuses', desc: 'Ao falhar numa salvaguarda ou errar um ataque, soma 2d4', recharge: 'short', max: 1, die: '2d4' });
+      if (subclassId === 'divinesoul' && lv >= 18) add({ id: 'unearthlyRecovery', label: 'Recuperação Sobrenatural', desc: 'Ação bônus abaixo da metade dos PV: recupera metade dos PV máximos', recharge: 'long', max: 1 });
+      if (subclassId === 'storm' && lv >= 18) add({ id: 'windSoul', label: 'Alma do Vento', desc: 'Ação: reduz seu voo a 9 m e dá voo de 9 m a até 3 + CAR criaturas a 9 m por 1 hora', recharge: 'short', max: 1 });
       if (subclassId === 'wild') add({ id: 'tides', label: 'Marés do Caos', desc: 'Vantagem num ataque, teste ou salvaguarda', recharge: 'long', max: 1 });
       break;
     }
@@ -122,6 +158,8 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
         if (lv >= 6) add({ id: 'darkLuck', label: 'Sorte do Tinhoso', desc: 'Soma 1d10 a um teste de atributo ou salvaguarda (depois de rolar, antes do resultado)', recharge: 'short', max: 1 });
         if (lv >= 14) add({ id: 'hurlHell', label: 'Arremesso pelo Inferno', desc: 'Ao acertar, envia o alvo ao inferno até o fim do seu próximo turno: 10d10 psíquico se não for corruptor', recharge: 'long', max: 1 });
       }
+      if (subclassId === 'hexblade') add({ id: 'hexCurse', label: 'Maldição da Lâmina', desc: 'Ação bônus, 1 minuto: +proficiência no dano contra o alvo, crítico em 19–20 e cura ao matá-lo', recharge: 'short', max: 1 });
+      if (subclassId === 'hexblade' && lv >= 6) add({ id: 'accursedSpecter', label: 'Espectro Amaldiçoado', desc: 'Ao matar um humanoide: o espírito dele vira um espectro que te serve até o descanso longo', recharge: 'long', max: 1 });
       if (subclassId === 'oldone' && lv >= 6) add({ id: 'entropicWard', label: 'Escudo Entrópico', desc: 'Reação: desvantagem num ataque contra você; se errar, vantagem no seu próximo ataque contra ele', recharge: 'short', max: 1 });
       // invocações que conjuram uma magia 1× por descanso longo (com espaço de pacto)
       const onceInv: Record<string, string> = {
@@ -140,6 +178,8 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
       break;
     }
     case 'wizard': {
+      if (subclassId === 'warmagic' && lv >= 6) add({ id: 'powerSurge', label: 'Surto de Poder', desc: `+${Math.floor(lv / 2)} de dano de energia numa magia de mago, 1× por turno. Volta 1 ao terminar uma magia com dissipar magia ou contramágica`, recharge: 'long', max: Math.max(1, m.int) });
+      if (subclassId === 'bladesinging' && lv >= 2) add({ id: 'bladesong', label: 'Canção da Lâmina', desc: 'Ação bônus, 1 minuto: +INT na CA e na concentração, +3 m e vantagem em Acrobacia (sem armadura média/pesada nem escudo)', recharge: 'long', max: pb });
       if (subclassId === 'abjuration' && lv >= 2) add({ id: 'arcaneWard', label: 'Barreira Arcana (PV)', desc: `Absorve dano por você; recupera 2 × círculo ao conjurar abjuração${lv >= 6 ? ' · Barreira Projetada: reação para proteger aliado a 9 m' : ''}`, recharge: 'long', max: 2 * lv + Math.max(0, m.int) });
       if (subclassId === 'conjuration' && lv >= 6) add({ id: 'benignTransposition', label: 'Transposição Benigna', desc: 'Ação: teleporta até 9 m ou troca de lugar com criatura voluntária Pequena/Média. Volta também ao conjurar magia de conjuração de 1º+', recharge: 'long', max: 1 });
       if (subclassId === 'illusion' && lv >= 10) add({ id: 'illusorySelf', label: 'Eu Ilusório', desc: 'Reação: um ataque contra você erra automaticamente', recharge: 'short', max: 1 });
@@ -162,7 +202,7 @@ export function characterResources(char: Character): ResourceState[] {
   for (const cl of levels) {
     // a subclasse registrada é a da classe principal
     const sub = subclassOf(char, cl.classId);
-    out.push(...classResources(cl.classId, Math.max(1, cl.level), m, sub, char.choices ?? {}));
+    out.push(...classResources(cl.classId, Math.max(1, cl.level), m, sub, char.choices ?? {}, proficiencyBonus(char.level)));
   }
   // traços raciais com uso (PHB 2014)
   if (char.raceId === 'dragonborn') {

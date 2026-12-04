@@ -1,5 +1,41 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.2 — 04/12/2026
+
+Mais sete subclasses do Xanathar e do Tasha. Ligue os livros em **Configurações → Pacotes de conteúdo**.
+
+- **Guerreiro:** Samurai.
+- **Ladino:** Inquisitivo, Mentor e Batedor.
+- **Feiticeiro:** Feitiçaria da Tempestade.
+- **Mago:** Magia de Guerra.
+- **Paladino:** Juramento dos Vigilantes.
+
+Cada uma tem seus botões no painel da aba **Combate**. Iniciativa, perícias, resistências e CA já vêm calculadas.
+
+## Versão 1.1.1 — 04/12/2026
+
+Mais subclasses para escolher. Ligue os livros em **Configurações → Pacotes de conteúdo** para elas aparecerem. Suas fichas continuam como estavam.
+
+### Bardo com os 8 colégios
+- Além de Conhecimento e Bravura: **Glamour, Espadas, Sussurros, Criação, Eloquência e Espíritos**.
+- **Na hora do ataque:** o Floreio de Lâmina e as Lâminas Psíquicas aparecem no dano da arma e gastam a Inspiração sozinhos.
+- **Contos do Além:** role, guarde o conto e conte-o quando quiser, com o dano ou a cura já calculados.
+
+### A subclasse favorita de cada classe
+- **Bárbaro:** Caminho do Fanático.
+- **Clérigo:** Domínio da Forja.
+- **Druida:** Círculo dos Sonhos.
+- **Guerreiro:** Cavaleiro Rúnico.
+- **Monge:** Caminho do Kensei.
+- **Paladino:** Juramento de Conquista.
+- **Patrulheiro:** Perseguidor Sombrio.
+- **Ladino:** Espadachim.
+- **Feiticeiro:** Alma Divina.
+- **Bruxo:** A Lâmina Maldita.
+- **Mago:** Cantor da Lâmina.
+
+Cada uma tem um painel na aba **Combate** com os botões dela, e o que soma no ataque, na CA ou na iniciativa a ficha já calcula.
+
 ## Versão 1.1.0 — 24/11/2026
 
 Uma versão de acabamento: o app ficou mais rápido, mais fácil de usar sem mouse e com leitor de tela, e vários defeitos foram corrigidos. Suas fichas continuam como estavam. Nada precisa ser refeito.

@@ -13,7 +13,7 @@ import { useCharacterStore } from '@/store/characterStore';
 import { useSourceOn } from '@/store/uiStore';
 import { useDiceRoller } from '@/components/dice/useDiceRoller';
 import { CLASSES, getClass } from '@/data/classes';
-import { getSubclass, subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor, getSubclass } from '@/data/subclasses';
 import { subclassOf } from '@/engine/characterClasses';
 import { isAsiLevel } from '@/data/classFeatures';
 import { FEATS, getFeat } from '@/data/feats';
@@ -306,7 +306,7 @@ export function TabEvoluir({ char, derived }: TabProps) {
             <div className="fv-evo-block">
               <div className="fv-evo-micro">Subclasse de {cls.label} (nível {subLevel})</div>
               <div className="fv-evo-subs">
-                {subclassesFor(classId).map((sub) => {
+                {availableSubclassesFor(classId, subPick).map((sub) => {
                   const active = subPick === sub.id;
                   return (
                     <button key={sub.id} onClick={() => setSubPick(sub.id)} className={seg(active, 'is-card is-sub')}>

@@ -1,4 +1,4 @@
-# Auditoria — Paladino (PHB 2014), nível 1 ao 20
+# Auditoria — Paladino (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -39,6 +39,26 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 15 | Alma da Vingança | 📋 | Reação de ataque contra o alvo jurado |
 | 20 | Anjo Vingador | 🔧 🎲 | Painel |
 
+## Juramento de Conquista (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Magias de juramento | ✅ | Aba Magias |
+| 3 | Canalizar: Presença Conquistadora e Ataque Guiado | 🎲 | Painel do Paladino |
+| 7 | Aura de Conquista (dano psíquico = metade do nível) | 📋 | Painel da subclasse, com o número |
+| 15 | Repreensão Desdenhosa | 📋 | Painel, com o dano |
+| 20 | Conquistador Invencível (crítico 19–20) | ✅ | Painel do Paladino liga; o crítico já muda |
+
+## Juramento dos Vigilantes (Tasha)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Magias de juramento | ✅ | Aba Magias |
+| 3 | Canalizar: Vontade do Vigilante e Abjurar o Extraplanar | 🎲 | Painel do Paladino |
+| 7 | Aura da Sentinela (+proficiência na iniciativa) | ✅ | Iniciativa |
+| 15 | Repreensão Vigilante (2d8 + CAR) | 🎲 | Painel: rola o dano |
+| 20 | Baluarte Mortal | 🎲 | Painel do Paladino |
+
 ## Testes
 - `src/engine/__tests__/paladinArc.test.ts`: Sentido Divino e Cura pelas Mãos, espaços e Destruição Divina, Saúde Divina, Ataque Extra e Canalizar por juramento, Arma Sagrada no ataque, Aura de Proteção, imunidades das auras, Destruição Aprimorada, Toque Purificador, Sentinela Imortal e a forma do 20º.
 - `e2e/monge-paladino.e2e.ts`: Cura pelas Mãos cura e gasta a reserva, Arma Sagrada soma CAR, Aura de Coragem bloqueia Amedrontado.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Juramento de Conquista.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Juramento dos Vigilantes.

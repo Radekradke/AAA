@@ -68,6 +68,12 @@ const MULTICLASS_PROFS: Record<string, ProfGrant> = {
 
 const SUBCLASS_PROFS: Record<string, ProfGrant> = {
   valor: { armor: ['média', 'escudo'], weaponTypes: MARTIAL },
+  // Colégio das Espadas (XGE): armadura média e cimitarra
+  swords: { armor: ['média'], weapons: ['w-scimitar'] },
+  // Forja (XGE): armadura pesada; Lâmina Maldita (XGE): média, escudo e marciais; Cantor da Lâmina (TCE): leve
+  forge: { armor: ['pesada'] },
+  hexblade: { armor: ['média', 'escudo'], weaponTypes: MARTIAL },
+  bladesinging: { armor: ['leve'] },
   life: { armor: ['pesada'] },
   nature: { armor: ['pesada'] },
   tempest: { armor: ['pesada'], weaponTypes: MARTIAL },
@@ -124,6 +130,8 @@ export function proficienciesOf(char: Character): Proficiencies {
     picks.forEach((w) => p.weapons.add(w));
     if (!picks.length) p.lenientWeapons = true;
   }
+  // Armas Kensei (Monge, XGE) e a arma do Cantor da Lâmina (Mago, TCE): proficiência nas escolhidas
+  for (const key of ['monk.kenseiWeapons', 'wizard.bladeWeapon']) (char.choices?.[key] ?? []).forEach((w) => p.weapons.add(w));
   // Pacto da Lâmina: proficiente com a forma escolhida da arma de pacto
   if ((char.choices?.['warlock.pact'] ?? []).includes('blade')) {
     const form = char.choices?.['warlock.pactWeapon'] ?? [];

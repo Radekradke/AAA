@@ -810,7 +810,14 @@ Removido. Os vídeos de fundo (menu, Entrar, Forja, raças) e a opção "Vídeos
    - **Palavras Cortantes** (reação) rola e gasta o dado.
    - **Habilidade Incomparável** (14º) soma ao último teste.
 9. Colégio da Bravura: Dar Inspiração explica dano/CA; Ataque Extra no 6º.
-10. Relatórios: `docs/auditoria/clerigo.md` e `docs/auditoria/bardo.md`.
+10. Colégio do Glamour: **Manto de Inspiração** gasta o dado e oferece "Em mim"; **Atuação Fascinante**, **Manto de Majestade** (6º, liga a concentração) e **Majestade Inquebrável** (14º) gastam o uso.
+11. Colégio das Espadas: Cimitarra e armadura média sem aviso de proficiência; Estilo de Luta (Duelo ou Duas Armas) em Escolhas; no dano da arma, **Floreio** Defensivo/Cortante/Móvel rola o dado, soma e gasta 1 Inspiração (14º: opção de 1d6 sem gastar); Ataque Extra no 6º.
+12. Colégio dos Sussurros: no dano da arma, **Lâminas Psíquicas** soma 2d6 psíquico (3d6 no 5º) e gasta 1 Inspiração, 1× por turno; painel com Palavras de Terror, Manto de Sussurros (6º) e Saber das Sombras (14º).
+13. Colégio da Criação: Dar Inspiração explica a Partícula; **Atuação da Criação** e **Atuação Animadora** (6º) gastam o uso e, sem uso, um espaço de 2º/3º.
+14. Colégio da Eloquência: Persuasão com d20 baixo mostra "Língua de Prata (d20 3 → 10)"; **Palavras Perturbadoras** rola o dado; Fala Universal (6º) e Inspiração Contagiante (14º).
+15. Colégio dos Espíritos: orientação na aba Magias; **Contos do Além** rola, guarda o conto e "Contar" rola o efeito com a CD; no 14º, escolhe entre dois contos; descanso curto apaga o conto.
+16. Pacotes: com tudo desligado, a escolha de colégio mostra só Conhecimento e Bravura; ligue Xanathar, Tasha e Van Richten em Configurações e os outros seis aparecem.
+17. Relatórios: `docs/auditoria/clerigo.md` e `docs/auditoria/bardo.md`.
 
 ## 82. Patrulheiro: auditoria do 1 ao 20
 
@@ -976,3 +983,23 @@ Só funciona no site publicado na Vercel: a busca passa pela função `api/ddb`.
    - magias conhecidas e preparadas até o limite do nível;
    - registros de nível na aba Evoluir (os mesmos planos da Trilha de níveis).
 6. Repetir com níveis 1, 5, 11 e 20 e classes diferentes.
+
+## 83. Subclasses do Xanathar e do Tasha (1.1.1)
+
+1. Configurações → Pacotes de conteúdo: com Xanathar e Tasha desligados, nenhuma das 11 aparece para escolher; ligados, aparecem.
+2. Lâmina Maldita 5 com espada longa: ACERTO usa CAR; **Maldição da Lâmina** no painel; no dano aparece "Maldição da Lâmina +3" e o crítico vira 19–20.
+3. Cantor da Lâmina 2: **Canção da Lâmina** sobe a CA em INT e o deslocamento em 3 m; Acrobacia rola com vantagem.
+4. Cavaleiro Rúnico 7 com Runa do Fogo: **Poder do Gigante** liga o dado extra no dano; "Invocar Runa do Fogo" soma 2d6 e mostra a CD.
+5. Kensei 11 com espada longa kensei: ataque com DES e dado de artes marciais; **Afiar a Lâmina +2** soma no ataque e no dano.
+6. Fanático em Fúria: "Fúria Divina +1d6+N" já ligada no dano; Perseguidor Sombrio e Espadachim: iniciativa com SAB/CAR.
+7. Sonhos: **Bálsamo** rola a cura e oferece "Em mim" com PV temporários; Alma Divina: lista do clérigo em Magias → Aprender.
+8. Relatórios: `docs/auditoria/` de cada classe.
+
+## 84. Subclasses leves do Xanathar e do Tasha (1.1.2)
+
+1. Samurai 3: **Espírito de Luta** dá 5 PV temporários e gasta 1 de 3; no 10º, Rolar Iniciativa sem nenhum devolve 1.
+2. Inquisitivo: Intuição com d20 baixo mostra "Ouvido para Mentiras (d20 3 → 8)"; **Luta Perspicaz** liga a marca; no 17º o Furtivo ganha +3d6.
+3. Batedor 9: Natureza e Sobrevivência com proficiência dobrada e +3 m; no 13º, iniciativa com vantagem.
+4. Tempestade 6: resistência a elétrico e trovejante; botões Magia Tempestuosa e Coração da Tempestade.
+5. Magia de Guerra 10: ligue a concentração e a CA sobe 2; Surto de Poder volta a 1 no descanso longo.
+6. Vigilantes 7: iniciativa soma a proficiência; Canalizar com Vontade do Vigilante no painel do Paladino.

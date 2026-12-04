@@ -60,9 +60,15 @@ export function applyRest(c: Character, kind: RestKind): void {
         if (sorc && sorcLv >= 20) c.combat.resources.sorcery = Math.min(sorc.max, (c.combat.resources.sorcery ?? sorc.max) + 4);
         // a Fúria dura 1 minuto: não sobrevive a um descanso (Frenesi cobra 1 de exaustão)
         if ((c.combat.marks ?? []).includes('frenzy')) c.combat.exhaustion = Math.min(6, (c.combat.exhaustion ?? 0) + 1);
-        c.combat.marks = (c.combat.marks ?? []).filter((m) => !['rage', 'frenzy', 'reckless', 'assassinate', 'dodge', 'sacredWeapon', 'vow', 'camouflage', 'draconicWard'].includes(m));
+        c.combat.marks = (c.combat.marks ?? []).filter((m) => !['rage', 'frenzy', 'reckless', 'assassinate', 'dodge', 'sacredWeapon', 'vow', 'camouflage', 'draconicWard', 'bladesong', 'agileParry', 'hexCurse', 'conqueror', 'giantsMight', 'kenseiShot', 'insightful'].includes(m));
         // Fúria Implacável: a CD volta a 10 depois de um descanso
         delete c.combat.resources.relentless;
+        // Contos do Além (Bardo dos Espíritos): o conto guardado se perde no descanso
+        delete c.combat.resources.spiritTale;
+        // Afiar a Lâmina (Kensei) dura 1 minuto
+        delete c.combat.resources.sharpenBlade;
+        // Surto de Poder (Magia de Guerra): sem nenhum, o descanso curto dá 1
+        if (characterResources(c).some((r) => r.id === 'powerSurge') && (c.combat.resources.powerSurge ?? 1) === 0) c.combat.resources.powerSurge = 1;
   } else {
         c.combat.hpTemp = 0;
         c.combat.deathSaves = { success: 0, fail: 0 };
@@ -90,6 +96,8 @@ export function applyRest(c: Character, kind: RestKind): void {
         // recupera metade dos dados de vida
         recoverHitDice(c);
         c.combat.resources = syncResources(c, c.combat.resources, true);
+        // Surto de Poder (Magia de Guerra): o descanso longo deixa só 1, não o máximo
+        if (c.combat.resources.powerSurge !== undefined) c.combat.resources.powerSurge = 1;
         saveSlotPools(c, syncSlotPools(c, true));
         // companheiro de patrulheiro volta com PV cheio
         if (c.companion) c.companion = { ...c.companion, hpCurrent: undefined };

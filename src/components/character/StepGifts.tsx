@@ -8,7 +8,7 @@ import { GiftVisual, optionLook, subclassLook } from './giftLook';
 import { ItemArtCard } from '@/components/ui/LoreTooltip';
 import type { GiftLook } from './giftLook';
 import { getClass } from '@/data/classes';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor } from '@/data/subclasses';
 import { clearSubclassChoices, creationChoices } from '@/engine/classChoices';
 import { STEP_GIFTS, SUBCLASS_TITLE, subclassAtCreation } from '@/engine/creationSummary';
 import { revalidateKit } from '@/engine/loadout';
@@ -50,7 +50,7 @@ function decisionsOf(char: StepProps['char']): Decision[] {
       hint: 'A grande escolha do 1º nível: dá poderes e magias agora e define o que vem nos níveis seguintes.',
       total: 1,
       chosen: char.subclassId ? [char.subclassId] : [],
-      options: subclassesFor(char.classId).map((s) => ({ id: s.id, label: s.label, look: subclassLook(s) })),
+      options: availableSubclassesFor(char.classId, char.subclassId).map((s) => ({ id: s.id, label: s.label, look: subclassLook(s) })),
     });
   }
   for (const c of creationChoices(char)) {
