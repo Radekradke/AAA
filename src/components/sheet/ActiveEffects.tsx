@@ -26,6 +26,13 @@ const MARKS: Record<string, { label: string; end: string }> = {
   draconicWard: { label: 'Proteção dracônica · resistência escolhida', end: '1 hora' },
   arcaneWard: { label: 'Proteção Arcana · absorção no painel de Mago', end: 'Confira os PV da proteção; encerra no descanso longo' },
   overchannel: { label: 'Sobrecarga · maximiza o dano permitido', end: 'Depois da magia afetada; usos reiniciam no descanso longo' },
+  bladesong: { label: 'Canção da Lâmina · +INT na CA e na concentração, +3 m', end: '1 minuto, incapacitado, armadura média/pesada, escudo ou arma com as duas mãos' },
+  agileParry: { label: 'Aparar Ágil · +2 de CA', end: 'Início do seu próximo turno' },
+  hexCurse: { label: 'Maldição da Lâmina · +proficiência no dano, crítico 19–20 contra o alvo', end: '1 minuto, alvo morre, você morre ou fica incapacitado' },
+  conqueror: { label: 'Conquistador Invencível · resistência a tudo, ataque a mais, crítico 19–20', end: '1 minuto' },
+  giantsMight: { label: 'Poder do Gigante · Grande, vantagem em FOR, dano extra 1× por turno', end: '1 minuto' },
+  insightful: { label: 'Luta Perspicaz · Ataque Furtivo sem vantagem contra o alvo lido', end: '1 minuto ou até ler outro alvo' },
+  kenseiShot: { label: 'Tiro do Kensei · +1d4 nos ataques à distância com arma kensei', end: 'Fim do seu turno' },
 };
 
 export function ActiveEffects({ char }: { char: Character }) {

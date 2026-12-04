@@ -10,7 +10,8 @@ import { rollRule } from '../rollRules';
 import { grantedSpells } from '../spellcasting';
 import { applyRest } from '../rest';
 import { specsAt } from '../classChoices';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor, subclassesFor } from '@/data/subclasses';
+import { setEnabledPacks } from '@/data/contentPacks';
 import { expertiseSlots } from '../levelUp';
 import { attacksPerAction } from '../extraAttack';
 import { initiativeRules } from '../initiative';
@@ -89,6 +90,21 @@ describe('Os 8 colégios do Bardo (5e 2014: PHB, XGE, TCE, VRGR)', () => {
     expect(subclassesFor('bard').map((s) => s.id).sort()).toEqual([...BARD_COLLEGES].sort());
     for (const id of BARD_COLLEGES) expect(st(bard(3, id)).college).toBe(id);
     expect(st(bard(2, null)).college).toBeNull();
+  });
+
+  it('pacotes de conteúdo: só o Livro do Jogador por padrão; cada livro ligado libera os seus colégios; a ficha mantém o dela', () => {
+    const ids = () => availableSubclassesFor('bard').map((s) => s.id);
+    try {
+      setEnabledPacks({});
+      expect(ids()).toEqual(['lore', 'valor']);
+      expect(availableSubclassesFor('bard', 'spirits').map((s) => s.id)).toEqual(['lore', 'valor', 'spirits']);
+      setEnabledPacks({ xge: true });
+      expect(ids()).toEqual(['lore', 'valor', 'glamour', 'swords', 'whispers']);
+      setEnabledPacks({ tce: true, vrgr: true });
+      expect(ids()).toEqual(['lore', 'valor', 'creation', 'eloquence', 'spirits']);
+    } finally {
+      setEnabledPacks({});
+    }
   });
 
   it('Glamour: Manto de Inspiração (5/8/11/14 PV temp., CAR alvos), Atuação Fascinante, Majestade (6º) e Majestade Inquebrável (14º)', () => {

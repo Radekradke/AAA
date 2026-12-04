@@ -3,7 +3,7 @@ import type { Character } from '@/types/character';
 import { Panel, SectionLabel } from '@/components/ui/Panel';
 import { useCharacterStore } from '@/store/characterStore';
 import { getClass } from '@/data/classes';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor } from '@/data/subclasses';
 import { catalogFor, chosenFor, pendingChoices } from '@/engine/classChoices';
 import { classLevelOf, subclassLevelFor } from '@/engine/levelUp';
 import { ChoicePicker } from './ChoicePicker';
@@ -40,7 +40,7 @@ export function PendingChoices({ char }: { char: Character }) {
             </div>
           </div>
           <div className="fv-choice-picker-grid">
-            {subclassesFor(char.classId).map((sub) => (
+            {availableSubclassesFor(char.classId, subPick).map((sub) => (
               <button key={sub.id} type="button" aria-pressed={subPick === sub.id} className={'fv-choice-opt' + (subPick === sub.id ? ' is-on' : '')} onClick={() => setSubPick(sub.id)}>
                 <span className="fv-choice-opt-top">
                   <span className="fv-choice-opt-name">{sub.label}</span>

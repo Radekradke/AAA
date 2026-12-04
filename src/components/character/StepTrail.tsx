@@ -3,7 +3,7 @@ import type { AbilityKey } from '@/types/dnd';
 import { ABILITY_KEYS } from '@/types/dnd';
 import type { AsiChoice, Character } from '@/types/character';
 import { CLASSES, getClass } from '@/data/classes';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor, subclassesFor } from '@/data/subclasses';
 import { isAsiLevel } from '@/data/classFeatures';
 import { FEATS, getFeat } from '@/data/feats';
 import { ABILITY_SHORT } from '@/data/skills';
@@ -118,7 +118,7 @@ function TrailLevel({ step, open, onToggle, onChange, onAuto }: { step: TrailSte
               <label>Subclasse
                 <select className="fv-input" aria-label={`Subclasse no ${level}º nível`} value={p.subclassId ?? ''} onChange={(e) => set({ subclassId: e.target.value || undefined, choices: undefined })}>
                   <option value="">Escolha…</option>
-                  {subclassesFor(classId).map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+                  {availableSubclassesFor(classId, p.subclassId).map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
                 </select>
               </label>
             )}

@@ -16,7 +16,7 @@ import { averageHp, ABILITY_CAP } from './levelUp';
 import type { Breakdown, Modifier } from './effects';
 import { breakdown, mod } from './effects';
 import { languagePicks, languagesLeftText, raceSkillProfs } from './originChoices';
-import { isArmorProficient, isWeaponProficient, proficienciesOf, proficiencySummary } from './proficiencies';
+import { baseWeaponId, isArmorProficient, isWeaponProficient, proficienciesOf, proficiencySummary } from './proficiencies';
 
 export interface DerivedAbility {
   key: AbilityKey;
@@ -68,6 +68,8 @@ export interface DerivedAttack {
   powerAttack?: string;
   /** Mestre em Armas Grandes: crítico ou derrubar alguém com arma corpo a corpo libera um ataque bônus. */
   gwmBonus?: boolean;
+  /** Arma kensei (Monge, XGE): Golpe Hábil e Tiro do Kensei valem com ela. */
+  kensei?: boolean;
   hitBreakdown: Breakdown;
   damageBreakdown: Breakdown;
 }
@@ -168,6 +170,9 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     }
   }
 
+  // Maldição da Lâmina (Lâmina Maldita): crítico em 19–20 contra o alvo amaldiçoado; Conquistador Invencível: 19–20
+  if ((char.combat?.marks ?? []).includes('hexCurse') || (char.combat?.marks ?? []).includes('conqueror')) critMin = Math.min(critMin, 19);
+
   // Resiliente (talento): concede proficiência na salvaguarda do atributo escolhido
   const resilientSave = (char.levelHistory ?? []).find(
     (r) => r.asi?.kind === 'feat' && r.asi.featId === 'resilient' && r.asi.ability,
@@ -179,6 +184,10 @@ export function deriveCharacter(char: Character): DerivedCharacter {
   if (levelIn('monk') >= 14) ABILITY_KEYS.forEach((k) => saveProfs.add(k));
   // Mente Escorregadia (Ladino 15º): proficiência em salvaguarda de SAB
   if (levelIn('rogue') >= 15) saveProfs.add('wis');
+  // Cortesão Elegante (Samurai 7º): SAB; se já tem, INT
+  if (subclassOf(char, 'fighter') === 'samurai' && levelIn('fighter') >= 7) saveProfs.add(saveProfs.has('wis') ? 'int' : 'wis');
+  // Mente de Ferro (Perseguidor Sombrio 7º): SAB; se já tem, INT
+  if (subclassOf(char, 'ranger') === 'gloomstalker' && levelIn('ranger') >= 7) saveProfs.add(saveProfs.has('wis') ? 'int' : 'wis');
   // Campeão Primal (Bárbaro 20º): FOR e CON +4, teto 24
   const primalChampion = levelIn('barbarian') >= 20;
 
@@ -244,6 +253,9 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     for (const a of abilityList) a.save += aura;
   }
 
+  // Magia Durável (Magia de Guerra 10º): concentrando, +2 em todas as salvaguardas
+  const durableMagic = subclassOf(char, 'wizard') === 'warmagic' && levelIn('wizard') >= 10 && !!char.combat?.concentration;
+  if (durableMagic) for (const a of abilityList) a.save += 2;
   // Anel/Manto de Proteção, Pedra da Sorte…: + em todas as salvaguardas
   const saveMagic = magicItems.reduce((n, m) => n + (m.magic.saves ?? 0), 0);
   if (saveMagic) for (const a of abilityList) a.save += saveMagic;
@@ -353,6 +365,16 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       .flatMap(([, ids]) => ids),
   );
   if (styles.has('defense') && armor) acParts.push(mod('ac', 1, 'Estilo de Luta: Defesa', 'class', { label: 'usando armadura' }));
+  const marks = char.combat?.marks ?? [];
+  // Alma da Forja (Clérigo da Forja 6º): +1 de CA com armadura pesada
+  if (subclassOf(char, 'cleric') === 'forge' && levelIn('cleric') >= 6 && armor?.category === 'pesada') acParts.push(mod('ac', 1, 'Alma da Forja', 'subclass', { label: 'armadura pesada' }));
+  // Canção da Lâmina (Cantor da Lâmina 2º): + INT (mín. 1) sem armadura média/pesada nem escudo
+  const bladesong = marks.includes('bladesong') && armor?.category !== 'média' && armor?.category !== 'pesada' && !char.equipped.shield;
+  if (bladesong) acParts.push(mod('ac', Math.max(1, abilities.int.mod), 'Canção da Lâmina', 'subclass', { label: 'modificador de INT' }));
+  // Magia Durável (Magia de Guerra 10º): concentrando, +2 de CA (e +2 nas salvaguardas, abaixo)
+  if (durableMagic) acParts.push(mod('ac', 2, 'Magia Durável', 'subclass', { label: 'concentrando' }));
+  // Aparar Ágil (Kensei 3º): +2 de CA até o início do próximo turno
+  if (marks.includes('agileParry')) acParts.push(mod('ac', 2, 'Aparar Ágil', 'subclass', { label: 'até o início do seu próximo turno' }));
   // magias ativas: Escudo (+5), Escudo da Fé (+2), Acelerar (+2)…
   for (const e of spellEffects) if (e.ac) acParts.push(mod('ac', e.ac, e.name, 'spell'));
   let acBd = breakdown(acParts, acNote);
@@ -428,6 +450,17 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       ? mod('speed', -3, armorItem!.name, 'item', { unit: 'm', label: `exige FOR ${armor.strReq}` })
       : null,
   ]);
+  // Mobilidade Superior (Batedor 9º): +3 m
+  if (subclassOf(char, 'rogue') === 'scout' && levelIn('rogue') >= 9) {
+    speedBd.parts.push(mod('speed', 3, 'Mobilidade Superior', 'subclass', { unit: 'm' }));
+    speedBd.total += 3;
+  }
+  // Canção da Lâmina: +3 m (mesmas condições da CA)
+  const songOn = (char.combat?.marks ?? []).includes('bladesong') && armor?.category !== 'média' && armor?.category !== 'pesada' && !char.equipped.shield;
+  if (songOn) {
+    speedBd.parts.push(mod('speed', 3, 'Canção da Lâmina', 'subclass', { unit: 'm' }));
+    speedBd.total += 3;
+  }
   // Acelerar: deslocamento dobrado (depois de todos os bônus)
   const hasted = spellEffects.find((e) => e.speedDouble);
   if (hasted) {
@@ -466,22 +499,39 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     initHalf ? mod('initiative', initHalf.value, initHalf.label, 'class', { label: 'meia proficiência' }) : null,
     ...feats.map((f) => (f.initiativeBonus ? mod('initiative', f.initiativeBonus, f.label, 'feat') : null)),
     ...subclasses.map((sub) => sub.bonuses?.initiativeBonus ? mod('initiative', sub.bonuses.initiativeBonus, sub.label, 'subclass') : null),
+    // Audácia Arrojada (Espadachim 3º): + CAR; Emboscada Temível (Perseguidor Sombrio 3º): + SAB
+    subclassOf(char, 'rogue') === 'swashbuckler' && levelIn('rogue') >= 3 ? mod('initiative', abilities.cha.mod, 'Audácia Arrojada', 'subclass', { label: 'modificador de CAR' }) : null,
+    subclassOf(char, 'ranger') === 'gloomstalker' && levelIn('ranger') >= 3 ? mod('initiative', abilities.wis.mod, 'Emboscada Temível', 'subclass', { label: 'modificador de SAB' }) : null,
+    // Astúcia Tática (Magia de Guerra 2º): + INT; Aura da Sentinela (Vigilantes 7º): + proficiência
+    subclassOf(char, 'wizard') === 'warmagic' && levelIn('wizard') >= 2 ? mod('initiative', abilities.int.mod, 'Astúcia Tática', 'subclass', { label: 'modificador de INT' }) : null,
+    subclassOf(char, 'paladin') === 'watchers' && levelIn('paladin') >= 7 ? mod('initiative', prof, 'Aura da Sentinela', 'subclass', { label: 'bônus de proficiência' }) : null,
     ...checkItems.map((m) => mod('initiative', m.magic.checks!, m.name, 'item', { label: 'testes de atributo' })),
   ]);
 
   // ---- Perícias (proficiências: escolhas + antecedente + raça; expertise dobra) ----
   const skillProfs = new Set<SkillKey>([...char.skillProfs, ...bg.skills, ...raceSkillProfs(char)]);
+  const expertiseScout: SkillKey[] = [];
   // perícias vindas de escolhas de classe: Colégio do Conhecimento (3) e Influência Enganadora
   for (const [k, ids] of Object.entries(char.choices ?? {})) {
-    if (/\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill)$/.test(k)) ids.forEach((id) => skillProfs.add(id as SkillKey));
+    if (/\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill)$/.test(k)) ids.forEach((id) => skillProfs.add(id as SkillKey));
     if (k.endsWith('.invocation') && ids.includes('beguilingInfluence')) {
       skillProfs.add('deception');
       skillProfs.add('persuasion');
     }
   }
+  const samuraiCourtier = subclassOf(char, 'fighter') === 'samurai' && levelIn('fighter') >= 7;
+  // Sobrevivencialista (Batedor 3º): Natureza e Sobrevivência com proficiência dobrada
+  if (subclassOf(char, 'rogue') === 'scout' && levelIn('rogue') >= 3) {
+    for (const k of ['nature', 'survival'] as SkillKey[]) {
+      skillProfs.add(k);
+      expertiseScout.push(k);
+    }
+  }
+  // Treino de Guerra e Canção (Cantor da Lâmina 2º): proficiência em Atuação
+  if (subclassOf(char, 'wizard') === 'bladesinging' && levelIn('wizard') >= 2) skillProfs.add('performance');
   // condições que dão desvantagem em testes de atributo (Envenenado, Amedrontado)
   const checkCondition = (char.combat?.conditions ?? []).find((x) => x === 'Envenenado' || x === 'Amedrontado');
-  const expertiseSet = new Set<SkillKey>(char.skillExpertise ?? []);
+  const expertiseSet = new Set<SkillKey>([...(char.skillExpertise ?? []), ...expertiseScout]);
   // Bênçãos do Conhecimento: proficiência dobrada nas duas perícias escolhidas
   for (const [k, ids] of Object.entries(char.choices ?? {})) {
     if (k.endsWith('.knowledgeSkills')) ids.forEach((id) => expertiseSet.add(id as SkillKey));
@@ -490,7 +540,9 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     const proficient = skillProfs.has(sk.key);
     const expertise = proficient && expertiseSet.has(sk.key);
     const half = proficient ? null : halfProfFor(sk.ability);
-    const bonus = abilities[sk.ability].mod + (expertise ? prof * 2 : proficient ? prof : half?.value ?? 0) + checkMagic;
+    // Cortesão Elegante (Samurai 7º): + SAB em Persuasão
+    const courtier = sk.key === 'persuasion' && samuraiCourtier ? Math.max(0, abilities.wis.mod) : 0;
+    const bonus = abilities[sk.ability].mod + (expertise ? prof * 2 : proficient ? prof : half?.value ?? 0) + checkMagic + courtier;
     const disadvantage =
       exhaustion >= 1 ? 'exaustão'
       : checkCondition ? checkCondition.toLowerCase()
@@ -530,13 +582,21 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     const w = resolveItemData(it).weapon;
     if (!w) continue;
     let abilKey: AbilityKey = 'str';
+    // Armas Kensei (Monge Kensei 3º): as escolhidas contam como armas de monge, inclusive à distância
+    const kensei = subclassOf(char, 'monk') === 'kensei' && monkLv >= 3 && (char.choices?.['monk.kenseiWeapons'] ?? []).includes(baseWeaponId(it) ?? '');
     // Artes Marciais: armas de monge (espada curta e armas simples corpo a corpo sem Duas mãos/Pesada) usam FOR ou DES
-    const monkWeapon = monkLv >= 1 && !armor && !char.equipped.shield && w.range === 'melee' &&
-      (/espada curta/i.test(it.name) || (w.type === 'simple' && !w.properties.includes('Duas mãos') && !w.properties.includes('Pesada')));
+    const monkWeapon = monkLv >= 1 && !armor && !char.equipped.shield && (kensei || (w.range === 'melee' &&
+      (/espada curta/i.test(it.name) || (w.type === 'simple' && !w.properties.includes('Duas mãos') && !w.properties.includes('Pesada')))));
     if (w.range === 'ranged') abilKey = 'dex';
     else if (w.finesse || monkWeapon) abilKey = abilities.dex.mod > abilities.str.mod ? 'dex' : 'str';
+    // Guerreiro Maldito (Lâmina Maldita 1º): a arma da mão principal (sem Duas mãos, salvo arma de pacto) usa CAR
+    const pactBlade = (char.choices?.['warlock.pact'] ?? []).includes('blade');
+    const hexWarrior = subclassOf(char, 'warlock') === 'hexblade' && levelIn('warlock') >= 1 && it.uid === char.equipped.mainHand && (!w.properties.includes('Duas mãos') || pactBlade);
+    if (hexWarrior && abilities.cha.mod > abilities[abilKey].mod) abilKey = 'cha';
     const abilMod = abilities[abilKey].mod;
     const magic = weaponMagicBonus(w);
+    // Afiar a Lâmina (Kensei 11º): +1 a +3 no ataque e dano com arma kensei sem bônus mágico
+    const sharpen = Math.min(3, char.combat?.resources?.sharpenBlade ?? 0);
     const srcType = it.homebrew ? 'homebrew' : 'item';
     // Duelo: arma corpo a corpo numa mão só, sem outra arma empunhada
     const heldWeapons = [char.equipped.mainHand, char.equipped.offHand]
@@ -553,6 +613,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       styles.has('archery') && w.range === 'ranged' ? mod('attack', 2, 'Estilo de Luta: Arquearia', 'class') : null,
       // Arma Sagrada (Canalizar Divindade, Devoção): + CAR (mín. 1) no ataque por 1 minuto
       (char.combat?.marks ?? []).includes('sacredWeapon') && it.uid === (char.combat.sacredWeaponUid ?? char.equipped.mainHand) ? mod('attack', Math.max(1, abilities.cha.mod), 'Arma Sagrada', 'class') : null,
+      sharpen && kensei && !magic ? mod('attack', sharpen, 'Afiar a Lâmina', 'subclass', { label: `${sharpen} ki` }) : null,
     ]);
     const weaponData = resolveItemData(it);
     const magicActive = itemIsActive(char, it, !!weaponData.attunement) && (!weaponData.requiresActivation || it.activated);
@@ -570,6 +631,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
         dmgAbil ? mod('damage', dmgAbil, ABILITY_LABELS[abilKey], 'ability') : null,
         magic ? mod('damage', magic, it.name, srcType, { label: `Mágica +${magic}` }) : null,
         dueling ? mod('damage', 2, 'Estilo de Luta: Duelo', 'class') : null,
+        sharpen && kensei && !magic ? mod('damage', sharpen, 'Afiar a Lâmina', 'subclass', { label: `${sharpen} ki` }) : null,
       ],
       `${w.damageDice}d${w.damageDie} ${w.damageType}${bonusDamage ? ` + ${bonusDamage.dice}d${bonusDamage.die} ${bonusDamage.type}` : ''} + modificadores`,
     );
@@ -605,6 +667,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       weapon: true,
       powerAttack,
       gwmBonus,
+      kensei: kensei || undefined,
       hitBreakdown: hitBd,
       damageBreakdown: dmgBd,
     });
@@ -721,7 +784,13 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     : null;
   // Visão do Diabo (invocação): enxerga normalmente no escuro, mágico ou não, até 36 m
   const devilsSight = (char.choices?.['warlock.invocation'] ?? []).includes('devilsSight');
-  const darkvision = devilsSight && (racialDark?.range ?? 0) <= 36 ? { range: 36, source: 'Visão do Diabo (inclui escuridão mágica)' } : racialDark;
+  let darkvision = devilsSight && (racialDark?.range ?? 0) <= 36 ? { range: 36, source: 'Visão do Diabo (inclui escuridão mágica)' } : racialDark;
+  // Visão Umbral (Perseguidor Sombrio 3º): 18 m, ou +9 m se já tinha; Runa da Pedra: 36 m
+  if (subclassOf(char, 'ranger') === 'gloomstalker' && levelIn('ranger') >= 3) {
+    const r = racialDark ? racialDark.range + 9 : 18;
+    if (!darkvision || r > darkvision.range) darkvision = { range: r, source: 'Visão Umbral' };
+  }
+  if (subclassOf(char, 'fighter') === 'runeknight' && (char.choices?.['fighter.runes'] ?? []).includes('stone') && (!darkvision || darkvision.range < 36)) darkvision = { range: 36, source: 'Runa da Pedra' };
   // "1 idioma à escolha" (raça/sub-raça) e os do antecedente viram escolhas reais
   const langPicks = languagePicks(char);
   const languages = Array.from(
@@ -729,7 +798,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       ...langPicks.fixed,
       ...subclasses.flatMap((sub) => sub.bonuses?.languages ?? []),
       ...(char.extraLanguages ?? []),
-      ...Object.entries(char.choices ?? {}).filter(([k]) => /\.(knowledgeLanguages|prodigyLanguage|favoredLanguage)$/.test(k)).flatMap(([, v]) => v),
+      ...Object.entries(char.choices ?? {}).filter(([k]) => /\.(knowledgeLanguages|prodigyLanguage|favoredLanguage|mastermindLanguages)$/.test(k)).flatMap(([, v]) => v),
       ...feats.flatMap((f) => f.languages ?? []),
       // Feiticeiro Dracônico: Ancestral Dragão ensina Dracônico
       ...(subclassOf(char, 'sorcerer') === 'draconic' ? ['Dracônico'] : []),
@@ -764,6 +833,15 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     // Pureza do Corpo (Monge 10º): imune a doenças e veneno
     ...(levelIn('monk') >= 10 ? [{ value: 'veneno (imune) e doenças', source: 'Pureza do Corpo' }] : []),
     ...(subclassOf(char, 'cleric') === 'war' && levelIn('cleric') >= 17 ? [{ value: 'concussão, cortante e perfurante (armas não mágicas)', source: 'Avatar da Batalha' }] : []),
+    // Forja: Alma da Forja (6º) e Santo da Forja e do Fogo (17º)
+    ...(subclassOf(char, 'cleric') === 'forge' && levelIn('cleric') >= 17 ? [{ value: 'fogo (imune)', source: 'Santo da Forja e do Fogo' }]
+      : subclassOf(char, 'cleric') === 'forge' && levelIn('cleric') >= 6 ? [{ value: 'fogo', source: 'Alma da Forja' }] : []),
+    ...(subclassOf(char, 'cleric') === 'forge' && levelIn('cleric') >= 17 && armor?.category === 'pesada' ? [{ value: 'concussão, cortante e perfurante (não mágicos, com armadura pesada)', source: 'Santo da Forja e do Fogo' }] : []),
+    // Feitiçaria da Tempestade: Coração da Tempestade (6º) e Alma do Vento (18º)
+    ...(subclassOf(char, 'sorcerer') === 'storm' && levelIn('sorcerer') >= 18 ? [{ value: 'elétrico e trovejante (imune)', source: 'Alma do Vento' }]
+      : subclassOf(char, 'sorcerer') === 'storm' && levelIn('sorcerer') >= 6 ? [{ value: 'elétrico e trovejante', source: 'Coração da Tempestade' }] : []),
+    // Runa da Colina (Cavaleiro Rúnico): resistência a veneno
+    ...(subclassOf(char, 'fighter') === 'runeknight' && (char.choices?.['fighter.runes'] ?? []).includes('hill') ? [{ value: 'veneno', source: 'Runa da Colina' }] : []),
   ];
   const grantedProficiencies = subclasses.flatMap((sub) => sub.bonuses?.proficiencies ?? []);
 

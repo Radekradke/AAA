@@ -72,11 +72,11 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
   // Bardo das Espadas: qual Floreio de Lâmina (o número é rolado ao confirmar o dano)
   const [flourish, setFlourish] = useState<{ id: FlourishId; free: boolean } | null>(null);
   const hasOptions =
-    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish;
+    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish || !!avail.divineFury || !!avail.dreadAmbusher || !!avail.giantsMight || !!avail.fireRune || !!avail.hexCurse || !!avail.deftStrike || avail.kenseiShot || !!avail.songOfVictory;
 
   const openDamage = (crit: boolean, powered = false) => {
     // Furtivo já ligado por padrão quando ainda não foi usado neste turno
-    setChoice({ crit, sneak: !!avail.sneak && !avail.sneak.used, divineStrike: !!avail.divineStrike && !avail.divineStrike.used, lifedrinker: !!avail.lifedrinker, power: powered });
+    setChoice({ crit, sneak: !!avail.sneak && !avail.sneak.used, divineStrike: !!avail.divineStrike && !avail.divineStrike.used, lifedrinker: !!avail.lifedrinker, power: powered, divineFury: !!avail.divineFury && !avail.divineFury.used, giantsMight: !!avail.giantsMight && !avail.giantsMight.used });
     setStun(false);
     setFlourish(null);
     setStage({ kind: 'damage' });
@@ -142,6 +142,17 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
     const spentInsp = (avail.psychicBlades && c.psychicBlades && !avail.psychicBlades.used && avail.psychicBlades.left > 0 ? 1 : 0) + (c.flourish && !c.flourish.free ? 1 : 0);
     if (spentInsp) store.setResource(char.id, 'inspiration', Math.max(0, (avail.psychicBlades?.left ?? avail.flourish?.left ?? 0) - spentInsp));
     if (spentInsp && avail.psychicBlades && c.psychicBlades) store.markTurn(char.id, 'psychicBlades');
+    if (avail.divineFury && c.divineFury && !avail.divineFury.used) store.markTurn(char.id, 'divineFury');
+    if (avail.dreadAmbusher && c.dreadAmbusher && !avail.dreadAmbusher.used) store.markTurn(char.id, 'dreadAmbusher');
+    if (avail.giantsMight && c.giantsMight && !avail.giantsMight.used) store.markTurn(char.id, 'giantsMight');
+    if (avail.deftStrike && c.deftStrike && !avail.deftStrike.used && avail.deftStrike.ki > 0) {
+      store.markTurn(char.id, 'deftStrike');
+      store.setResource(char.id, 'ki', avail.deftStrike.ki - 1);
+    }
+    if (avail.fireRune && c.fireRune && avail.fireRune.left > 0) {
+      store.setResource(char.id, 'rune-fire', avail.fireRune.left - 1);
+      toast(`Runa do Fogo: salvaguarda de FOR CD ${avail.fireRune.dc} ou o alvo fica impedido e sofre 2d6 de fogo no início de cada turno por 1 minuto (repete a salvaguarda no fim de cada turno).`, { tone: 'info', ms: 9000 });
+    }
     if (c.flourish && fl) {
       store.markTurn(char.id, 'flourish');
       toast(`${fl.label}${c.flourish.free ? ' (Floreio do Mestre, d6)' : ''}: +${c.flourish.value} no dano; ${fl.effect(c.flourish.value)}.`, { tone: 'info' });
@@ -380,6 +391,44 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
             </span>
           )}
 
+          {(avail.divineFury || avail.dreadAmbusher || avail.giantsMight || avail.deftStrike) && (
+            <span className="fv-atk-group">
+              <small>Subclasse · 1× por turno cada</small>
+              <span className="fv-atk-chips">
+                {avail.divineFury &&
+                  chip(!!choice.divineFury && !avail.divineFury.used, `Fúria Divina +1d6+${avail.divineFury.flat}${avail.divineFury.used ? ' (usada)' : ''}`, () => setChoice((c) => ({ ...c, divineFury: !c.divineFury })), {
+                    disabled: avail.divineFury.used,
+                    title: 'Caminho do Fanático: em Fúria, o primeiro acerto com arma de cada turno causa 1d6 + metade do nível de bárbaro (radiante ou necrótico, escolhido no 3º nível).',
+                  })}
+                {avail.dreadAmbusher &&
+                  chip(!!choice.dreadAmbusher && !avail.dreadAmbusher.used, `Emboscada Temível +1d8${avail.dreadAmbusher.used ? ' (usada)' : ''}`, () => setChoice((c) => ({ ...c, dreadAmbusher: !c.dreadAmbusher })), {
+                    disabled: avail.dreadAmbusher.used,
+                    title: 'Perseguidor Sombrio: só no seu 1º turno do combate, ao usar a ação Atacar, você faz um ataque a mais; se ele acertar, +1d8 do tipo da arma.',
+                  })}
+                {avail.giantsMight &&
+                  chip(!!choice.giantsMight && !avail.giantsMight.used, `Poder do Gigante +1d${avail.giantsMight.die}${avail.giantsMight.used ? ' (usado)' : ''}`, () => setChoice((c) => ({ ...c, giantsMight: !c.giantsMight })), {
+                    disabled: avail.giantsMight.used,
+                    title: 'Cavaleiro Rúnico: enquanto o Poder do Gigante dura, um ataque por turno causa dano extra.',
+                  })}
+                {avail.deftStrike &&
+                  chip(!!choice.deftStrike && !avail.deftStrike.used, `Golpe Hábil +1d${avail.deftStrike.die} (1 ki)${avail.deftStrike.used ? ' (usado)' : ''}`, () => setChoice((c) => ({ ...c, deftStrike: !c.deftStrike })), {
+                    disabled: avail.deftStrike.used || avail.deftStrike.ki <= 0,
+                    title: 'Kensei: ao acertar com arma kensei, gaste 1 ki para somar o dado de artes marciais, uma vez por turno.',
+                  })}
+              </span>
+            </span>
+          )}
+
+          {avail.fireRune && (
+            <span className="fv-atk-group">
+              {chip(!!choice.fireRune && avail.fireRune.left > 0, 'Invocar Runa do Fogo +2d6 fogo', () => setChoice((c) => ({ ...c, fireRune: !c.fireRune })), {
+                disabled: avail.fireRune.left <= 0,
+                title: `Ao acertar com arma: +2d6 de fogo e salvaguarda de FOR (CD ${avail.fireRune.dc}) ou o alvo fica impedido por 1 minuto.`,
+              })}
+              <small>{avail.fireRune.left > 0 ? `${avail.fireRune.left} uso(s) · volta no descanso curto` : 'já usada até o descanso'}</small>
+            </span>
+          )}
+
           {stunOk && monk && (
             <span className="fv-atk-group">
               <small>Monge · {monk.kiLeft}/{monk.kiMax} ki</small>
@@ -391,7 +440,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
             </span>
           )}
 
-          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker) && (
+          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker || avail.hexCurse || avail.kenseiShot || avail.songOfVictory) && (
             <span className="fv-atk-group">
               <small>Ligados (valem em todo acerto)</small>
               <span className="fv-atk-chips">
@@ -399,6 +448,9 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
                 {avail.hex && chip(hasMark(char, 'hex'), 'Bruxaria +1d6 necrótico', () => mark('hex'))}
                 {avail.huntersMark && chip(hasMark(char, 'huntersMark'), 'Marca do Caçador +1d6', () => mark('huntersMark'))}
                 {avail.improvedSmite && <span className="fv-atk-fixed">Destruição Aprimorada +1d8 radiante</span>}
+                {avail.hexCurse && chip(true, `Maldição da Lâmina +${avail.hexCurse.bonus}`, () => mark('hexCurse'), { title: 'Só contra o alvo amaldiçoado. Toque para encerrar a maldição.' })}
+                {avail.kenseiShot && <span className="fv-atk-fixed">Tiro do Kensei +1d4</span>}
+                {avail.songOfVictory && <span className="fv-atk-fixed">Canção da Vitória +{avail.songOfVictory.bonus}</span>}
                 {avail.lifedrinker &&
                   chip(!!choice.lifedrinker, `Bebedor de Vida +${avail.lifedrinker.bonus} necrótico`, () => setChoice((c) => ({ ...c, lifedrinker: !c.lifedrinker })), {
                     title: 'Invocação: soma CAR de dano necrótico quando acerta com a arma de pacto. Desligue se este ataque não é com ela.',

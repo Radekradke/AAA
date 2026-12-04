@@ -65,7 +65,7 @@ export function skillBudget(char: Character): SkillBudget {
   // perícias que vieram dos Dons (Bênçãos do Conhecimento, Acólito da Natureza…)
   const giftSkills = new Set<SkillKey>(
     Object.entries(char.choices ?? {})
-      .filter(([k]) => /\.(knowledgeSkills|natureSkill|loreSkills|squatSkill|prodigySkill|skillExpertSkill)$/.test(k))
+      .filter(([k]) => /\.(knowledgeSkills|natureSkill|loreSkills|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill)$/.test(k))
       .flatMap(([, v]) => v) as SkillKey[],
   );
   const granted = new Set<SkillKey>([...bgSkills, ...raceSkills, ...giftSkills]);

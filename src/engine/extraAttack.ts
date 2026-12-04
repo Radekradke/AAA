@@ -20,6 +20,7 @@ export function attacksPerAction(char: Character): { count: number; source: stri
     if (['barbarian', 'monk', 'paladin', 'ranger'].includes(classId) && level >= 5) offer(2, 'Ataque Extra');
     if (classId === 'bard' && level >= 6 && subclassOf(char, 'bard') === 'valor') offer(2, 'Ataque Extra (Colégio da Bravura)');
     if (classId === 'bard' && level >= 6 && subclassOf(char, 'bard') === 'swords') offer(2, 'Ataque Extra (Colégio das Espadas)');
+    if (classId === 'wizard' && level >= 6 && subclassOf(char, 'wizard') === 'bladesinging') offer(2, 'Ataque Extra (Cantor da Lâmina; um dos ataques pode ser um truque)');
     if (classId === 'warlock' && level >= 5 && (char.choices?.['warlock.invocation'] ?? []).includes('thirstingBlade')) offer(2, 'Lâmina Sedenta (só com a arma de pacto)');
   }
   return best;

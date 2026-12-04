@@ -6,7 +6,7 @@ import { ABILITY_KEYS } from '@/types/dnd';
 import type { AbilityKey, SkillKey } from '@/types/dnd';
 import { ABILITY_LABELS, ABILITY_SHORT, SKILLS } from '@/data/skills';
 import { BACKGROUNDS } from '@/data/backgrounds';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor } from '@/data/subclasses';
 import { subclassLevelFor } from '@/engine/levelUp';
 import { racialBonusFor, abilityModifier } from '@/engine/modifiers';
 import { modStr } from '@/engine/dice';
@@ -33,7 +33,7 @@ export function CharacterEditModal({ char, onClose }: Props) {
       skillProfs: char.skillProfs.includes(k) ? char.skillProfs.filter((x) => x !== k) : [...char.skillProfs, k],
     });
 
-  const subs = subclassesFor(char.classId);
+  const subs = availableSubclassesFor(char.classId, char.subclassId);
   const subLevel = subclassLevelFor(char.classId);
   const canPickSub = char.level >= subLevel && subs.length > 0;
 

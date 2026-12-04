@@ -1,4 +1,4 @@
-# Auditoria — Bárbaro (PHB 2014), nível 1 ao 20
+# Auditoria — Bárbaro (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático (a ficha aplica sozinha) · 🎲 rola/conta (a ficha rola ou controla o uso) · 📋 texto (regra narrativa, só explicação) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -35,6 +35,16 @@ Legenda: ✅ automático (a ficha aplica sozinha) · 🎲 rola/conta (a ficha ro
 - O descanso encerra a Fúria e o Imprudente; o Frenesi cobra a exaustão.
 - O "Em Fúria" do ataque também gasta o uso, e o × nos efeitos ativos encerra a Fúria do jeito certo.
 
+## Caminho do Fanático (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Fúria Divina (1d6 + metade do nível, 1× por turno em Fúria) | ✅ | Dano da arma, ligada por padrão em Fúria |
+| 3 | Guerreiro dos Deuses | 📋 | Lembrete no painel da subclasse |
+| 6 | Foco Fanático (rola de novo uma salvaguarda por Fúria) | 📋 | Lembrete |
+| 10 | Presença Zelosa (ação bônus, 1× por descanso longo) | 🎲 | Painel: gasta o uso e a ação bônus |
+| 14 | Fúria Além da Morte | 📋 | Lembrete |
+
 ## Testes
 - `src/engine/__tests__/barbarianArc.test.ts`: usos e dano da Fúria do 1 ao 20, CA, deslocamento, iniciativa, Crítico Brutal, Campeão Primitivo, Sentido de Perigo, Força Indomável, Fúria Implacável, Urso e Furioso.
 - `e2e/barbaro.e2e.ts`: entrar em Fúria (uso, resistência no dano), Fúria Implacável, Frenesi, Imprudente e teste de FOR com vantagem.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Caminho do Fanático.

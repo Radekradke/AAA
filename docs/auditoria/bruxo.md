@@ -1,4 +1,4 @@
-# Auditoria — Bruxo (PHB 2014), nível 1 ao 20
+# Auditoria — Bruxo (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -32,7 +32,18 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 10 | Escudo Mental (resistência psíquica) | 🔧 ✅ | Nas resistências |
 | 14 | Criar Servo | 📋 | |
 
+## A Lâmina Maldita (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 1 | Lista de magias expandida | ✅ | Magias → Aprender |
+| 1 | Guerreiro Maldito (CAR na arma da mão principal; média, escudo, marciais) | ✅ | Ataques e proficiências |
+| 1 | Maldição da Lâmina (+proficiência no dano, crítico 19–20, cura ao matar) | ✅ | Painel liga; dano e crítico aplicam sozinhos; "Alvo morreu" cura |
+| 6 | Espectro Amaldiçoado | 🎲 | Painel |
+| 10 | Armadura de Maldições (d6 ≥ 4) | 🎲 | Painel: rola o d6 |
+| 14 | Mestre das Maldições | 📋 | Texto do botão "Alvo morreu" |
+
 ## Testes
 - `src/engine/__tests__/warlockArc.test.ts`: espaços de pacto por nível, Pacto da Corrente e da Lâmina, invocações que viram magia, Arcano Místico e Mestre Místico, Corruptor, Arquifada e Grande Antigo.
 - `e2e/bruxo.e2e.ts`: Mestre Místico devolve os espaços, Bênção do Tinhoso dá PV temporários, Resiliência Infernal vira resistência na ficha.
 - `e2e/invocacoes.e2e.ts` (já existia): invocações à vontade e 1×/descanso, Visão do Diabo, Bebedor de Vida, Arcano Místico.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: A Lâmina Maldita.

@@ -1,4 +1,4 @@
-# Auditoria — Ladino (PHB 2014), nível 1 ao 20
+# Auditoria — Ladino (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -43,6 +43,35 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 - Evasão: Monge 7º e Caçador 15º (Defesa Superior) usam os mesmos chips.
 - Esquiva Sobrenatural: Caçador 15º.
 
+## Espadachim (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Jogo de Pés Elegante | 📋 | Lembrete |
+| 3 | Audácia Arrojada (+CAR na iniciativa; Furtivo no duelo) | ✅ | Iniciativa; regra do Furtivo no lembrete |
+| 9 | Panache | 🎲 | Painel: gasta a ação |
+| 13 | Manobra Elegante | 🎲 | Painel: gasta a ação bônus |
+| 17 | Mestre Duelista (descanso curto) | 🎲 | Painel |
+
+## Inquisitivo, Mentor e Batedor (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Inquisitivo: Ouvido para Mentiras (Intuição mínimo 8) | ✅ | Rolagem da perícia |
+| 3 | Inquisitivo: Olho para Detalhes e Luta Perspicaz | 🎲 | Painel: gasta a ação bônus; a Luta Perspicaz fica marcada |
+| 9 | Inquisitivo: Olhar Firme | ✅ | Vantagem em Percepção e Investigação se andou até metade |
+| 13 | Inquisitivo: Olho Infalível (SAB vezes) | 🎲 | Painel |
+| 17 | Inquisitivo: Olho para Fraquezas (+3d6) | ✅ | Ataque Furtivo com a Luta Perspicaz ativa |
+| 3 | Mentor: Mestre da Intriga (ferramentas, 2 idiomas) | ✅ | Escolhas e proficiências |
+| 3 | Mentor: Mestre das Táticas (Ajudar como ação bônus) | 🎲 | Painel |
+| 9/17 | Mentor: Manipulador Perspicaz e Alma Enganadora | 📋 | Lembretes |
+| 13 | Mentor: Desvio | 🎲 | Painel (reação) |
+| 3 | Batedor: Sobrevivencialista (Natureza e Sobrevivência dobradas) | ✅ | Perícias |
+| 3 | Batedor: Escaramuçador | 🎲 | Painel (reação) |
+| 9 | Batedor: Mobilidade Superior (+3 m) | ✅ | Deslocamento |
+| 13 | Batedor: Mestre da Emboscada (vantagem na iniciativa) | ✅ | Rolar Iniciativa |
+| 17 | Batedor: Golpe Súbito | 📋 | Lembrete |
+
 ## Testes
 - `src/engine/__tests__/rogueArc.test.ts`: expertise, dados do Furtivo e armas válidas, idiomas e salvaguarda de SAB, o que liga em cada nível, Esquiva/Evasão (e Monge/Caçador), Talento Confiável, Ladrão (Furtividade Suprema e Reflexos), Assassino (kits e CD do Golpe Mortal), espaços do Trapaceiro Arcano.
 - `e2e/ladino.e2e.ts`: Disparada dobra o deslocamento, Esquiva corta o dano e gasta a reação, Evasão zera o dano, Talento Confiável transforma um 1 em 10.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Espadachim.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Inquisitivo, Mentor e Batedor.

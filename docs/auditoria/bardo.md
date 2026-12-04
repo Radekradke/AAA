@@ -1,6 +1,6 @@
 # Auditoria — Bardo (5e 2014), nível 1 ao 20, com os 8 colégios
 
-Colégios: Conhecimento e Bravura (Livro do Jogador); Glamour, Espadas e Sussurros (Guia de Xanathar); Criação e Eloquência (Caldeirão de Tasha); Espíritos (Van Richten). Os seis de fora do PHB não são SRD: `source` em `src/data/subclasses.ts` marca o livro.
+Colégios: Conhecimento e Bravura (Livro do Jogador); Glamour, Espadas e Sussurros (Guia de Xanathar); Criação e Eloquência (Caldeirão de Tasha); Espíritos (Van Richten). Os seis de fora do PHB não são SRD: `source` em `src/data/subclasses.ts` marca o livro, e eles só aparecem para escolher com o pacote ligado em Configurações → Pacotes de conteúdo (Xanathar, Tasha ou Van Richten). Uma ficha que já tem o colégio continua funcionando com o pacote desligado.
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 

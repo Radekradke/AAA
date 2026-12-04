@@ -4,11 +4,41 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.2] — 2026-12-04
+
 ### Adicionado
+- **As subclasses leves do Xanathar e do Tasha**, com auditoria em `docs/auditoria/`:
+  - **Guerreiro, Samurai:** Espírito de Luta com PV temporários, Cortesão Elegante (SAB na Persuasão e salvaguarda), Espírito Incansável na iniciativa e Força Antes da Morte.
+  - **Ladino, Inquisitivo:** Intuição nunca abaixo de 8, Luta Perspicaz, Olhar Firme, Olho Infalível e +3d6 no Furtivo (Olho para Fraquezas).
+  - **Ladino, Mentor:** ferramentas e idiomas, Ajudar como ação bônus e Desvio.
+  - **Ladino, Batedor:** Natureza e Sobrevivência dobradas, +3 m, vantagem na iniciativa e Escaramuçador.
+  - **Feiticeiro, Feitiçaria da Tempestade:** Primordial, resistência e depois imunidade a elétrico e trovejante, Magia Tempestuosa, Fúria da Tempestade e Alma do Vento.
+  - **Mago, Magia de Guerra:** INT na iniciativa, Deflexão Arcana, Surto de Poder com a regra de descanso e Magia Durável (+2 de CA e salvaguardas concentrando).
+  - **Paladino, Juramento dos Vigilantes:** magias, Canalizar, Aura da Sentinela na iniciativa, Repreensão Vigilante e Baluarte Mortal.
+  - Todas no painel de subclasse da aba Combate e nos pacotes Xanathar e Tasha.
+
+## [1.1.1] — 2026-12-04
+
+### Adicionado
+- **A subclasse mais jogada de cada classe, do Xanathar e do Tasha** (pelos dados do D&D Beyond), com auditoria do 1 ao 20 em `docs/auditoria/`:
+  - **Bárbaro, Caminho do Fanático:** Fúria Divina no dano da arma e Presença Zelosa.
+  - **Clérigo, Domínio da Forja:** magias de domínio, Bênção da Forja, Bênção do Artesão, Golpe Divino de fogo, +1 de CA e resistência a fogo.
+  - **Druida, Círculo dos Sonhos:** Bálsamo da Corte de Verão com reserva de d6, Caminhos Ocultos e Andarilho dos Sonhos.
+  - **Guerreiro, Cavaleiro Rúnico:** runas como escolhas e recursos, Poder do Gigante (vantagem em FOR e dano extra), Runa do Fogo no dano, Escudo Rúnico.
+  - **Monge, Caminho do Kensei:** armas kensei viram armas de monge, Aparar Ágil, Tiro do Kensei, Golpe Hábil e Afiar a Lâmina.
+  - **Paladino, Juramento de Conquista:** magias, Canalizar (Presença Conquistadora e Ataque Guiado) e Conquistador Invencível.
+  - **Patrulheiro, Perseguidor Sombrio:** +SAB na iniciativa, Emboscada Temível no dano, Visão Umbral, magias conhecidas e Mente de Ferro.
+  - **Ladino, Espadachim:** +CAR na iniciativa, Panache, Manobra Elegante e Mestre Duelista.
+  - **Feiticeiro, Alma Divina:** lista do clérigo nas magias que pode aprender, magia de afinidade, Favorecido pelos Deuses e Recuperação Sobrenatural.
+  - **Bruxo, A Lâmina Maldita:** ataca com CAR, Maldição da Lâmina (dano e crítico 19–20), Espectro Amaldiçoado e Armadura de Maldições.
+  - **Mago, Cantor da Lâmina:** Canção da Lâmina (+INT na CA, +3 m, vantagem em Acrobacia), Ataque Extra e Canção da Vitória.
+  - **Painel novo na aba Combate** para essas subclasses, com usos, CD e rolagens.
+  - Todas seguem os pacotes Xanathar e Tasha em Configurações.
 - **Bardo com os 8 colégios de 2014:** além de Conhecimento e Bravura, Glamour, Espadas e Sussurros (Xanathar), Criação e Eloquência (Tasha) e Espíritos (Van Richten).
   - **No dano da arma:** Floreio de Lâmina (Espadas, com Floreio do Mestre) e Lâminas Psíquicas (Sussurros) gastam a Inspiração e somam sozinhos.
   - **No painel do Bardo:** Manto de Inspiração, Majestade, Palavras de Terror, Atuação da Criação e Animadora, Palavras Perturbadoras, Contos do Além e os demais, com CD e usos por descanso.
   - **Automático:** Língua de Prata (d20 mínimo 10), orientação dos Espíritos, armadura média e cimitarra das Espadas, Ataque Extra no 6º.
+  - **Pacotes de conteúdo:** os colégios novos seguem os pacotes Xanathar e Tasha, e o Colégio dos Espíritos ganhou o pacote novo Van Richten. Com o pacote desligado, o colégio não aparece para escolher, mas a ficha que já o tem continua funcionando.
   - **Auditoria:** `docs/auditoria/bardo.md`.
 
 ### Mudado

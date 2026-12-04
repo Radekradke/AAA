@@ -251,7 +251,7 @@ export const useUiStore = create<UiState>()(
         set({ cinematic: null });
       },
 
-      packs: { xge: false, tce: false, races: false },
+      packs: { xge: false, tce: false, vrgr: false, races: false },
       togglePack(id) {
         set((s) => ({ packs: { ...s.packs, [id]: !s.packs[id] } }));
       },

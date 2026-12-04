@@ -103,6 +103,8 @@ export function combatActions({ get, mutate }: StoreCtx): Pick<CharacterState, '
       mutate(id, (c) => {
         if (regen && d) c.hpCurrent = Math.min(d.maxHp, c.hpCurrent + regen);
         c.combat.turn = { action: false, bonus: false, reaction: false };
+        // Aparar Ágil vale até o início do seu turno; o Tiro do Kensei, até o fim do turno anterior
+        c.combat.marks = (c.combat.marks ?? []).filter((m) => m !== 'agileParry' && m !== 'kenseiShot');
         c.combat.moveUsed = 0;
         c.combat.castThisTurn = [];
         // Ataque Imprudente vale até o início do seu próximo turno; Assassinar só no turno marcado

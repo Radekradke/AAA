@@ -142,7 +142,7 @@ Leal e Bom, Neutro e Bom, Caótico e Bom, Leal e Neutro, Neutro, Caótico e Neut
 ### Bárbaro
 - Dado de vida d12 · atributo principal FOR · resistências FOR e CON
 - Perícias: escolha **2** entre Adestrar Animais, Atletismo, Intimidação, Natureza, Percepção, Sobrevivência
-- Subclasse no nível 3: Caminho do Furioso, Caminho do Guerreiro Totêmico
+- Subclasse no nível 3: Caminho do Furioso, Caminho do Fanático, Caminho do Guerreiro Totêmico
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 
 ### Bardo
@@ -155,67 +155,67 @@ Leal e Bom, Neutro e Bom, Caótico e Bom, Leal e Neutro, Neutro, Caótico e Neut
 ### Clérigo
 - Dado de vida d8 · atributo principal SAB · resistências SAB e CAR
 - Perícias: escolha **2** entre História, Intuição, Medicina, Persuasão, Religião
-- Subclasse no nível 1: Domínio da Vida, Domínio da Luz, Domínio da Guerra, Domínio do Conhecimento, Domínio da Natureza, Domínio da Tempestade, Domínio da Enganação
+- Subclasse no nível 1: Domínio da Vida, Domínio da Luz, Domínio da Guerra, Domínio do Conhecimento, Domínio da Natureza, Domínio da Tempestade, Domínio da Forja, Domínio da Enganação
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 3 truques no nível 1 (4 no 4, 5 no 10); prepara **modificador de conjuração + nível** (mín. 1)
 
 ### Druida
 - Dado de vida d8 · atributo principal SAB · resistências INT e SAB
 - Perícias: escolha **2** entre Arcanismo, Adestrar Animais, Intuição, Medicina, Natureza, Percepção, Religião, Sobrevivência
-- Subclasse no nível 2: Círculo da Terra, Círculo da Lua
+- Subclasse no nível 2: Círculo da Terra, Círculo dos Sonhos, Círculo da Lua
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 2 truques no nível 1 (3 no 4, 4 no 10); prepara **modificador de conjuração + nível** (mín. 1)
 
 ### Guerreiro
 - Dado de vida d10 · atributo principal FOR · resistências FOR e CON
 - Perícias: escolha **2** entre Acrobacia, Adestrar Animais, Atletismo, História, Intuição, Intimidação, Percepção, Sobrevivência
-- Subclasse no nível 3: Campeão, Mestre de Batalha, Cavaleiro Arcano
+- Subclasse no nível 3: Campeão, Mestre de Batalha, Cavaleiro Rúnico, Samurai, Cavaleiro Arcano
 - Aumento de atributo/talento nos níveis 4, 6, 8, 12, 14, 16, 19
 
 ### Monge
 - Dado de vida d8 · atributo principal DES · resistências FOR e DES
 - Perícias: escolha **2** entre Acrobacia, Atletismo, História, Intuição, Religião, Furtividade
-- Subclasse no nível 3: Caminho da Mão Aberta, Caminho da Sombra, Caminho dos Quatro Elementos
+- Subclasse no nível 3: Caminho da Mão Aberta, Caminho da Sombra, Caminho do Kensei, Caminho dos Quatro Elementos
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 
 ### Paladino
 - Dado de vida d10 · atributo principal CAR · resistências SAB e CAR
 - Perícias: escolha **2** entre Atletismo, Intuição, Intimidação, Medicina, Persuasão, Religião
-- Subclasse no nível 3: Juramento de Devoção, Juramento dos Anciões, Juramento de Vingança
+- Subclasse no nível 3: Juramento de Devoção, Juramento dos Anciões, Juramento de Conquista, Juramento dos Vigilantes, Juramento de Vingança
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: sem truques; prepara **modificador de conjuração + metade do nível** (mín. 1)
 
 ### Patrulheiro
 - Dado de vida d10 · atributo principal DES · resistências FOR e DES
 - Perícias: escolha **3** entre Adestrar Animais, Atletismo, Intuição, Investigação, Natureza, Percepção, Furtividade, Sobrevivência
-- Subclasse no nível 3: Caçador, Mestre das Feras
+- Subclasse no nível 3: Caçador, Perseguidor Sombrio, Mestre das Feras
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: sem truques; conhece **0 no nível 1, 2 no nível 2, 3 no nível 3, 4 no nível 5, 6 no nível 10**
 
 ### Ladino
 - Dado de vida d8 · atributo principal DES · resistências DES e INT
 - Perícias: escolha **4** entre Acrobacia, Atletismo, Enganação, Intuição, Intimidação, Investigação, Percepção, Atuação, Persuasão, Prestidigitação, Furtividade
-- Subclasse no nível 3: Ladrão, Assassino, Trapaceiro Arcano
+- Subclasse no nível 3: Ladrão, Assassino, Espadachim, Inquisitivo, Mentor, Batedor, Trapaceiro Arcano
 - Aumento de atributo/talento nos níveis 4, 8, 10, 12, 16, 19
 
 ### Feiticeiro
 - Dado de vida d6 · atributo principal CAR · resistências CON e CAR
 - Perícias: escolha **2** entre Arcanismo, Enganação, Intuição, Intimidação, Persuasão, Religião
-- Subclasse no nível 1: Linhagem Dracônica, Magia Selvagem
+- Subclasse no nível 1: Linhagem Dracônica, Alma Divina, Feitiçaria da Tempestade, Magia Selvagem
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 4 truques no nível 1 (5 no 4, 6 no 10); conhece **2 no nível 1, 3 no nível 2, 4 no nível 3, 6 no nível 5, 11 no nível 10**
 
 ### Bruxo
 - Dado de vida d8 · atributo principal CAR · resistências SAB e CAR
 - Perícias: escolha **2** entre Arcanismo, Enganação, História, Intimidação, Investigação, Natureza, Religião
-- Subclasse no nível 1: A Arquifada, O Corruptor, O Grande Antigo
+- Subclasse no nível 1: A Arquifada, O Corruptor, A Lâmina Maldita, O Grande Antigo
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 2 truques no nível 1 (3 no 4, 4 no 10); conhece **2 no nível 1, 3 no nível 2, 4 no nível 3, 6 no nível 5, 10 no nível 10**
 
 ### Mago
 - Dado de vida d6 · atributo principal INT · resistências INT e SAB
 - Perícias: escolha **2** entre Arcanismo, História, Intuição, Investigação, Medicina, Religião
-- Subclasse no nível 2: Escola de Evocação, Escola de Abjuração, Escola de Adivinhação, Escola de Conjuração, Escola de Encantamento, Escola de Ilusão, Escola de Necromancia, Escola de Transmutação
+- Subclasse no nível 2: Escola de Evocação, Cantor da Lâmina, Magia de Guerra, Escola de Abjuração, Escola de Adivinhação, Escola de Conjuração, Escola de Encantamento, Escola de Ilusão, Escola de Necromancia, Escola de Transmutação
 - Aumento de atributo/talento nos níveis 4, 8, 12, 16, 19
 - Magias: 3 truques no nível 1 (4 no 4, 5 no 10); grimório com **6 magias de 1º círculo + 2 por nível** (`grimorio`); prepara INT + nível delas (`magias`)
 

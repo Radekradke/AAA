@@ -1,4 +1,4 @@
-# Auditoria — Feiticeiro (PHB 2014), nível 1 ao 20
+# Auditoria — Feiticeiro (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -27,6 +27,25 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 14 | Caos Controlado (rola 2 vezes) | 🔧 🎲 | O surto mostra os dois resultados |
 | 18 | Bombardeio de Magia | 📋 | Lembrete |
 
+## Alma Divina (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 1 | Magia Divina (lista do clérigo + afinidade) | ✅ | Aba Magias e Escolhas |
+| 1 | Favorecido pelos Deuses (+2d4, descanso curto) | 🎲 | Painel: rola o 2d4 |
+| 6 | Cura Fortalecida (1 ponto de feitiçaria) | 🎲 | Painel: gasta o ponto |
+| 14 | Asas Sobrenaturais | 🎲 | Painel |
+| 18 | Recuperação Sobrenatural (metade dos PV) | ✅ | Painel: cura sozinho, só abaixo da metade |
+
+## Feitiçaria da Tempestade (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 1 | Voz do Vento (Primordial) | ✅ | Idiomas |
+| 1 | Magia Tempestuosa (voo de 3 m) | 🎲 | Painel: gasta a ação bônus |
+| 6 | Coração da Tempestade (resistência; metade do nível em dano) | ✅ 🎲 | Resistências; painel com o dano |
+| 6 | Guia da Tempestade | 📋 | Lembrete |
+| 14 | Fúria da Tempestade (reação) | 🎲 | Painel, com o dano e a CD |
+| 18 | Alma do Vento (imunidade, voo) | ✅ 🎲 | Resistências; painel |
+
 ## Testes
 - `src/engine/__tests__/sorcererArc.test.ts`:
   - Conjuração.
@@ -41,3 +60,5 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
   - Metamagia.
   - Afinidade Elemental.
   - Marés do Caos e Surto com Caos Controlado.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Alma Divina.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Feitiçaria da Tempestade.

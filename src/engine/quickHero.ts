@@ -5,7 +5,7 @@ import { RACES, getSubraces, raceOf } from '@/data/races';
 import { BACKGROUNDS, getBackground } from '@/data/backgrounds';
 import { SKILLS } from '@/data/skills';
 import { getSpell, SPELLS } from '@/data/spells';
-import { getSubclass, subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor, getSubclass } from '@/data/subclasses';
 import { randomName } from '@/data/names';
 import { ALIGNMENTS } from './simpleSheet';
 import { applyChoicePicks, catalogFor, chosenFor, creationChoices, pendingChoices } from './classChoices';
@@ -144,7 +144,7 @@ export function quickHero(ownerId: string, opts: QuickOptions): QuickHero {
   d.concept = `Herói rápido · ${getBackground(backgroundId).label}`;
 
   // subclasse do 1º nível (Clérigo, Feiticeiro, Bruxo): escolhida já na criação, como nos Dons
-  if (subclassLevelFor(classId) <= 1) d.subclassId = pickOne(subclassesFor(classId), rand)?.id ?? null;
+  if (subclassLevelFor(classId) <= 1) d.subclassId = pickOne(availableSubclassesFor(classId), rand)?.id ?? null;
   // escolhas do 1º nível (estilo, totem, idiomas de domínio…): sorteadas entre as válidas;
   // algumas dependem de outras (idioma do inimigo favorito), então repete até fechar
   d.choices = {};

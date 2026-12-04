@@ -98,6 +98,9 @@ function channelsFor(domain: string | null, level: number, dc: number): ClericCh
     case 'nature':
       add({ id: 'charmAnimals', label: 'Encantar Animais e Plantas', cost: 'action', save: 'SAB', desc: `Feras e criaturas-planta a 9 m fazem salvaguarda de SAB (CD ${dc}) ou ficam enfeitiçadas por você por 1 minuto (ou até sofrerem dano).` });
       break;
+    case 'forge':
+      add({ id: 'artisanBlessing', label: 'Bênção do Artesão', cost: 'action', desc: 'Ritual de 1 hora: cria um objeto não mágico de metal de até 100 po (arma, armadura, ferramenta, até 10 munições), consumindo metal do mesmo valor.' });
+      break;
     case 'trickery':
       add({ id: 'duplicity', label: 'Invocar Duplicidade', cost: 'action', desc: 'Cria uma ilusão perfeita de você a 9 m por 1 minuto (concentração). Você conjura como se estivesse no lugar dela e tem vantagem contra criaturas a 1,5 m dela.' });
       add({ id: 'cloakShadows', label: 'Manto de Sombras', cost: 'action', desc: 'Você fica invisível até o fim do seu próximo turno (ou até atacar ou conjurar).' }, 6);

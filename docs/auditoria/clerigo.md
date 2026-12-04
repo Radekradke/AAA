@@ -1,4 +1,4 @@
-# Auditoria — Clérigo (PHB 2014), nível 1 ao 20
+# Auditoria — Clérigo (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -65,6 +65,17 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 8 | Golpe Divino (veneno) | 🔧 ✅ | Dano do ataque |
 | 17 | Duplicidade Aprimorada | 📋 | Lembrete |
 
+## Domínio da Forja (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 1 | Magias de domínio | ✅ | Aba Magias |
+| 1 | Armadura pesada e ferramentas de ferreiro | ✅ | Proficiências |
+| 1 | Bênção da Forja (+1 numa arma ou armadura) | 🎲 | Painel: gasta o uso; o +1 é anotado no item |
+| 2 | Canalizar: Bênção do Artesão | 🎲 | Painel do Clérigo |
+| 6 | Alma da Forja (resistência a fogo, +1 CA com armadura pesada) | ✅ | Resistências e CA |
+| 8 | Golpe Divino de fogo | ✅ | Dano da arma |
+| 17 | Santo da Forja e do Fogo | ✅ | Imune a fogo; resistência física com armadura pesada |
+
 ## Testes
 - `src/engine/__tests__/clericArc.test.ts`:
   - Canalizar 1/2/3 e Destruir Mortos-Vivos.
@@ -78,3 +89,4 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
   - Curar Ferimentos com Discípulo da Vida.
   - Preservar a Vida gasta o Canalizar.
   - Intervenção Divina sem resposta trava até o descanso.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Domínio da Forja.

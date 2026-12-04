@@ -48,13 +48,21 @@ const CHANNEL: Record<string, ChannelOption[]> = {
     { id: 'natureWrath', label: 'Ira da Natureza', save: 'FOR ou DES', desc: 'Ação: vinhas prendem uma criatura a 3 m — salvaguarda de FOR ou DES (à escolha dela) ou fica impedida (repete a cada turno).' },
     { id: 'turnFaithless', label: 'Expulsar os Infiéis', save: 'SAB', desc: 'Ação: fadas e corruptores a 9 m fazem salvaguarda de SAB ou ficam expulsos por 1 minuto (e mostram a forma verdadeira).' },
   ],
+  conquest: [
+    { id: 'conqueringPresence', label: 'Presença Conquistadora', save: 'SAB', desc: 'Ação: cada criatura à sua escolha a 9 m faz salvaguarda de SAB ou fica amedrontada por 1 minuto (repete no fim de cada turno).' },
+    { id: 'guidedStrike', label: 'Ataque Guiado', desc: '+10 numa jogada de ataque sua, depois de ver o d20 e antes de saber se acertou.' },
+  ],
+  watchers: [
+    { id: 'watcherWill', label: 'Vontade do Vigilante', desc: 'Ação: até CAR criaturas a 9 m (você incluso) têm vantagem em salvaguardas de INT, SAB e CAR por 1 minuto.' },
+    { id: 'abjureExtraplanar', label: 'Abjurar o Extraplanar', save: 'SAB', desc: 'Ação: aberrações, celestiais, elementais, fadas e corruptores a 9 m fazem salvaguarda de SAB ou ficam expulsos por 1 minuto.' },
+  ],
   vengeance: [
     { id: 'abjureEnemy', label: 'Repreender Inimigos', save: 'SAB', desc: 'Ação: uma criatura a 18 m faz salvaguarda de SAB (corruptores e mortos-vivos com desvantagem) ou fica amedrontada e com deslocamento 0 por 1 minuto.' },
     { id: 'vow', label: 'Voto de Inimizade', mark: 'vow', desc: 'Ação bônus, 1 minuto: vantagem nas jogadas de ataque contra uma criatura a 3 m.' },
   ],
 };
 
-const AVATAR_LABEL: Record<string, string> = { devotion: 'Nimbo Sagrado', ancients: 'Campeão Ancião', vengeance: 'Anjo Vingador' };
+const AVATAR_LABEL: Record<string, string> = { devotion: 'Nimbo Sagrado', ancients: 'Campeão Ancião', vengeance: 'Anjo Vingador', conquest: 'Conquistador Invencível', watchers: 'Baluarte Mortal' };
 
 export function paladinState(char: Character, prof: number, chaMod: number): PaladinState | null {
   const level = levelIn(char, 'paladin');

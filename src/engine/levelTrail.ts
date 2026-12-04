@@ -1,7 +1,7 @@
 import type { AbilityKey } from '@/types/dnd';
 import type { AsiChoice, Character } from '@/types/character';
 import { getClass } from '@/data/classes';
-import { subclassesFor } from '@/data/subclasses';
+import { availableSubclassesFor } from '@/data/subclasses';
 import { isAsiLevel } from '@/data/classFeatures';
 import { FEATS } from '@/data/feats';
 import { getSpell } from '@/data/spells';
@@ -22,7 +22,7 @@ import { levelUpCharacter } from './levelUpApply';
 export function autoPlan(char: Character, classId: string = char.classId, prefer: Partial<LevelUpPlan> = {}): LevelUpPlan {
   const newClassLevel = classLevelOf(char, classId) + 1;
   const needSub = newClassLevel >= subclassLevelFor(classId) && !subclassOf(char, classId);
-  const options = subclassesFor(classId);
+  const options = availableSubclassesFor(classId, prefer.subclassId);
   // o que o jogador já escolheu (subclasse) fica; o resto completa
   const subclassId = needSub ? (options.find((s) => s.id === prefer.subclassId) ?? options[0])?.id : undefined;
   const plan: LevelUpPlan = { classId, hpMethod: 'media', hpValue: averageHp(getClass(classId).hitDie), subclassId };

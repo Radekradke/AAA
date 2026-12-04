@@ -1,9 +1,9 @@
 import type { Character, SpellSlotPools, ClassSpellSelection } from '@/types/character';
 import { getSubclass } from '@/data/subclasses';
 import { getFeat } from '@/data/feats';
-import { DOMAIN_SPELLS, LAND_SPELLS, OATH_SPELLS, PATRON_SPELLS } from '@/data/subclassSpells';
+import { DOMAIN_SPELLS, LAND_SPELLS, OATH_SPELLS, PATRON_SPELLS, RANGER_SUBCLASS_SPELLS } from '@/data/subclassSpells';
 import type { AbilityKey, Spell } from '@/types/dnd';
-import { getSpell } from '@/data/spells';
+import { getSpell, spellsForClass } from '@/data/spells';
 import { getClass } from '@/data/classes';
 import { multiclassSlots, spellSlotsForClass, thirdCasterSlots, warlockSlots } from './progression';
 import { itemIsActive, slotForItem } from './inventory';
@@ -472,6 +472,7 @@ export function grantedSpellsForClass(char: Character, classId: string): Granted
   if (sub.classId === 'cleric') table = DOMAIN_SPELLS[sub.id];
   else if (sub.classId === 'paladin') table = OATH_SPELLS[sub.id];
   else if (sub.id === 'land') table = LAND_SPELLS[char.choices?.['druid.land']?.[0] ?? ''];
+  else if (sub.classId === 'ranger') table = RANGER_SUBCLASS_SPELLS[sub.id];
   if (sub.id === 'light') out.push({ id: 'sp-luz', source: sub.label });
   // Colégio dos Espíritos (3º): Sussurros Orientadores — orientação como truque de bardo (alcance 18 m)
   if (sub.id === 'spirits' && lv >= 3) out.push({ id: 'sp-orientacao', source: sub.label });
@@ -483,6 +484,8 @@ export function grantedSpellsForClass(char: Character, classId: string): Granted
 
 /** Magias extras que o bruxo pode aprender pela lista expandida do patrono. */
 export function expandedSpellIds(char: Character, classId = casterOf(char)?.classId): string[] {
+  // Alma Divina (Feiticeiro, XGE): a lista do clérigo entra nas magias que o feiticeiro pode aprender
+  if (classId === 'sorcerer' && subclassOf(char, 'sorcerer') === 'divinesoul') return spellsForClass('cleric', 9).map((sp) => sp.id);
   const sub = classId === 'warlock' ? subclassOf(char, 'warlock') : null;
   const table = sub ? PATRON_SPELLS[sub] : undefined;
   return table ? Object.values(table).flat() : [];

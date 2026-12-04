@@ -104,6 +104,8 @@ export function PaladinPanel({ char, derived }: { char: Character; derived: Deri
           <button type="button" className="fv-rage-go is-steel" disabled={!pal.avatar.left || turn.action} onClick={() => {
             store.setResource(char.id, 'oathAvatar', 0);
             spendTurn('action');
+            // Conquistador Invencível: crítico em 19–20 enquanto dura
+            if (pal.avatar!.id === 'conquest') store.setMark(char.id, 'conqueror', true);
             toast(`${pal.avatar!.label}: ${pal.avatar!.desc}.`, { tone: 'ok' });
           }} title={pal.avatar.desc}>
             {pal.avatar.label} <small>ação · {pal.avatar.left}/1 por descanso longo</small>

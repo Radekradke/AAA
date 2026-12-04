@@ -71,6 +71,7 @@ export type CatalogId =
   | 'instrument'
   | 'monkTool'
   | 'weapon'
+  | 'rune'
   /** Magias da biblioteca, filtradas pelo `spell` da escolha. */
   | 'spell';
 
@@ -323,6 +324,21 @@ export const WEAPON_OPTIONS: ChoiceOption[] = WEAPONS.filter((w) => w.weapon && 
   tag: w.weapon!.type === 'martial' ? 'marcial' : 'simples',
   desc: `${w.weapon!.damageDice}d${w.weapon!.damageDie} ${w.weapon!.damageType} · ${w.weapon!.range === 'ranged' ? 'à distância' : 'corpo a corpo'}${w.weapon!.properties.length ? ' · ' + w.weapon!.properties.join(', ') : ''}`,
 }));
+/* ---------- Guerreiro · Cavaleiro Rúnico (Tasha): runas de gigante ---------- */
+export const RUNES: ChoiceOption[] = [
+  { id: 'cloud', label: 'Runa da Nuvem', tag: 'reação', desc: 'Sempre: vantagem em Prestidigitação e Enganação. Invocar (reação): quando você ou alguém a 9 m é atingido, o ataque passa para outra criatura a 9 m do atacante.' },
+  { id: 'fire', label: 'Runa do Fogo', tag: 'no acerto', desc: 'Sempre: proficiência dobrada em ferramentas. Invocar (ao acertar com arma): +2d6 de fogo e salvaguarda de FOR ou o alvo fica impedido por 1 minuto (repete a cada turno).' },
+  { id: 'frost', label: 'Runa do Gelo', tag: 'ação bônus', desc: 'Sempre: vantagem em Adestrar Animais e Intimidação. Invocar (ação bônus): +2 em testes e salvaguardas de FOR e CON por 10 minutos.' },
+  { id: 'stone', label: 'Runa da Pedra', tag: 'reação', desc: 'Sempre: vantagem em Intuição e visão no escuro de 36 m. Invocar (reação): uma criatura que termina o turno a 9 m faz salvaguarda de SAB ou fica enfeitiçada, incapacitada e parada por 1 minuto.' },
+  { id: 'hill', label: 'Runa da Colina', tag: 'ação bônus', desc: 'Sempre: vantagem contra veneno e resistência a veneno. Invocar (ação bônus): resistência a concussão, cortante e perfurante por 1 minuto.', prereq: { level: 7 } },
+  { id: 'storm', label: 'Runa da Tempestade', tag: 'ação bônus', desc: 'Sempre: vantagem em Arcanismo e não é surpreendido. Invocar (ação bônus): por 1 minuto, sua reação dá vantagem ou desvantagem em jogadas a 18 m.', prereq: { level: 7 } },
+];
+
+/** Armas que podem ser kensei: simples ou marciais, sem Pesada nem Especial. */
+export const KENSEI_WEAPON_IDS = WEAPONS.filter((w) => w.weapon && !/-plus\d$/.test(w.id) && !w.weapon.properties.includes('Pesada') && !w.weapon.properties.some((p) => /especial|rede|lança de montaria/i.test(p)) && !/rede|lan[çc]a de montaria/i.test(w.name)).map((w) => w.id);
+/** Arma do Cantor da Lâmina: corpo a corpo de uma mão. */
+export const ONE_HANDED_MELEE_IDS = WEAPONS.filter((w) => w.weapon?.range === 'melee' && !/-plus\d$/.test(w.id) && !w.weapon.properties.includes('Duas mãos')).map((w) => w.id);
+
 export const MELEE_WEAPON_IDS = WEAPONS.filter((w) => w.weapon?.range === 'melee' && !/-plus\d$/.test(w.id)).map((w) => w.id);
 
 export const CATALOGS: Record<CatalogId, ChoiceOption[]> = {
@@ -350,6 +366,7 @@ export const CATALOGS: Record<CatalogId, ChoiceOption[]> = {
   instrument: INSTRUMENTS,
   monkTool: MONK_TOOLS,
   weapon: WEAPON_OPTIONS,
+  rune: RUNES,
   spell: [],
 };
 
@@ -503,6 +520,30 @@ export const SUBCLASS_CHOICES: Record<string, Record<number, ChoiceSpec[]>> = {
   lore: {
     3: [{ key: 'loreSkills', catalog: 'skill', label: 'Proficiências Adicionais', count: 3, hint: 'Proficiência em três perícias à sua escolha.' }],
     6: [{ key: 'loreSecrets', catalog: 'spell', label: 'Segredos Mágicos Adicionais', count: 2, spell: { upToSlots: true }, bonusSpells: true, hint: 'Duas magias de qualquer classe, de um círculo que você consegue conjurar. NÃO contam no total de magias conhecidas.' }],
+  },
+  samurai: {
+    3: [{ key: 'samuraiSkill', catalog: 'skill', label: 'Proficiência do Samurai', count: 1, only: ['history', 'insight', 'performance', 'persuasion'], hint: 'Uma destas perícias (o livro também permite um idioma no lugar).' }],
+  },
+  mastermind: {
+    3: [{ key: 'mastermindLanguages', catalog: 'language', label: 'Mestre da Intriga (idiomas)', count: 2, hint: 'Dois idiomas à sua escolha. Você também é proficiente com kit de disfarce, kit de falsificação e um jogo.' }],
+  },
+  runeknight: {
+    3: [{ key: 'runes', catalog: 'rune', label: 'Entalhador de Runas', count: 2, hint: 'Runas de gigante entalhadas no equipamento. Cada uma tem um efeito que vale sempre e outro que você invoca 1× por descanso curto (2× no 15º). CD = 8 + proficiência + CON.' }],
+    7: [{ key: 'runes', catalog: 'rune', label: 'Runa adicional', count: 1, canReplace: true }],
+    10: [{ key: 'runes', catalog: 'rune', label: 'Runa adicional', count: 1, canReplace: true }],
+    15: [{ key: 'runes', catalog: 'rune', label: 'Runa adicional', count: 1, canReplace: true }],
+  },
+  kensei: {
+    3: [{ key: 'kenseiWeapons', catalog: 'weapon', label: 'Armas Kensei', count: 2, only: KENSEI_WEAPON_IDS, hint: 'Uma arma corpo a corpo e uma à distância (simples ou marciais, sem Pesada nem Especial). Você fica proficiente e elas contam como armas de monge.' }],
+    6: [{ key: 'kenseiWeapons', catalog: 'weapon', label: 'Arma Kensei adicional', count: 1, only: KENSEI_WEAPON_IDS }],
+    11: [{ key: 'kenseiWeapons', catalog: 'weapon', label: 'Arma Kensei adicional', count: 1, only: KENSEI_WEAPON_IDS }],
+    17: [{ key: 'kenseiWeapons', catalog: 'weapon', label: 'Arma Kensei adicional', count: 1, only: KENSEI_WEAPON_IDS }],
+  },
+  divinesoul: {
+    1: [{ key: 'divineAffinity', catalog: 'spell', label: 'Magia Divina (afinidade)', count: 1, only: ['sp-curar', 'phb-inflict-wounds', 'sp-bencao', 'sp-perdicao', 'phb-prot-evil-good'], bonusSpells: true, hint: 'Pela sua afinidade: bem = curar ferimentos; mal = infligir ferimentos; ordem = bênção; caos = perdição; neutro = proteção contra o bem e o mal. Não conta no limite.' }],
+  },
+  bladesinging: {
+    2: [{ key: 'bladeWeapon', catalog: 'weapon', label: 'Treino de Guerra e Canção (arma)', count: 1, only: ONE_HANDED_MELEE_IDS, hint: 'Proficiência com uma arma corpo a corpo de uma mão, como a rapieira.' }],
   },
   swords: {
     3: [{ key: 'fightingStyle', catalog: 'fightingStyle', label: 'Estilo de Luta (Colégio das Espadas)', count: 1, only: ['dueling', 'twf'], hint: 'O Colégio das Espadas escolhe entre Duelo e Combate com Duas Armas.' }],

@@ -1,4 +1,4 @@
-# Auditoria — Guerreiro (PHB 2014), nível 1 ao 20
+# Auditoria — Guerreiro (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -36,6 +36,30 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 10 | Golpe Arcano | 📋 | Desvantagem na salvaguarda — o mestre aplica |
 | 15 | Investida Arcana | 📋 | Teleporte ao usar o Surto |
 
+## Cavaleiro Rúnico (Tasha)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Entalhador de Runas (2 → 5 runas) | ✅ | Escolhas; cada runa vira um recurso de descanso curto |
+| 3 | Poder do Gigante (vantagem em FOR, +1d6/1d8/1d10 1× por turno) | ✅ | Painel liga; dano da arma e testes de FOR aplicam sozinhos |
+| 3 | Runa do Fogo (+2d6 fogo ao acertar) | ✅ | Dano da arma, com a CD |
+| 3 | Runas da Nuvem, Gelo, Pedra, Colina e Tempestade | 🎲 | Painel: invocar gasta o uso; Pedra dá visão no escuro e Colina resistência a veneno na ficha |
+| 7 | Escudo Rúnico (reação) | 🎲 | Painel |
+| 10 | Grande Estatura | ✅ | Dado do Poder do Gigante |
+| 15 | Mestre das Runas (2 usos por runa) | ✅ | Recursos |
+| 18 | Colosso Rúnico | ✅ | Dado do Poder do Gigante; tamanho no texto |
+
+## Samurai (Xanathar)
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Proficiência do Samurai (História, Intuição, Atuação ou Persuasão) | ✅ | Escolhas |
+| 3 | Espírito de Luta (3×, 5/10/15 PV temporários) | 🎲 | Painel: gasta o uso e a ação bônus e dá os PV temporários |
+| 7 | Cortesão Elegante (+SAB na Persuasão, salvaguarda de SAB) | ✅ | Perícias e salvaguardas |
+| 10 | Espírito Incansável | ✅ | Rolar Iniciativa devolve 1 |
+| 15 | Golpe Rápido | 📋 | Lembrete |
+| 18 | Força Antes da Morte | 🎲 | Painel (reação) |
+
 ## Testes
 - `src/engine/__tests__/fighterArc.test.ts`: recursos por nível, Ataque Extra, Estilos (incluindo Armas Grandes), críticos do Campeão, Sobrevivente, dados e CD do Mestre de Batalha, espaços do Cavaleiro Arcano.
 - `e2e/guerreiro.e2e.ts`: Fôlego cura, Surto, Indomável rerrola a salvaguarda, manobra gasta o dado e avisa a CD.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Cavaleiro Rúnico.
+- `src/engine/__tests__/xgeTceSubclasses.test.ts`: Samurai.

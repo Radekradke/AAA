@@ -31,13 +31,19 @@ export function initiativeRules(char: Character): InitiativeRules {
   if (res.ki && classLevelOf(char, 'monk') >= 20 && cur('ki') === 0) {
     refills.push({ resId: 'ki', value: 4, label: 'Perfeição: +4 pontos de ki' });
   }
+  // Espírito Incansável (Samurai 10º): sem Espírito de Luta, recupera 1
+  if (res.fightingSpirit && classLevelOf(char, 'fighter') >= 10 && cur('fightingSpirit') === 0) {
+    refills.push({ resId: 'fightingSpirit', value: 1, label: 'Espírito Incansável: +1 Espírito de Luta' });
+  }
   // Segunda Chance (XGE): volta ao rolar iniciativa
   if (res.featSecondChance && cur('featSecondChance') === 0) {
     refills.push({ resId: 'featSecondChance', value: 1, label: 'Segunda Chance recarregada' });
   }
+  // Mestre da Emboscada (Batedor 13º): vantagem na iniciativa
+  const ambush = subclassOf(char, 'rogue') === 'scout' && classLevelOf(char, 'rogue') >= 13;
   return {
-    advantage: barb >= 7,
-    advantageSource: barb >= 7 ? 'Instinto Selvagem' : undefined,
+    advantage: barb >= 7 || ambush,
+    advantageSource: barb >= 7 ? 'Instinto Selvagem' : ambush ? 'Mestre da Emboscada' : undefined,
     refills,
     secondTurn: subclassOf(char, 'rogue') === 'thief' && classLevelOf(char, 'rogue') >= 17,
   };
