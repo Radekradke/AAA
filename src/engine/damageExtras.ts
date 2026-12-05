@@ -31,7 +31,7 @@ import type { FlourishId } from './bard';
  * · Canção da Vitória (Cantor da Lâmina 14º): + INT no dano corpo a corpo durante a Canção da Lâmina.
  * No crítico, TODOS os dados dobram (os bônus fixos não).
  */
-export type MarkId = 'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful';
+export type MarkId = 'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful' | 'deadEyeTarget';
 
 export interface ExtraDice {
   count: number;
@@ -115,6 +115,8 @@ export interface ExtrasAvailable {
   kenseiShot: boolean;
   /** Canção da Vitória (Cantor da Lâmina 14º): + INT no dano corpo a corpo. */
   songOfVictory: { bonus: number } | null;
+  /** Mirar (Dead Eye, homebrew): contra o Alvo Observado, a DES soma de novo no dano à distância. */
+  deadEye: { bonus: number } | null;
 }
 
 export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailable {
@@ -158,6 +160,7 @@ export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailab
     hexCurse: hasMark(char, 'hexCurse') && subclassOf(char, 'warlock') === 'hexblade' ? { bonus: proficiencyBonus(char.level) } : null,
     deftStrike: atk.kensei && monk >= 6 ? { die: monk >= 17 ? 10 : monk >= 11 ? 8 : monk >= 5 ? 6 : 4, ki: resLeft(char, 'ki'), used: !!char.combat.turn.deftStrike } : null,
     kenseiShot: !!atk.kensei && atk.range === 'ranged' && hasMark(char, 'kenseiShot'),
+    deadEye: atk.weapon && !melee && rogue >= 3 && subclassOf(char, 'rogue') === 'deadeye' && hasMark(char, 'deadEyeTarget') ? { bonus: Math.max(0, mod(effectiveAbilities(char).dex)) } : null,
     songOfVictory: atk.weapon && melee && levelIn(char, 'wizard') >= 14 && subclassOf(char, 'wizard') === 'bladesinging' && hasMark(char, 'bladesong') ? { bonus: Math.max(1, mod(effectiveAbilities(char).int)) } : null,
   };
 }
@@ -235,8 +238,9 @@ export function resolveExtras(char: Character, atk: DerivedAttack, avail: Extras
   const fury = avail.divineFury && choice.divineFury && !avail.divineFury.used ? avail.divineFury.flat : 0;
   const curse = avail.hexCurse?.bonus ?? 0;
   const victory = avail.songOfVictory?.bonus ?? 0;
-  const flatSource = [rage ? 'Fúria' : '', life ? `Bebedor de Vida +${life} necrótico` : '', power ? `${atk.powerAttack} +10` : '', foe ? `Matador de Inimigos +${foe}` : '', flourish ? `${choice.flourish!.label} +${flourish}` : '', fury ? `Fúria Divina +${fury}` : '', curse ? `Maldição da Lâmina +${curse}` : '', victory ? `Canção da Vitória +${victory}` : ''].filter(Boolean).join(' · ') || null;
-  return { dice, flat: rage + life + power + foe + flourish + fury + curse + victory, flatSource };
+  const deadEye = avail.deadEye?.bonus ?? 0;
+  const flatSource = [rage ? 'Fúria' : '', life ? `Bebedor de Vida +${life} necrótico` : '', power ? `${atk.powerAttack} +10` : '', foe ? `Matador de Inimigos +${foe}` : '', flourish ? `${choice.flourish!.label} +${flourish}` : '', fury ? `Fúria Divina +${fury}` : '', curse ? `Maldição da Lâmina +${curse}` : '', victory ? `Canção da Vitória +${victory}` : '', deadEye ? `Mirar +${deadEye}` : ''].filter(Boolean).join(' · ') || null;
+  return { dice, flat: rage + life + power + foe + flourish + fury + curse + victory + deadEye, flatSource };
 }
 
 /** Rola dados extras e junta numa rolagem só (crítico dobra os dados extras). */

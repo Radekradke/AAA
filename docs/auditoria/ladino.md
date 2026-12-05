@@ -1,4 +1,4 @@
-# Auditoria — Ladino (5e 2014: PHB + Xanathar/Tasha), nível 1 ao 20
+# Auditoria — Ladino (5e 2014: PHB + Xanathar/Tasha + homebrew Dead Eye), nível 1 ao 20
 
 Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 corrigido nesta auditoria (antes era só aparente).
 
@@ -70,8 +70,23 @@ Legenda: ✅ automático · 🎲 rola/conta · 📋 texto (narrativo) · 🔧 co
 | 13 | Batedor: Mestre da Emboscada (vantagem na iniciativa) | ✅ | Rolar Iniciativa |
 | 17 | Batedor: Golpe Súbito | 📋 | Lembrete |
 
+## Dead Eye (homebrew da mesa, adaptado)
+Fonte: ficha do Finn (PDF da mesa). Só o 3º nível tem características; 9, 13 e 17 ficam vazios até a mesa definir.
+
+| Nível | Característica | Estado | Onde |
+|---|---|---|---|
+| 3 | Atirador Especializado: proficiência com todas as armas à distância | ✅ | Ataques sem "sem proficiência" (besta pesada, arco longo…) |
+| 3 | Atirador Especializado: alcance normal e máximo +⅓ | ✅ | Linha do ataque (arco longo 60/240 m) |
+| 3 | Atirador Especializado: Procurar como ação bônus | 🎲 | Painel: gasta a ação bônus |
+| 3 | Mirar: Alvo Observado (ação, concentração, usos = proficiência, descanso longo) | 🎲 | Painel: gasta 1 uso e a ação; ocupa a concentração (encerra magia anterior e cai com ela, incapacitado ou descanso) |
+| 3 | Mirar: DES em dobro no dano à distância contra o alvo | ✅ | Dano da arma: chip "Mirar +DES" |
+| 3 | Mirar: ignora meia cobertura e rola de novo um 1 (1× por turno) | 📋 | Lembretes no painel |
+
+Suposição: o PDF não diz quando os usos do Mirar voltam; a ficha recarrega no descanso longo.
+
 ## Testes
 - `src/engine/__tests__/rogueArc.test.ts`: expertise, dados do Furtivo e armas válidas, idiomas e salvaguarda de SAB, o que liga em cada nível, Esquiva/Evasão (e Monge/Caçador), Talento Confiável, Ladrão (Furtividade Suprema e Reflexos), Assassino (kits e CD do Golpe Mortal), espaços do Trapaceiro Arcano.
 - `e2e/ladino.e2e.ts`: Disparada dobra o deslocamento, Esquiva corta o dano e gasta a reação, Evasão zera o dano, Talento Confiável transforma um 1 em 10.
 - `src/engine/__tests__/xgeTceSubclasses.test.ts`: Espadachim.
 - `src/engine/__tests__/xgeTceSubclasses.test.ts`: Inquisitivo, Mentor e Batedor.
+- `src/engine/__tests__/deadEye.test.ts`: Dead Eye (proficiências, alcance, usos, dano do Mirar, concentração e descanso).

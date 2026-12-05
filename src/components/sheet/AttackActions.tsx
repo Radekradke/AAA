@@ -72,7 +72,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
   // Bardo das Espadas: qual Floreio de Lâmina (o número é rolado ao confirmar o dano)
   const [flourish, setFlourish] = useState<{ id: FlourishId; free: boolean } | null>(null);
   const hasOptions =
-    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish || !!avail.divineFury || !!avail.dreadAmbusher || !!avail.giantsMight || !!avail.fireRune || !!avail.hexCurse || !!avail.deftStrike || avail.kenseiShot || !!avail.songOfVictory;
+    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish || !!avail.divineFury || !!avail.dreadAmbusher || !!avail.giantsMight || !!avail.fireRune || !!avail.hexCurse || !!avail.deftStrike || avail.kenseiShot || !!avail.songOfVictory || !!avail.deadEye;
 
   const openDamage = (crit: boolean, powered = false) => {
     // Furtivo já ligado por padrão quando ainda não foi usado neste turno
@@ -440,7 +440,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
             </span>
           )}
 
-          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker || avail.hexCurse || avail.kenseiShot || avail.songOfVictory) && (
+          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker || avail.hexCurse || avail.kenseiShot || avail.songOfVictory || avail.deadEye) && (
             <span className="fv-atk-group">
               <small>Ligados (valem em todo acerto)</small>
               <span className="fv-atk-chips">
@@ -450,6 +450,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
                 {avail.improvedSmite && <span className="fv-atk-fixed">Destruição Aprimorada +1d8 radiante</span>}
                 {avail.hexCurse && chip(true, `Maldição da Lâmina +${avail.hexCurse.bonus}`, () => mark('hexCurse'), { title: 'Só contra o alvo amaldiçoado. Toque para encerrar a maldição.' })}
                 {avail.kenseiShot && <span className="fv-atk-fixed">Tiro do Kensei +1d4</span>}
+                {avail.deadEye && chip(true, `Mirar +${avail.deadEye.bonus} (Alvo Observado)`, () => mark('deadEyeTarget'), { title: 'Só contra o Alvo Observado: a DES soma de novo no dano. Toque para encerrar a observação.' })}
                 {avail.songOfVictory && <span className="fv-atk-fixed">Canção da Vitória +{avail.songOfVictory.bonus}</span>}
                 {avail.lifedrinker &&
                   chip(!!choice.lifedrinker, `Bebedor de Vida +${avail.lifedrinker.bonus} necrótico`, () => setChoice((c) => ({ ...c, lifedrinker: !c.lifedrinker })), {

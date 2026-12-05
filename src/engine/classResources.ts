@@ -132,6 +132,8 @@ function classResources(classId: string, lv: number, m: Mods, subclassId: string
     }
     case 'rogue': {
       if (subclassId === 'inquisitive' && lv >= 13) add({ id: 'unerringEye', label: 'Olho Infalível', desc: 'Ação: percebe ilusões, metamorfos e disfarces mágicos a 9 m por 1 minuto (sem ver através)', recharge: 'long', max: Math.max(1, m.wis) });
+      // Dead Eye (homebrew): Mirar, usos iguais ao bônus de proficiência
+      if (subclassId === 'deadeye' && lv >= 3) add({ id: 'deadEyeAim', label: 'Mirar', desc: 'Ação: escolhe um Alvo Observado (concentração). DES em dobro no dano à distância, ignora meia cobertura e rola de novo um 1', recharge: 'long', max: pb });
       if (subclassId === 'swashbuckler' && lv >= 17) add({ id: 'masterDuelist', label: 'Mestre Duelista', desc: 'Ao errar um ataque, rola de novo com vantagem', recharge: 'short', max: 1 });
       if (lv >= 20) add({ id: 'strokeOfLuck', label: 'Golpe de Sorte', desc: 'Transforma um erro em acerto ou um teste em 20', recharge: 'short', max: 1 });
       break;

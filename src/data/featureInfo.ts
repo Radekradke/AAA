@@ -234,6 +234,9 @@ export const FEATURE_INFO: Record<string, string> = {
   'Mobilidade Superior': '+3 m de deslocamento. Já na ficha.',
   'Mestre da Emboscada': 'Vantagem na iniciativa; na 1ª rodada, aliados têm vantagem contra a primeira criatura que você acertar.',
   'Golpe Súbito': 'Ataque a mais como ação bônus na ação Atacar; Ataque Furtivo 2× por turno, em alvos diferentes.',
+  // Ladino · Dead Eye (homebrew da mesa)
+  'Atirador Especializado': 'Proficiência com todas as armas à distância, alcance delas +⅓ e a ação Procurar como ação bônus. Já na ficha.',
+  'Mirar': 'Ação, com concentração: um Alvo Observado por vez. Contra ele, DES em dobro no dano à distância, ignora meia cobertura e rola de novo um 1 por turno. Usos = proficiência.',
   // Feiticeiro · Feitiçaria da Tempestade (XGE)
   'Voz do Vento': 'Fala Primordial e seus dialetos (Aquan, Auran, Ignan e Terran).',
   'Magia Tempestuosa': 'Antes ou depois de conjurar uma magia de 1º círculo ou maior: ação bônus para voar 3 m sem ataques de oportunidade.',

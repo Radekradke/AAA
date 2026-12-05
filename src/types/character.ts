@@ -288,7 +288,7 @@ export interface CombatState {
    * Efeitos ligados que somam dano a cada acerto: Bruxaria, Marca do Caçador
    * (somem ao romper a concentração) e Fúria (some no descanso).
    */
-  marks?: Array<'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful'>;
+  marks?: Array<'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful' | 'deadEyeTarget'>;
   /** Forma Selvagem (Druida): a fera atual e os PV dela. */
   wildShape?: { beastId: string; hp: number };
   /** Portento (Mago Adivinhador): d20 rolados no descanso longo, à espera de uso. */
