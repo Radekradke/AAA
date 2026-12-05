@@ -1,5 +1,12 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.4 — 05/12/2026
+
+Subclasse nova para o Ladino: **Dead Eye**, homebrew da mesa (adaptada). Escolha no 3º nível, na aba **Evoluir**.
+
+- **Atirador Especializado:** você é proficiente com todas as armas à distância, e o alcance delas aumenta em um terço. Procurar vira ação bônus.
+- **Mirar:** na aba **Combate**, escolha o Alvo Observado. Contra ele, sua Destreza soma de novo no dano à distância, já no dano da arma. Conta como concentração.
+
 ## Versão 1.1.3 — 05/12/2026
 
 Tema novo: **Elfo Sem Mana**, o diário de aventuras de Finn. Escolha em **Configurações → Aparência**.

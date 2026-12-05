@@ -206,7 +206,7 @@ describe('As leves do Xanathar e do Tasha', () => {
     for (const id of LIGHT) expect(getSubclass(id)?.source, id).toMatch(/XGE|TCE/);
     try {
       setEnabledPacks({});
-      expect(availableSubclassesFor('rogue').map((s) => s.id)).toEqual(['thief', 'assassin', 'trickster']);
+      expect(availableSubclassesFor('rogue').map((s) => s.id)).toEqual(['thief', 'assassin', 'trickster', 'deadeye']);
       setEnabledPacks({ xge: true });
       expect(availableSubclassesFor('rogue').map((s) => s.id)).toEqual(expect.arrayContaining(['swashbuckler', 'inquisitive', 'mastermind', 'scout']));
     } finally {

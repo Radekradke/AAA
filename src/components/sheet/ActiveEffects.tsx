@@ -33,6 +33,7 @@ const MARKS: Record<string, { label: string; end: string }> = {
   giantsMight: { label: 'Poder do Gigante · Grande, vantagem em FOR, dano extra 1× por turno', end: '1 minuto' },
   insightful: { label: 'Luta Perspicaz · Ataque Furtivo sem vantagem contra o alvo lido', end: '1 minuto ou até ler outro alvo' },
   kenseiShot: { label: 'Tiro do Kensei · +1d4 nos ataques à distância com arma kensei', end: 'Fim do seu turno' },
+  deadEyeTarget: { label: 'Mirar · Alvo Observado: DES em dobro no dano à distância, ignora meia cobertura', end: 'Concentração rompida, incapacitado, outro alvo ou 2 turnos sem ver o alvo' },
 };
 
 export function ActiveEffects({ char }: { char: Character }) {
@@ -70,7 +71,7 @@ export function ActiveEffects({ char }: { char: Character }) {
       <button type="button" className="fv-link-btn" onClick={() => remove(e.name, e.until === 'concentration' ? 'Encerra sua concentração e todos os efeitos que dependem dela. Não devolve espaços ou recursos.' : 'Remove os bônus deste efeito. PV acima do novo máximo podem ser reduzidos. Não devolve espaços ou recursos.', () => e.until === 'concentration' ? store.endConcentrationEffects(char.id) : store.removeSpellEffect(char.id, e.spellId))}>Encerrar</button>
     </div>
   </article>;
-  const concMarks: NonNullable<Character['combat']['marks']> = marks.filter((m) => m === 'hex' || m === 'huntersMark');
+  const concMarks: NonNullable<Character['combat']['marks']> = marks.filter((m) => m === 'hex' || m === 'huntersMark' || m === 'deadEyeTarget');
   const renderMark = (m: NonNullable<Character['combat']['marks']>[number]) => <article className="fv-effect-card" key={m}><b>{MARKS[m]?.label ?? m}</b>{m === 'rage' && rage && <p>+{rage.bonus} dano nos ataques corpo a corpo com FOR · resistência: {rage.resistance}.</p>}{m === 'arcaneWard' && ward && <p>Proteção: {char.combat.resources.arcaneWard ?? ward.max}/{ward.max} PV.</p>}<small>Aplicado por: {char.name || 'este herói'} · Origem: habilidade/marca de classe</small><small>Duração e término: {MARKS[m]?.end ?? 'manual'}</small><small>Encerra: {MARKS[m]?.end ?? 'remoção manual'}</small><button type="button" className="fv-link-btn" onClick={() => remove(MARKS[m]?.label ?? m, m === 'frenzy' || m === 'rage' ? 'Encerra a Fúria e o Frenesi. Frenesi cobra um nível de exaustão; recursos gastos não voltam.' : concMarks.includes(m) ? 'Encerra a concentração e todos os efeitos associados a ela.' : 'Remove a marca e seus benefícios. Recursos gastos não voltam.', () => concMarks.includes(m) ? store.endConcentrationEffects(char.id) : m === 'rage' || m === 'frenzy' ? store.endRage(char.id) : store.setMark(char.id, m, false))}>Encerrar</button></article>;
   return <section className="fv-experience fv-effects-summary" aria-label="Efeitos ativos">
     <div className="fv-experience-actions"><b>Efeitos ativos</b><button type="button" className="fv-link-btn" onClick={newAdjustment}>+ Ajuste do mestre</button></div>

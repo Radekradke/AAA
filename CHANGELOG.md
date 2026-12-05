@@ -4,6 +4,15 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.4] — 2026-12-05
+
+### Adicionado
+- **Dead Eye, subclasse homebrew do Ladino** (adaptada pela mesa), com auditoria em `docs/auditoria/ladino.md`:
+  - **Atirador Especializado:** proficiência com todas as armas à distância, alcance normal e máximo +⅓ (o arco longo vai a 60/240 m) e Procurar como ação bônus no painel.
+  - **Mirar:** ação, usos iguais à proficiência (voltam no descanso longo). O Alvo Observado ocupa a concentração, como uma magia: começar encerra a anterior, e cai com a concentração, incapacitado ou no descanso.
+  - Contra o Alvo Observado, a DES soma de novo no dano à distância (chip "Mirar" no dano da arma). Meia cobertura e rolar de novo um 1 ficam como lembrete.
+  - Aparece para escolher sempre, marcada como homebrew; só o 3º nível tem características por enquanto.
+
 ## [1.1.3] — 2026-12-05
 
 ### Adicionado

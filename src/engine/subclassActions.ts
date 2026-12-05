@@ -2,6 +2,7 @@ import { subclassOf } from './characterClasses';
 import type { Character } from '@/types/character';
 import type { DerivedCharacter } from './dndRules';
 import { characterResources } from './classResources';
+import { canConcentrate } from './concentration';
 import { levelIn } from './damageExtras';
 import type { MarkId } from './damageExtras';
 import { RUNES } from '@/data/classChoices';
@@ -15,7 +16,8 @@ import { getItem } from '@/data/items';
  * Cobertas: Fanático, Forja, Sonhos, Cavaleiro Rúnico, Kensei, Conquista,
  * Perseguidor Sombrio, Espadachim, Alma Divina, Lâmina Maldita e Cantor da
  * Lâmina; e as leves: Samurai, Inquisitivo, Mentor, Batedor, Feitiçaria da
- * Tempestade, Magia de Guerra e Vigilantes. O dano das armas fica em damageExtras.ts.
+ * Tempestade, Magia de Guerra e Vigilantes. Homebrew: Dead Eye (Ladino).
+ * O dano das armas fica em damageExtras.ts.
  */
 export interface SubclassAction {
   key: string;
@@ -409,6 +411,39 @@ export function subclassPanels(char: Character, d: DerivedCharacter): SubclassPa
         ...(rogue >= 9 ? ['Mobilidade Superior: +3 m de deslocamento (já na ficha).'] : []),
         ...(rogue >= 13 ? ['Mestre da Emboscada: vantagem na iniciativa (a ficha aplica); na 1ª rodada, aliados têm vantagem contra a primeira criatura que você acertar.'] : []),
         ...(rogue >= 17 ? ['Golpe Súbito: na ação Atacar, um ataque a mais como ação bônus; o Ataque Furtivo pode valer 2× no turno, em alvos diferentes.'] : []),
+      ],
+    });
+  }
+
+  // ---------- Ladino · Dead Eye (homebrew) ----------
+  if (rogue >= 3 && subclassOf(char, 'rogue') === 'deadeye') {
+    const observing = marks.includes('deadEyeTarget');
+    const dex = Math.max(0, mod('dex'));
+    const actions: SubclassAction[] = observing
+      ? [{ key: 'deadEyeEnd', label: 'Encerrar observação', sub: 'fim', title: 'A observação acaba: você ficou incapacitado, perdeu a concentração, quis outro alvo ou o alvo ficou 2 turnos fora da sua visão.', markOff: 'deadEyeTarget', toast: 'Mirar encerrado: sem Alvo Observado.' }]
+      : [
+          {
+            key: 'deadEyeAim',
+            label: 'Mirar',
+            sub: `ação · concentração · ${uses('deadEyeAim')}`,
+            title: `Ação: escolha uma criatura que você veja ao alcance da arma à distância em mãos. Ela vira o Alvo Observado (um por vez, com concentração, como uma magia). Contra ela: +${dex} de DES a mais no dano à distância, seus ataques ignoram meia cobertura e, 1× por turno, um 1 no dado de ataque ou de dano pode ser rolado de novo.`,
+            resId: 'deadEyeAim',
+            turn: 'action',
+            markOn: 'deadEyeTarget',
+            toast: `Mirar: Alvo Observado. +${dex} no dano à distância contra ele (já no dano da arma), ignora meia cobertura e rola de novo um 1 por turno. Conta como concentração.`,
+            disabled: !canConcentrate(char),
+          },
+        ];
+    actions.push({ key: 'deadEyeSearch', label: 'Procurar', sub: 'ação bônus', title: 'Atirador Especializado: você pode usar a ação Procurar como ação bônus.', turn: 'bonus', toast: 'Procurar como ação bônus: role Percepção ou Investigação (aba Ficha → Perícias).' });
+    out.push({
+      id: 'deadeye',
+      label: 'Dead Eye',
+      head: observing ? `Alvo Observado · +${dex} no dano à distância · concentração` : 'Proficiente com todas as armas à distância · alcance +⅓ (já na ficha)',
+      actions,
+      notes: [
+        'Atirador Especializado: proficiência com todas as armas à distância; alcance normal e máximo delas aumentam em um terço (já nos ataques).',
+        'Mirar: contra o Alvo Observado, seus ataques ignoram meia cobertura e, 1× por turno, um 1 no dado de ataque ou de dano pode ser rolado de novo (fica com o novo resultado).',
+        'A observação acaba se você ficar incapacitado, perder a concentração, escolher outro alvo ou o alvo ficar 2 turnos fora da sua visão.',
       ],
     });
   }

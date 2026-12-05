@@ -145,6 +145,14 @@ function weaponMagicBonus(w: { magicBonus?: number; properties: string[] }): num
 /** Calcula todos os valores derivados de um personagem — D&D 5e 2014, com origem rastreável. */
 /** Armas do Mestre em Hastes (PHB, errata 2018): glaive, alabarda, bordão (e cajados) e lança. */
 const POLEARM_IDS = new Set(['w-glaive', 'w-halberd', 'w-quarterstaff', 'w-spear']);
+/** "45/180 m" → "60/240 m" (um terço a mais nos dois alcances). */
+export function longerRange(label: string): string {
+  return label.replace(/\d+(?:[.,]\d+)?/g, (n) => {
+    const v = Math.round(Number(n.replace(',', '.')) * (4 / 3) * 2) / 2;
+    return String(v).replace('.', ',');
+  });
+}
+
 function isPolearm(it: InventoryItem): boolean {
   return POLEARM_IDS.has(it.itemId ?? '') || /glaive|alabarda|bord[ãa]o|cajado|^lan[çc]a(?! de montaria)/i.test(it.name);
 }
@@ -573,6 +581,9 @@ export function deriveCharacter(char: Character): DerivedCharacter {
   const barbLv = levelIn('barbarian');
   const brutal = barbLv >= 17 ? 3 : barbLv >= 13 ? 2 : barbLv >= 9 ? 1 : 0;
   const attacks: DerivedAttack[] = [];
+  // Atirador Especializado (Dead Eye, homebrew): alcance normal e máximo das armas à distância +⅓
+  const deadEyeRange = subclassOf(char, 'rogue') === 'deadeye' && levelIn('rogue') >= 3;
+  const rangeText = (label: string | undefined) => (label && deadEyeRange ? longerRange(label) : label ?? 'à distância');
   const seen = new Set<string>();
   const hasFeat = (id: string) => feats.some((f) => f.id === id);
   for (const slot of [char.equipped.mainHand, char.equipped.offHand, char.equipped.ranged]) {
@@ -648,7 +659,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     attacks.push({
       uid: it.uid,
       name: it.name,
-      note: `${offHand ? (offBonus ? 'mão secundária · ação bônus · ' : 'mão secundária · sem ataque bônus (armas não leves) · ') : ''}${weaponProf ? '' : 'sem proficiência · '}${w.range === 'ranged' ? (w.rangeLabel ?? 'à distância') : 'corpo a corpo'}${w.properties.length ? ' · ' + w.properties.join(', ') : ''}${brutal && w.range === 'melee' ? ` · Crítico Brutal +${brutal} dado${brutal > 1 ? 's' : ''}` : ''}`,
+      note: `${offHand ? (offBonus ? 'mão secundária · ação bônus · ' : 'mão secundária · sem ataque bônus (armas não leves) · ') : ''}${weaponProf ? '' : 'sem proficiência · '}${w.range === 'ranged' ? rangeText(w.rangeLabel) : 'corpo a corpo'}${w.properties.length ? ' · ' + w.properties.join(', ') : ''}${brutal && w.range === 'melee' ? ` · Crítico Brutal +${brutal} dado${brutal > 1 ? 's' : ''}` : ''}`,
       attackBonus: hitBd.total,
       damageDice: w.damageDice,
       // Artes Marciais: usa o dado do monge se for maior que o da arma

@@ -78,6 +78,8 @@ const SUBCLASS_PROFS: Record<string, ProfGrant> = {
   nature: { armor: ['pesada'] },
   tempest: { armor: ['pesada'], weaponTypes: MARTIAL },
   war: { armor: ['pesada'], weaponTypes: MARTIAL },
+  // Dead Eye (homebrew do Ladino): Atirador Especializado, todas as armas à distância
+  deadeye: { weapons: WEAPONS.filter((w) => w.weapon?.range === 'ranged').map((w) => w.id) },
 };
 
 const RACE_PROFS: Record<string, ProfGrant> = {

@@ -160,6 +160,15 @@ export function combatActions({ get, mutate }: StoreCtx): Pick<CharacterState, '
     },
     setMark(id, mark, on, weaponUid) {
       mutate(id, (c) => {
+        // Mirar (Dead Eye) ocupa a concentração, como uma magia: começar encerra a anterior; parar libera
+        if (mark === 'deadEyeTarget') {
+          clearConcentration(c);
+          if (on && canConcentrate(c)) {
+            c.combat.marks = [...(c.combat.marks ?? []), mark];
+            c.combat.concentration = true;
+          }
+          return;
+        }
         const cur = (c.combat.marks ?? []).filter((m) => m !== mark);
         c.combat.marks = on ? [...cur, mark] : cur;
         if (mark === 'sacredWeapon') {

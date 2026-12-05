@@ -195,7 +195,7 @@ Leal e Bom, Neutro e Bom, Caótico e Bom, Leal e Neutro, Neutro, Caótico e Neut
 ### Ladino
 - Dado de vida d8 · atributo principal DES · resistências DES e INT
 - Perícias: escolha **4** entre Acrobacia, Atletismo, Enganação, Intuição, Intimidação, Investigação, Percepção, Atuação, Persuasão, Prestidigitação, Furtividade
-- Subclasse no nível 3: Ladrão, Assassino, Espadachim, Inquisitivo, Mentor, Batedor, Trapaceiro Arcano
+- Subclasse no nível 3: Ladrão, Assassino, Espadachim, Inquisitivo, Mentor, Batedor, Trapaceiro Arcano, Dead Eye
 - Aumento de atributo/talento nos níveis 4, 8, 10, 12, 16, 19
 
 ### Feiticeiro

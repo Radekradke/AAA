@@ -114,7 +114,7 @@ const SUBCLASS_ICON: Readonly<Record<string, string>> = {
   glamour: 'fairy', swords: 'swords', whispers: 'bat', creation: 'crystal-growth', eloquence: 'inspiration', spirits: 'ghost',
   zealot: 'gift-sun', forge: 'anvil', dreams: 'moon', runeknight: 'giant', kensei: 'sword', conquest: 'crest',
   gloomstalker: 'bat', swashbuckler: 'sword', divinesoul: 'angel-wings', hexblade: 'swords', bladesinging: 'sword',
-  samurai: 'sword', inquisitive: 'owl', mastermind: 'gift-mask', scout: 'eagle-head', storm: 'gift-bolt', warmagic: 'spark', watchers: 'crest',
+  samurai: 'sword', inquisitive: 'owl', mastermind: 'gift-mask', scout: 'eagle-head', deadeye: 'target', storm: 'gift-bolt', warmagic: 'spark', watchers: 'crest',
   land: 'stone-pile', moon: 'wolf-head', champion: 'banner', battlemaster: 'swords', eldritch: 'spark',
   openhand: 'class-monk', shadow: 'bat', elements: 'tornado',
   devotion: 'gift-sun', ancients: 'tree-face', vengeance: 'sword',
