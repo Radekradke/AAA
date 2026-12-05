@@ -1,5 +1,15 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.3 — 05/12/2026
+
+Tema novo: **Elfo Sem Mana**, o diário de aventuras de Finn. Escolha em **Configurações → Aparência**.
+
+- Floresta à noite sob a lua de cobre, couro, bronze e papel envelhecido.
+- Brasão de flechas cruzadas, cantoneiras élficas e ícones próprios nas abas.
+- O retrato do herói ganha uma moldura de bronze, e o PDF sai em pergaminho claro.
+- Feito para jogar no tablet: botões grandes para o dedo e letras legíveis, em pé ou deitado.
+- Só tem a versão escura.
+
 ## Versão 1.1.2 — 04/12/2026
 
 Mais sete subclasses do Xanathar e do Tasha. Ligue os livros em **Configurações → Pacotes de conteúdo**.

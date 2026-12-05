@@ -424,7 +424,7 @@ export function Icon({ name, size = 18, color = 'currentColor', style, strokeWid
     const paths = gamePaths(name);
     if (paths === undefined) void loadAllIcons();
     return (
-      <svg width={size} height={size} viewBox="0 0 512 512" fill={color} aria-hidden className={className} style={{ flex: 'none', ...style }}>
+      <svg width={size} height={size} viewBox="0 0 512 512" fill={color} aria-hidden data-icon={name} className={className} style={{ flex: 'none', ...style }}>
         {(paths ?? []).map((d, i) => (
           <path key={i} d={d} />
         ))}
@@ -442,6 +442,7 @@ export function Icon({ name, size = 18, color = 'currentColor', style, strokeWid
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
+      data-icon={name}
       className={className}
       style={{ flex: 'none', ...style }}
     >

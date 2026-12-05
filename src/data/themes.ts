@@ -1,7 +1,7 @@
 import type { RarityDef, ThemeDef, ThemeMode, ThemeName } from '@/types/dnd';
 
 /** Todos os temas que existem no código (os testes de cor e contraste conferem todos). */
-export const THEME_ALL: ThemeName[] = ['astral', 'frio', 'brasa', 'verdejante', 'carmesim', 'ouro', 'eclipse', 'rubra', 'orfeu', 'artemis'];
+export const THEME_ALL: ThemeName[] = ['astral', 'frio', 'brasa', 'verdejante', 'carmesim', 'ouro', 'eclipse', 'rubra', 'orfeu', 'artemis', 'finn'];
 
 /**
  * Temas oferecidos ao jogador, na ordem do seletor e do alternador da barra
@@ -9,7 +9,7 @@ export const THEME_ALL: ThemeName[] = ['astral', 'frio', 'brasa', 'verdejante', 
  * volta, ponha o id aqui (e em VISIVEIS no index.html — há um teste que confere).
  * Quem estava num tema escondido abre no Véu Astral (sem perder nada da ficha).
  */
-export const THEME_ORDER: ThemeName[] = ['astral', 'carmesim', 'eclipse', 'rubra'];
+export const THEME_ORDER: ThemeName[] = ['astral', 'finn', 'carmesim', 'eclipse', 'rubra'];
 
 /** O tema salvo, se ainda é oferecido; senão o padrão (Véu Astral). */
 export function visibleTheme(t: unknown): ThemeName {
@@ -270,6 +270,36 @@ export const THEMES: Record<ThemeName, ThemeDef> = {
     label: 'Lua de Ártemis',
     tagline: 'A caçada sob a lua: arco de prata, cervos e a floresta',
     font: "'Cinzel', serif",
+    motif: 'leaves',
+    darkOnly: true,
+  },
+  /**
+   * O diário de Finn, o Elfo Sem Mana: ladino arqueiro que não usa mana e
+   * perdeu três anos de memória. Couro com grão, papel pautado, metal
+   * escurecido e bronze; o verde da gema do arco como identidade. Chanfros,
+   * cantoneiras e losangos élficos, quase sem brilho. Só escuro.
+   * Imagens em public/themes/finn/.
+   */
+  finn: {
+    bg: '#111210',
+    bg2: '#1A1C18',
+    panel: '#242621',
+    panel2: '#1A1B18',
+    steel: '#3D4437',
+    line: '#3D4437',
+    acc: '#9EBB83',
+    acc2: '#A28A6D',
+    accSoft: 'rgba(158,187,131,0.06)',
+    gold: '#A28A6D',
+    goldB: '#CDB898',
+    ink: '#DAD4C7',
+    muted: '#ABA596',
+    danger: '#D9776A',
+    bloom: 'rgba(158,187,131,0.1)',
+    particle: '#C9B596',
+    label: 'Elfo Sem Mana',
+    tagline: 'O diário de Finn: couro, bronze e a floresta à noite',
+    font: "'Cormorant SC', serif",
     motif: 'leaves',
     darkOnly: true,
   },

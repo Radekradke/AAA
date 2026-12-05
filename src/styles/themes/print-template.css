@@ -17,6 +17,17 @@
   --sheet-panel: linear-gradient(142deg, #401723ef, #220d17f8 70%);
   --sheet-well: #4b1a28;
 }
+.fv-template[data-template='finn'] {
+  --sheet-paper: #eee4d1;
+  --sheet-ink: #2a251e;
+  --sheet-muted: #5a4f41;
+  --sheet-accent: #365044;
+  --sheet-line: #92755680;
+  --sheet-panel: linear-gradient(140deg, #f6efe2f2, #ebdfc8f6 72%);
+  --sheet-well: #e2d5bb;
+  --sheet-panel-border: #927556;
+  --sheet-panel-shadow: inset 0 .3cqi 0 #36504430;
+}
 .fv-template[data-template='eclipse'] {
   --sheet-paper: #f4f2ec;
   --sheet-ink: #121212;
