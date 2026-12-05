@@ -6,8 +6,8 @@
    nos ornamentos; o verde da gema do arco é a cor de identidade.
    Formas élficas angulares: chanfros, cantoneiras e losangos.
    Silêncio: quase nenhum brilho, nada de neon, luz só onde o olho pousa.
-   No fundo: Finn com o arco na floresta sob a lua de cobre (uma versão
-   vertical no celular) e uma moldura de névoa verde e arcos de bronze.
+   No fundo: a floresta sob a lua de cobre, atrás de um véu escuro, e uma
+   moldura de névoa verde e arcos de bronze pela metade.
    Imagens em public/themes/finn/ (CREDITOS.md).
    Tipografia: Cormorant SC (títulos e números), Cinzel (rótulos),
    Alegreya Sans (texto), Crimson Pro itálico (anotações do diário).
@@ -62,10 +62,10 @@
   --shadow-panel: 0 18px 36px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(218, 212, 199, 0.04);
   --shadow-soft: 0 12px 24px -16px rgba(0, 0, 0, 0.85);
   --panel-texture: url('/themes/finn/grao.webp') center / 160px;
-  /* de cima para baixo: a moldura de névoa verde e arcos de bronze nos cantos,
-     uma sombra leve à esquerda (onde fica o texto) e Finn na floresta sob a lua */
+  /* de cima para baixo: um véu escuro (deixa o fundo mais calmo), uma sombra leve à
+     esquerda (onde fica o texto) e a floresta sob a lua; a moldura vai em .fv-bg-scene::after */
   --scene:
-    url('/themes/finn/moldura.webp') center / 100% 100% no-repeat,
+    linear-gradient(rgba(17, 18, 16, 0.62), rgba(17, 18, 16, 0.62)),
     linear-gradient(90deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0.2) 45%, transparent 70%),
     url('/themes/finn/floresta.webp') right center / cover no-repeat,
     #111210;
@@ -75,7 +75,7 @@
 @media (max-width: 600px) {
   [data-theme='finn'] {
     --scene:
-      url('/themes/finn/moldura.webp') center / 100% 100% no-repeat,
+      linear-gradient(rgba(17, 18, 16, 0.55), rgba(17, 18, 16, 0.55)),
       linear-gradient(180deg, transparent 0%, rgba(17, 18, 16, 0.5) 40%, rgba(17, 18, 16, 0.75) 100%),
       url('/themes/finn/floresta.webp') 74% center / cover no-repeat,
       #111210;
@@ -341,6 +341,10 @@
   inset: 0;
   background: url('/themes/finn/moldura-retrato.svg') center / 100% 100% no-repeat;
   pointer-events: none;
+}
+/* sem arte do herói no fundo do cabeçalho: o retrato com moldura já basta */
+[data-theme='finn'] .fv-sheet-head-art {
+  display: none;
 }
 [data-theme='finn'] .fv-sh-name {
   letter-spacing: 0.03em;
@@ -624,6 +628,14 @@
   inset: -4% !important;
   animation: finnBreath 80s ease-in-out infinite alternate;
   will-change: transform;
+}
+/* a moldura de névoa e arcos de cobre vai por cima da floresta, só pela metade, para a tela não pesar */
+[data-theme='finn'] .fv-bg-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/themes/finn/moldura.webp') center / 100% 100% no-repeat;
+  opacity: 0.5;
 }
 #root > [data-theme='finn']::after {
   content: '';
