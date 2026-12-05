@@ -1,5 +1,13 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.5 — 05/12/2026
+
+O talento **Precisão Élfica** agora funciona sozinho. Quando você ataca com vantagem usando Destreza, Inteligência, Sabedoria ou Carisma, a ficha rola **três d20** e fica com o maior.
+
+- Vale para arco, armas de acuidade e ataques de magia.
+- Aparece como "Precisão Élfica (3d20)" no resultado.
+- No dado físico, a ficha pede os três d20 que você rolou na mesa.
+
 ## Versão 1.1.4 — 05/12/2026
 
 Subclasse nova para o Ladino: **Dead Eye**, homebrew da mesa (adaptada). Escolha no 3º nível, na aba **Evoluir**.

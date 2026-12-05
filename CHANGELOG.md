@@ -4,6 +4,11 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.5] — 2026-12-05
+
+### Adicionado
+- **Precisão Élfica** (talento racial do Xanathar) agora rola sozinha: com vantagem num ataque de DES, INT, SAB ou CAR, a ficha rola 3d20 e fica com o maior (o "rolar de novo um dos dados" do talento). Vale para ataques com arma de DES ou acuidade e para ataques de magia. FOR, desvantagem e dano não mudam. A rolagem aparece como "Precisão Élfica (3d20)" no histórico, e o dado físico pede os três d20.
+
 ## [1.1.4] — 2026-12-05
 
 ### Adicionado

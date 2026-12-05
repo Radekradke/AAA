@@ -86,6 +86,8 @@ export interface RollOptions {
   critMin?: number;
   cantrip?: boolean;
   deathSave?: boolean;
+  /** Precisão Élfica (XGE): com vantagem, rola um terceiro d20 (fica com o maior dos três). */
+  elvenAccuracy?: boolean;
 }
 
 /** Rola `count`d`sides` + modificador, com opção de vantagem/desvantagem (apenas 1d20). */
@@ -100,9 +102,10 @@ export function roll(sides: number, options: RollOptions = {}): RollResult {
   if (singleD20 && (adv || dis)) {
     const a = rollDie(20);
     const b = rollDie(20);
-    const chosen = adv ? Math.max(a, b) : Math.min(a, b);
     rolls.push(a, b);
-    sum = chosen;
+    // Precisão Élfica: rolar de novo um dos dados da vantagem = ficar com o maior de 3d20
+    if (adv && options.elvenAccuracy) rolls.push(rollDie(20));
+    sum = adv ? Math.max(...rolls) : Math.min(...rolls);
   } else {
     for (let i = 0; i < count; i++) {
       const r = rollDie(sides);
@@ -119,9 +122,10 @@ export function roll(sides: number, options: RollOptions = {}): RollResult {
   const crit = natural !== null && natural >= critMin;
   const fail = natural === 1;
 
+  const elven = singleD20 && adv && !!options.elvenAccuracy;
   return {
     id: uid(),
-    label: label || `Rolagem ${expr}`,
+    label: (label || `Rolagem ${expr}`) + (elven ? ' · Precisão Élfica (3d20)' : ''),
     expr,
     rolls,
     modifier,

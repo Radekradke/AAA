@@ -38,6 +38,16 @@ export interface DerivedSkill {
   disadvantage?: string;
 }
 
+/** Talento Precisão Élfica (XGE, elfo ou meio-elfo). */
+export function hasElvenAccuracy(char: Pick<Character, 'feats'>): boolean {
+  return (char.feats ?? []).includes('elven-accuracy');
+}
+
+/** A Precisão Élfica vale em ataques de DES, INT, SAB ou CAR (FOR não). */
+export function elvenAccuracyFor(ability: AbilityKey | undefined): boolean {
+  return ability === 'dex' || ability === 'int' || ability === 'wis' || ability === 'cha';
+}
+
 export interface DerivedAttack {
   uid: string;
   name: string;
@@ -70,6 +80,8 @@ export interface DerivedAttack {
   gwmBonus?: boolean;
   /** Arma kensei (Monge, XGE): Golpe Hábil e Tiro do Kensei valem com ela. */
   kensei?: boolean;
+  /** Precisão Élfica (XGE): com vantagem, rola 3d20 e fica com o maior (ataque de DES/INT/SAB/CAR). */
+  elvenAccuracy?: boolean;
   hitBreakdown: Breakdown;
   damageBreakdown: Breakdown;
 }
@@ -754,6 +766,9 @@ export function deriveCharacter(char: Character): DerivedCharacter {
       damageBreakdown: dmgBd,
     });
   }
+
+  // Precisão Élfica (XGE): marca os ataques de DES/INT/SAB/CAR para rolar 3d20 com vantagem
+  if (hasElvenAccuracy(char)) for (const a of attacks) if (elvenAccuracyFor(a.ability)) a.elvenAccuracy = true;
 
   // ---- Conjuração ----
   // conjura pela classe ou pela subclasse (Cavaleiro Arcano / Trapaceiro Arcano → INT)
