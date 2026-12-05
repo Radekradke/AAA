@@ -115,6 +115,7 @@ function StepBtn({ children, label, onClick, disabled, accent }: { children: Rea
       disabled={disabled}
       aria-label={label}
       title={label}
+      className={'fv-insp-step' + (accent ? ' is-accent' : '')}
       style={{
         cursor: disabled ? 'default' : 'pointer',
         flex: 1,

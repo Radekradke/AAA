@@ -1,5 +1,13 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.7 — 05/12/2026
+
+O tema **Elfo Sem Mana** ganhou vida e acabamento.
+
+- **Finn animado:** no menu inicial e na lista de heróis, Finn puxa o arco sob a lua, com a capa e as folhas ao vento. Nas fichas, o fundo continua parado para não atrapalhar o jogo.
+- **Aba Jogar:** os números viram placas de couro, os atributos viram pedras com uma gema na cor de cada um, e ação, bônus e reação viram tiras de couro costuradas.
+- **Acabamento:** Inspiração e os recipientes do inventário viram placas de couro com bronze, e todos os botões e etiquetas seguem os cantos chanfrados do diário, até no Retrato.
+
 ## Versão 1.1.6 — 05/12/2026
 
 Correção nos dados 3D do dano.

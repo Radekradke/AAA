@@ -410,17 +410,26 @@
   outline-offset: -3px;
 }
 
-/* números do cabeçalho e da aba Jogar: pedras rúnicas chanfradas */
+/* números do cabeçalho e da aba Jogar: placas fundas, marcadas a ferro no couro
+   (os atributos, logo abaixo, são pedras de metal em relevo: as duas fileiras não se confundem) */
 [data-theme='finn'] :is(.fv-header-stat, .fv-stat-chip) {
   border-radius: 0;
   clip-path: var(--cut);
-  border: 1px solid var(--frame);
-  background: var(--metal), var(--panel2);
-  box-shadow: inset 0 1px 0 rgba(218, 212, 199, 0.04);
+  border: 1px solid #2c3128;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.3)),
+    var(--leather),
+    var(--well);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    inset 0 -1px 0 rgba(162, 138, 109, 0.14);
 }
 [data-theme='finn'] .fv-stat-chip.is-rollable:hover {
   border-color: var(--acc);
-  background: var(--metal-hover), #2c2f28;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.06) 55%, rgba(0, 0, 0, 0.22)),
+    var(--leather),
+    var(--well);
 }
 [data-theme='finn'] .fv-stat-chip.is-rollable:focus-visible {
   outline: 2px solid var(--acc);
@@ -439,16 +448,50 @@
   color: var(--gold);
 }
 
-/* atributos: lascas de pedra com o fio da cor do atributo no topo */
+/* atributos: pedras de metal em relevo, cada uma com a sua gema e o brilho da cor
+   do atributo subindo da base (FOR rubi, DES jade, INT safira…) */
 [data-theme='finn'] .fv-mabil {
+  position: relative;
   border-radius: 0;
   clip-path: var(--cut);
-  border: 1px solid var(--frame);
+  border: 1px solid color-mix(in srgb, var(--c), var(--frame) 72%);
   background:
-    linear-gradient(90deg, transparent 10px, color-mix(in srgb, var(--c), #a28a6d 45%) 10px calc(100% - 10px), transparent calc(100% - 10px)) top / 100% 2px no-repeat,
+    radial-gradient(90% 85% at 50% 118%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(218, 212, 199, 0.07), transparent 38%, rgba(0, 0, 0, 0.28)),
     var(--metal),
     var(--panel2);
-  box-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(218, 212, 199, 0.12),
+    inset 0 -3px 0 color-mix(in srgb, color-mix(in srgb, var(--c), #a28a6d 30%) 50%, transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transition: background 0.2s, border-color 0.2s, transform 0.12s;
+}
+/* a gema engastada no topo da pedra */
+[data-theme='finn'] .fv-mabil::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translateX(-50%) rotate(45deg);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c), #fff 45%), var(--c) 55%, color-mix(in srgb, var(--c), #000 45%));
+  box-shadow: 0 0 0 1px #57493a, 0 0 6px color-mix(in srgb, var(--c) 55%, transparent);
+  pointer-events: none;
+}
+[data-theme='finn'] .fv-mabil:hover {
+  border-color: color-mix(in srgb, var(--c), var(--frame) 35%);
+  background:
+    radial-gradient(90% 85% at 50% 118%, color-mix(in srgb, var(--c) 42%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(218, 212, 199, 0.1), transparent 38%, rgba(0, 0, 0, 0.22)),
+    var(--metal-hover),
+    #2e312a;
+}
+[data-theme='finn'] .fv-mabil:active {
+  transform: translateY(1px);
+}
+[data-theme='finn'] .fv-mabil-key {
+  margin-top: 6px;
 }
 [data-theme='finn'] .fv-mabil-key {
   font-family: var(--font-display);
@@ -480,9 +523,38 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--c), #242621 82%), var(--panel2));
   box-shadow: none;
 }
+/* ação, bônus e reação: tiras de couro costuradas; usada, a tira fica gasta e apagada */
 [data-theme='finn'] .fv-turn-btn {
   font-family: var(--font-display) !important;
   font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border: 1px solid #5a4a38 !important;
+  background:
+    linear-gradient(180deg, rgba(120, 88, 56, 0.34), rgba(58, 42, 28, 0.5)),
+    var(--leather) !important;
+  color: #e3d6bf !important;
+  outline: 1px dashed rgba(214, 190, 150, 0.32);
+  outline-offset: -5px;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.08), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+[data-theme='finn'] .fv-turn-btn:hover:not(.is-used) {
+  border-color: #8a6d4c !important;
+  background:
+    linear-gradient(180deg, rgba(140, 104, 66, 0.4), rgba(70, 50, 32, 0.5)),
+    var(--leather) !important;
+}
+[data-theme='finn'] .fv-turn-btn.is-used {
+  border-color: #2c3128 !important;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.25)), var(--leather) !important;
+  color: var(--muted) !important;
+  outline-color: rgba(162, 138, 109, 0.14);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+[data-theme='finn'] .fv-turn-btn:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -3px;
 }
 
 /* a cor da vida segue o estado (verde, âmbar, vermelho), mas apagada como couro
@@ -641,6 +713,73 @@
   background: url('/themes/finn/moldura.webp') center / 100% 100% no-repeat;
   opacity: 0.5;
 }
+/* ---- Finn animado (menu inicial e lista de heróis) ----
+   O vídeo entra devagar por cima da floresta parada (que fica de reserva enquanto
+   carrega). O véu escurece o miolo, onde ficam o brasão e o menu, e a base; Finn,
+   à esquerda, e a lua, à direita, continuam à vista. A névoa de cobre vai por cima. */
+[data-theme='finn'] .fv-finn-video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+[data-theme='finn'] .fv-finn-video[data-ready] {
+  opacity: 1;
+}
+[data-theme='finn'] .fv-finn-video :is(video, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* em pé (tablet/celular) o corte guarda o Finn, que fica no terço esquerdo */
+  object-position: 28% 40%;
+  filter: saturate(0.82) contrast(1.04) brightness(0.92);
+}
+[data-theme='finn'] .fv-finn-video::before,
+[data-theme='finn'] .fv-finn-video::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+[data-theme='finn'] .fv-finn-video::before {
+  background:
+    radial-gradient(24% 20% at 50% 40%, rgba(14, 15, 13, 0.42), transparent 100%),
+    radial-gradient(44% 60% at 51% 60%, rgba(14, 15, 13, 0.62), transparent 100%),
+    linear-gradient(180deg, rgba(14, 15, 13, 0.18) 0%, rgba(14, 15, 13, 0.1) 35%, rgba(14, 15, 13, 0.55) 78%, rgba(14, 15, 13, 0.85) 100%),
+    linear-gradient(90deg, rgba(14, 15, 13, 0.25), transparent 30%, transparent 70%, rgba(14, 15, 13, 0.3));
+}
+[data-theme='finn'] .fv-finn-video::after {
+  background: url('/themes/finn/moldura.webp') center / 100% 100% no-repeat;
+  opacity: 0.38;
+  mix-blend-mode: screen;
+}
+@media (orientation: portrait) {
+  /* em pé: Finn vai para a esquerda, para o brasão não cair no rosto dele */
+  [data-theme='finn'] .fv-finn-video :is(video, img) {
+    object-position: 41% 30%;
+  }
+  [data-theme='finn'] .fv-finn-video::before {
+    background:
+      radial-gradient(48% 20% at 54% 34%, rgba(14, 15, 13, 0.46), transparent 100%),
+      radial-gradient(75% 42% at 50% 68%, rgba(14, 15, 13, 0.7), transparent 100%),
+      linear-gradient(180deg, rgba(14, 15, 13, 0.12) 0%, rgba(14, 15, 13, 0.08) 30%, rgba(14, 15, 13, 0.6) 70%, rgba(14, 15, 13, 0.9) 100%);
+  }
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  [data-theme='finn'] .fv-finn-video :is(video, img) {
+    object-position: 43% 30%;
+  }
+}
+/* lista de heróis: os cartões ficam por cima do Finn, então ele vira só clima de fundo */
+[data-theme='finn'] .fv-finn-video[data-screen='herois']::before {
+  background:
+    linear-gradient(90deg, rgba(14, 15, 13, 0.72), rgba(14, 15, 13, 0.5) 45%, rgba(14, 15, 13, 0.4) 75%, rgba(14, 15, 13, 0.55)),
+    linear-gradient(180deg, rgba(14, 15, 13, 0.3), transparent 30%, rgba(14, 15, 13, 0.7));
+}
+
 #root > [data-theme='finn']::after {
   content: '';
   position: absolute;
@@ -780,4 +919,234 @@
   [data-theme='finn'] .fv-menu {
     gap: 14px;
   }
+}
+
+/* ============================================================
+   Polimento fino (1.1.7): uma só linguagem em todas as telas
+   - nada de reflexo arco-íris: os selos (Inspiração, Equipado,
+     Mochila, Baú) viram placas de couro com moldura de bronze e
+     brilho de esmeralda quando acesos;
+   - nenhuma pílula redonda sobrando: tudo com o chanfro do diário;
+   - o cabeçalho da ficha usa só as cantoneiras élficas.
+   ============================================================ */
+
+/* selos: couro, moldura de bronze por dentro e luz de esmeralda */
+[data-theme='finn'] .fv-holo {
+  border-radius: 0;
+  --holo-glow: rgba(87, 120, 76, 0.5) !important;
+}
+[data-theme='finn'] .fv-holo-card {
+  border-radius: 0;
+  clip-path: var(--cut);
+  background:
+    radial-gradient(80% 120% at 20% 0%, rgba(162, 138, 109, 0.12), transparent 60%),
+    var(--leather),
+    var(--panel2) !important;
+  color: var(--ink) !important;
+  /* borda + filete de bronze por dentro (contínuo: o chanfro de 8px não alcança o filete a 5px) */
+  box-shadow:
+    inset 0 0 0 1px #4a4136,
+    inset 0 0 0 5px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 6px rgba(162, 138, 109, 0.26) !important;
+}
+[data-theme='finn'] :is(.fv-holo-shine, .fv-holo-frame) {
+  display: none;
+}
+[data-theme='finn'] .fv-holo.is-active .fv-holo-card {
+  box-shadow:
+    inset 0 0 0 1px #57784c,
+    inset 0 0 0 5px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 6px rgba(122, 158, 106, 0.42),
+    inset 0 0 26px rgba(87, 120, 76, 0.2) !important;
+}
+/* recipiente aberto: só uma linha de esmeralda na base, sem contorno dobrado */
+[data-theme='finn'] .fv-inv-box[style*='box-shadow'] {
+  box-shadow: inset 0 -2px 0 rgba(122, 158, 106, 0.7) !important;
+}
+[data-theme='finn'] .fv-holo:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+/* cabeçalho da ficha: as cantoneiras élficas já marcam os cantos */
+[data-theme='finn'] .fv-sheet-head > .fv-hide-mobile {
+  display: none;
+}
+/* menu inicial: o brasão do Finn basta; a marca-d'água do dragão sai */
+[data-theme='finn'] .fv-home-brand-watermark {
+  display: none;
+}
+
+/* chanfro em tudo que ainda era pílula ou cartão arredondado */
+[data-theme='finn'] :is(
+  .fv-rollmode-btn, .fv-sh-lvl-btn, .fv-ficha-skill, .fv-combat-temp-btn, .fv-resist-chip,
+  .fv-combat-move-btn, .fv-combat-hd-btn, .fv-combat-hd-count, .fv-inv-manage, .fv-inv-tool,
+  .fv-inv-btn, .fv-rules-link, .fv-rest-cond, .fv-dice-type, .fv-dice-step-btn, .fv-retrato-switch,
+  .fv-retrato-switch > button
+) {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+}
+[data-theme='finn'] :is(.fv-effects-summary, .fv-rest-kind) {
+  border-radius: 0 !important;
+  clip-path: var(--cut);
+}
+[data-theme='finn'] :is(.fv-item-equipped, .fv-rules-base, .fv-retrato-count, .fv-title-prog, .fv-hp-bar-label, .fv-combat-exh-pip, .fv-item-thumb, .fv-drag-handle, .fv-search-btn-kbd) {
+  border-radius: 1px !important;
+}
+[data-theme='finn'] button[aria-label^='Estado de salvamento'] {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border-color: var(--frame) !important;
+  background: var(--metal), var(--panel2) !important;
+}
+[data-theme='finn'] button[aria-label^='Estado de salvamento'] > span:first-child {
+  border-radius: 0 !important;
+  transform: rotate(45deg) scale(0.85);
+}
+
+/* botões de ação pequenos: metal escurecido como os outros botões do diário */
+[data-theme='finn'] :is(.fv-sh-lvl-btn, .fv-combat-move-btn, .fv-combat-hd-btn, .fv-dice-step-btn, .fv-inv-manage, .fv-inv-tool, .fv-inv-btn, .fv-rollmode-btn) {
+  border-color: var(--frame) !important;
+  background: var(--metal), var(--panel2) !important;
+  box-shadow: inset 0 1px 0 rgba(218, 212, 199, 0.06) !important;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+[data-theme='finn'] :is(.fv-sh-lvl-btn, .fv-combat-move-btn, .fv-combat-hd-btn, .fv-dice-step-btn, .fv-inv-manage, .fv-inv-tool, .fv-inv-btn, .fv-rollmode-btn):hover:not(:disabled) {
+  border-color: var(--acc) !important;
+  background: var(--metal-hover), #2e312a !important;
+}
+[data-theme='finn'] :is(.fv-inv-tool.is-forge, .fv-inv-btn.is-active, .fv-combat-move-btn.is-acc) {
+  border-color: #57784c !important;
+  color: #b9cfa9 !important;
+}
+/* chips de lembrete (Esquiva Sobrenatural, Evasão, condições do descanso): couro fino */
+[data-theme='finn'] :is(.fv-resist-chip, .fv-rest-cond) {
+  border-color: #4a4136 !important;
+  background: linear-gradient(180deg, rgba(120, 88, 56, 0.16), rgba(0, 0, 0, 0.12)), var(--panel2) !important;
+}
+/* perícias da ficha: faixas de couro com o fio da cor do atributo */
+[data-theme='finn'] .fv-ficha-skill {
+  border-color: #3a4034 !important;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c, #a28a6d) 14%, transparent), transparent 40%), var(--panel2) !important;
+}
+/* efeitos ativos e o tipo de descanso: placas como o resto */
+[data-theme='finn'] .fv-effects-summary {
+  border-color: var(--frame) !important;
+  background: var(--grain), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-rest-kind {
+  border-color: var(--frame) !important;
+  background: var(--leather), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-rest-kind:hover {
+  border-color: var(--acc) !important;
+}
+/* Retrato: títulos para escolher e feitos ainda fechados, no mesmo chanfro */
+[data-theme='finn'] :is(.fv-titles > button, .fv-titles-missing li) {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+}
+/* botão de acerto da arma (estilo inline): metal com o chanfro pequeno */
+[data-theme='finn'] [data-attack-hit] {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  background: var(--metal), var(--panel2) !important;
+}
+[data-theme='finn'] [data-attack-hit]:hover {
+  border-color: var(--acc) !important;
+}
+/* Inspiração: os botões + e − ao lado do selo, em metal com chanfro */
+[data-theme='finn'] .fv-insp-step {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border-color: var(--frame) !important;
+  background: var(--metal), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-insp-step.is-accent:not(:disabled) {
+  border-color: #8a7458 !important;
+  color: #d8c3a0 !important;
+}
+[data-theme='finn'] .fv-insp-step:hover:not(:disabled) {
+  border-color: var(--acc) !important;
+  background: var(--metal-hover), #2e312a !important;
+}
+/* botão de dano (estilo inline) e as sugestões do "O que eu rolo?" */
+[data-theme='finn'] [data-attack-dmg] {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  background: linear-gradient(180deg, rgba(120, 50, 40, 0.18), rgba(0, 0, 0, 0.18)), var(--metal), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-adv-example {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border-color: #4a4136 !important;
+  background: linear-gradient(180deg, rgba(120, 88, 56, 0.16), rgba(0, 0, 0, 0.12)), var(--panel2) !important;
+  font-style: italic;
+}
+[data-theme='finn'] .fv-adv-example:hover {
+  border-color: var(--acc) !important;
+}
+[data-theme='finn'] .fv-adv-row {
+  border-radius: 0 !important;
+}
+/* perícias treinadas da aba Jogar */
+[data-theme='finn'] .fv-mesa-skill {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border-color: #3a4034 !important;
+  background: var(--grain), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-mesa-skill:hover {
+  border-color: var(--acc) !important;
+}
+
+/* Retrato (lado do texto): as mesmas pedras e placas da ficha */
+[data-theme='finn'] .fv-vitrine-abils > div {
+  --c: var(--abil-color);
+  position: relative;
+  border-radius: 0 !important;
+  clip-path: var(--cut);
+  border: 1px solid color-mix(in srgb, var(--abil-color), var(--frame) 72%) !important;
+  background:
+    radial-gradient(90% 85% at 50% 118%, color-mix(in srgb, var(--abil-color) 28%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(218, 212, 199, 0.07), transparent 38%, rgba(0, 0, 0, 0.28)),
+    var(--metal),
+    var(--panel2) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(218, 212, 199, 0.12),
+    inset 0 -3px 0 color-mix(in srgb, color-mix(in srgb, var(--abil-color), #a28a6d 30%) 50%, transparent) !important;
+}
+[data-theme='finn'] .fv-vitrine-abils > div b {
+  font-family: var(--font-num);
+  color: var(--ink);
+}
+[data-theme='finn'] .fv-vitrine-stats > div {
+  border-radius: 0 !important;
+  clip-path: var(--cut);
+  border: 1px solid #2c3128 !important;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.3)),
+    var(--leather),
+    var(--well) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75), inset 0 -1px 0 rgba(162, 138, 109, 0.14) !important;
+}
+[data-theme='finn'] .fv-vitrine-stats dt {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+[data-theme='finn'] :is(.fv-vitrine-tags li, .fv-vitrine-chips li, .fv-vitrine-gear li) {
+  border-radius: 0 !important;
+  clip-path: var(--cut-sm);
+  border-color: #3a4034 !important;
+  background: var(--grain), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-vitrine-chips li.is-star {
+  border-color: #6b5a43 !important;
+  background: linear-gradient(180deg, rgba(162, 138, 109, 0.14), transparent), var(--grain), var(--panel2) !important;
+}
+[data-theme='finn'] .fv-vitrine-head blockquote {
+  border-left-color: #57784c;
 }
