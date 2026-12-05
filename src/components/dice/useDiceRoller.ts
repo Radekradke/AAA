@@ -27,7 +27,8 @@ export async function resolveRoll(compute: () => RollResult, flags: { advantage?
   if (!useUiStore.getState().physicalDice) return compute();
   const first = probe(compute);
   if (!first.dice.length) return compute();
-  const twoD20 = first.dice.length === 2 && first.dice.every((d) => d === 20);
+  // vantagem/desvantagem: 2d20 (ou 3d20 com a Precisão Élfica)
+  const twoD20 = (first.dice.length === 2 || (first.dice.length === 3 && !!flags.advantage)) && first.dice.every((d) => d === 20);
   const mode = !twoD20 || flags.advantage === flags.disadvantage ? 'normal' : flags.advantage ? 'advantage' : 'disadvantage';
   let groups = groupDice(first.dice);
   let values: number[] = [];

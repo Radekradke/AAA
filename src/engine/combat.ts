@@ -10,6 +10,7 @@ export function rollAttack(atk: DerivedAttack, opts: { advantage?: boolean; disa
     advantage: opts.advantage,
     disadvantage: opts.disadvantage,
     critMin: atk.critMin,
+    elvenAccuracy: atk.elvenAccuracy,
   });
 }
 

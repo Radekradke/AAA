@@ -69,7 +69,7 @@ function Prompt({ ask, answer }: { ask: DiceAsk; answer: (a: number[][] | 'app' 
     if (!complete || ask.reroll) return null;
     const parts = ask.groups.map((g, i) => {
       const ns = vals[i].map(Number);
-      if (eachDie(g) && ns.length === 2 && d20Pick) return ask.mode === 'advantage' ? Math.max(...ns) : Math.min(...ns);
+      if (eachDie(g) && ns.length >= 2 && d20Pick) return ask.mode === 'advantage' ? Math.max(...ns) : Math.min(...ns);
       return ns.reduce((a, b) => a + b, 0);
     });
     return parts.reduce((a, b) => a + b, 0) + ask.modifier;
@@ -98,7 +98,7 @@ function Prompt({ ask, answer }: { ask: DiceAsk; answer: (a: number[][] | 'app' 
           <b>{ask.label}</b>
           <span>
             {formula}
-            {d20Pick && ` · ${ask.mode === 'advantage' ? 'vantagem' : 'desvantagem'}: role dois d20, vale ${d20Pick}`}
+            {d20Pick && ` · ${ask.mode === 'advantage' ? 'vantagem' : 'desvantagem'}: role ${ask.groups[0]?.count === 3 ? 'três' : 'dois'} d20, vale ${d20Pick}`}
           </span>
           {ask.reroll && <small>A regra manda rolar de novo estes dados (por exemplo, o 1 e o 2 do Combate com Armas Grandes).</small>}
         </p>

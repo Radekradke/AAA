@@ -4,6 +4,7 @@ import { useEscClose } from '@/lib/useEscClose';
 import type { Character } from '@/types/character';
 import type { Spell } from '@/types/dnd';
 import type { DerivedCharacter } from '@/engine/dndRules';
+import { hasElvenAccuracy } from '@/engine/dndRules';
 import { useCharacterStore } from '@/store/characterStore';
 import { useUiStore } from '@/store/uiStore';
 import { useDiceRoller } from '@/components/dice/useDiceRoller';
@@ -263,11 +264,13 @@ export function SpellCastButton({ char, derived, spell, castMod, free, compact, 
     // Afinidade Elemental soma CAR numa rolagem de dano da magia (magia de um ataque só)
     const atkAffinity = rawPlan && rawPlan.beams === 1 ? elementalAffinity(char, spell, dmgType, derived.abilities.cha.mod) + empoweredEvocation(char, spell, derived.abilities.int.mod) : 0;
     const plan = rawPlan && atkAffinity ? { ...rawPlan, perHit: { ...rawPlan.perHit, bonus: rawPlan.perHit.bonus + atkAffinity, label: `${rawPlan.perHit.label} · +${atkAffinity} (${subclassOf(char, 'wizard') === 'evocation' ? 'Evocação Poderosa' : 'Afinidade Elemental'})` } } : rawPlan;
+    // Precisão Élfica: ataque de magia usa INT/SAB/CAR, então com vantagem rola 3d20
+    const elven = { elvenAccuracy: hasElvenAccuracy(char) };
     if (plan) {
       // cada raio/feixe é uma jogada; o dano espera o "acertou?"
       const attacks: PendingAttack['attacks'] = [];
       for (let i = 0; i < plan.beams; i++) {
-        const r = await check(`${spell.name} · ataque${plan.beams > 1 ? ` ${i + 1}/${plan.beams}` : ''}`, derived.spellAttack!);
+        const r = await check(`${spell.name} · ataque${plan.beams > 1 ? ` ${i + 1}/${plan.beams}` : ''}`, derived.spellAttack!, elven);
         // desistiu de rolar (dado físico): a magia saiu, os raios que faltam ficam sem jogada
         if (!r) break;
         attacks.push({ total: r.total, crit: r.crit, fail: r.fail, pick: null });
@@ -277,7 +280,7 @@ export function SpellCastButton({ char, derived, spell, castMod, free, compact, 
       return;
     }
     if (spell.attack && derived.spellAttack !== null) {
-      void check(`${spell.name} · ataque de magia`, derived.spellAttack);
+      void check(`${spell.name} · ataque de magia`, derived.spellAttack, elven);
       announce(slotLevel, how, null, undefined, cost);
       return;
     }
