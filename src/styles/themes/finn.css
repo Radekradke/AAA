@@ -250,9 +250,13 @@
   display: block;
   width: clamp(70px, 11vh, 104px);
   aspect-ratio: 300 / 434;
-  margin: 0 auto 12px;
+  margin: clamp(28px, 7vh, 72px) auto 12px;
   background: url('/themes/finn/emblema.svg') center / contain no-repeat;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+}
+/* menu mais alto que a tela (tablet deitado): começa abaixo da barra em vez de cortar o brasão */
+[data-theme='finn'] .fv-menu {
+  justify-content: safe center;
 }
 [data-theme='finn'] .fv-topbar-brand::before {
   content: '';
@@ -670,5 +674,110 @@
   }
   #root > [data-theme='finn']::after {
     display: none;
+  }
+}
+
+/* ============================================================
+   TABLET DE TOQUE (Galaxy Tab S6 Lite e parecidos, em pé ou deitado)
+   - todo alvo de toque com pelo menos 44 px;
+   - nenhum texto abaixo de 11,5 px, para ler com o tablet na mesa;
+   - deitado (pouca altura): o brasão do início encolhe e o cabeçalho aperta;
+   - o cenário para de "respirar" (poupa bateria; as folhas continuam).
+   ============================================================ */
+@media (pointer: coarse) and (min-width: 700px) {
+  [data-theme='finn'] :is(.fv-topbar-icon, .fv-topbar-tools > button, .fv-topbar-tools > a, .fv-rollmode-btn, .fv-topbar .fv-ui-btn) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  [data-theme='finn'] .fv-sheet-tab {
+    min-height: 44px;
+  }
+  [data-theme='finn'] .fv-sh-lvl-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  [data-theme='finn'] .fv-sh-share {
+    width: 40px;
+    height: 40px;
+  }
+  [data-theme='finn'] :is(.fv-btn-ghost, .fv-ui-btn, .fv-link-btn, .fv-textlink, .fv-rules-link, .fv-rest-cond, .fv-resist-chip, .fv-mesa-skill, .fv-pill, .fv-chip, .fv-mesa-more) {
+    min-height: 44px;
+  }
+  [data-theme='finn'] :is(.fv-link-btn, .fv-textlink, .fv-rules-link, .fv-mesa-more) {
+    display: inline-flex;
+    align-items: center;
+  }
+  [data-theme='finn'] :is(input.fv-input, select.fv-input) {
+    min-height: 44px;
+  }
+  [data-theme='finn'] .fv-note-swatch {
+    width: 36px;
+    height: 36px;
+  }
+  [data-theme='finn'] .fv-combat-death-pip {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  [data-theme='finn'] .fv-combat-exh-pip {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  [data-theme='finn'] :is(.fv-topnav button, .fv-topnav a, .fv-inv-manage, .fv-inv-btn, .fv-inv-tool, .fv-goto, .fv-menu-link, .fv-ficha-save, .fv-combat-link) {
+    min-height: 44px;
+  }
+  [data-theme='finn'] .fv-item-remove {
+    width: 40px;
+    height: 40px;
+  }
+  [data-theme='finn'] .fv-set-range input[type='range'] {
+    min-height: 44px;
+  }
+  /* o +/− dos PV temporários ganha área de toque invisível, como os outros ícones */
+  [data-theme='finn'] .fv-combat-temp-btn {
+    position: relative;
+  }
+  [data-theme='finn'] .fv-combat-temp-btn::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+  }
+  /* atalho de teclado não serve no tablet */
+  [data-theme='finn'] .fv-search-btn-kbd {
+    display: none;
+  }
+
+  /* letras miúdas sobem para o mínimo de leitura */
+  [data-theme='finn'] :is(.fv-hs-full, .fv-mabil-key, .fv-title-prog, .fv-rest-tip, .fv-vitrine-eyebrow, .fv-retrato-count, .fv-rules-base, .fv-mesa-move, .fv-inv-group-count) {
+    font-size: 12px !important;
+  }
+  [data-theme='finn'] :is(.fv-sh-level-max, .fv-sh-level b) {
+    font-size: 12.5px !important;
+  }
+  [data-theme='finn'] :is(.fv-rule-tag, .fv-inv-card-cat, .fv-item-equipped, .fv-evo-entry-tag, .fv-inv-rarity, .fv-rarity, .fv-evo-micro, .fv-stat-chip-label, .fv-evo-entry-feats .fv-chip, .fv-mesa-save-key, .fv-ficha-skill-ab, .fv-ficha-skill-x2, .fv-ficha-tool-src, .fv-mesa-small, .fv-init-btn-text small, .fv-inv-box-meta > div, .fv-mesa-chip-ab, .fv-rage-go small, .fv-rules-group h4, .fv-vitrine-level :is(em, small), .fv-vitrine-abils span, .fv-diary-head small) {
+    font-size: 11.5px !important;
+  }
+  [data-theme='finn'] :is(.fv-combat-sub, .fv-dice-step-label, .fv-combat-atk-note, .fv-combat-death-label, .fv-combat-exh-effect, .fv-combat-link, .fv-ficha-ab-key, .fv-ficha-save, .fv-rules-link, .fv-evo-die, .fv-diechip b, .fv-ficha-hint, dt) {
+    font-size: 12px !important;
+  }
+  /* rótulos miúdos escritos direto no componente (estilo em linha) */
+  [data-theme='finn'] :is([style*='font-size: 8'], [style*='font-size: 9'], [style*='font-size: 10px'], [style*='font-size: 10.5px']) {
+    font-size: 11.5px !important;
+  }
+
+  [data-theme='finn'] .fv-bg-scene {
+    animation: none;
+  }
+}
+
+/* tablet deitado: pouca altura, então o topo ocupa menos */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 820px) {
+  [data-theme='finn'] .fv-menu-brand::before {
+    width: clamp(44px, 8vh, 64px);
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  [data-theme='finn'] .fv-menu {
+    gap: 14px;
   }
 }

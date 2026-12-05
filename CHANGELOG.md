@@ -14,7 +14,11 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
   - ícones próprios nas abas da ficha e na navegação do celular, e moldura de bronze no retrato;
   - Cormorant SC e Cinzel nos títulos, Alegreya Sans no texto, Crimson Pro no diário;
   - PDF em pergaminho claro e dado na cor da gema do arco.
+  - no tablet de toque (como o Galaxy Tab S6 Lite): botões com pelo menos 44 px, nenhum texto abaixo de 11,5 px, menu inicial sem cortar o brasão quando deitado.
 - O componente `Icon` passa a marcar `data-icon` no SVG, para um tema poder trocar o desenho de um ícone pelo CSS.
+
+### Corrigido
+- Configurações → Aparência: a descrição do tema não deixa mais nomes próprios em minúscula.
 
 ## [1.1.2] — 2026-12-04
 
