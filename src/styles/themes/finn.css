@@ -6,7 +6,8 @@
    nos ornamentos; o verde da gema do arco é a cor de identidade.
    Formas élficas angulares: chanfros, cantoneiras e losangos.
    Silêncio: quase nenhum brilho, nada de neon, luz só onde o olho pousa.
-   No fundo: o próprio Finn mirando o arco sob a lua, bem apagado.
+   No fundo: a floresta sob a lua de cobre, com ruínas élficas, e uma
+   moldura de névoa verde e arcos de bronze nos cantos.
    Imagens em public/themes/finn/ (CREDITOS.md).
    Tipografia: Cormorant SC (títulos e números), Cinzel (rótulos),
    Alegreya Sans (texto), Crimson Pro itálico (anotações do diário).
@@ -56,22 +57,22 @@
   --shadow-panel: 0 18px 36px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(218, 212, 199, 0.04);
   --shadow-soft: 0 12px 24px -16px rgba(0, 0, 0, 0.85);
   --panel-texture: url('/themes/finn/grao.webp') center / 160px;
-  /* de cima para baixo: vinheta, o arqueiro sob a lua (à direita, apagado) e a noite */
+  /* de cima para baixo: a moldura de névoa verde e arcos de bronze nos cantos,
+     uma sombra leve à esquerda (onde fica o texto) e a floresta sob a lua */
   --scene:
-    linear-gradient(90deg, #111210 0%, rgba(17, 18, 16, 0.94) 38%, rgba(17, 18, 16, 0.6) 70%, rgba(17, 18, 16, 0.78) 100%),
-    linear-gradient(180deg, rgba(17, 18, 16, 0.2) 0%, rgba(17, 18, 16, 0.55) 55%, #111210 92%),
-    url('/themes/finn/cena.webp') right top / min(1280px, 110vw) auto no-repeat,
-    url('/themes/finn/grao.webp') center / 160px,
+    url('/themes/finn/moldura.webp') center / 100% 100% no-repeat,
+    linear-gradient(90deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0.2) 45%, transparent 70%),
+    url('/themes/finn/floresta.webp') right center / cover no-repeat,
     #111210;
 }
 
-/* celular: a arte fica só no alto, mais apagada atrás do texto */
+/* celular: a lua e a trilha no centro, a floresta mais escura atrás do texto */
 @media (max-width: 600px) {
   [data-theme='finn'] {
     --scene:
-      linear-gradient(180deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0.9) 34%, #111210 52%),
-      url('/themes/finn/cena.webp') 70% top / auto 46vh no-repeat,
-      url('/themes/finn/grao.webp') center / 160px,
+      url('/themes/finn/moldura.webp') center / 100% 100% no-repeat,
+      linear-gradient(180deg, transparent 0%, rgba(17, 18, 16, 0.5) 40%, rgba(17, 18, 16, 0.75) 100%),
+      url('/themes/finn/floresta.webp') 74% center / cover no-repeat,
       #111210;
   }
 }
@@ -460,6 +461,19 @@
    ganham cantos vivos como o resto do diário */
 [data-theme='finn'] :is(.fv-topnav, .fv-topnav a, .fv-topnav button, .fv-topbar-icon, .fv-topbar-tools > button, .fv-topbar-tools > a, .fv-quicknote-fab, .fv-pill, .fv-chip, .fv-mobile-nav-btn) {
   border-radius: 2px;
+}
+[data-theme='finn'] .fv-menu-sub > :is(button, a) {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border-color: var(--frame);
+  background: var(--grain), var(--panel2);
+}
+[data-theme='finn'] .fv-menu-sub > :is(button, a):hover {
+  border-color: var(--acc);
+}
+[data-theme='finn'] .fv-menu-sub > :is(button, a):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -4px;
 }
 [data-theme='finn'] .fv-quicknote-fab {
   clip-path: var(--cut);
