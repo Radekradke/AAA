@@ -4,6 +4,18 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.3] — 2026-12-05
+
+### Adicionado
+- **Tema Elfo Sem Mana** (só escuro), feito para Finn, o elfo ladino que não usa mana:
+  - floresta sob a lua de cobre com um véu escuro e uma moldura de névoa verde no fundo;
+  - painéis de couro, pedras de atributo em metal escurecido e anotações em papel envelhecido;
+  - cantoneiras élficas, divisor com gema verde e brasão próprio (duas flechas cruzadas e uma adaga);
+  - ícones próprios nas abas da ficha e na navegação do celular, e moldura de bronze no retrato;
+  - Cormorant SC e Cinzel nos títulos, Alegreya Sans no texto, Crimson Pro no diário;
+  - PDF em pergaminho claro e dado na cor da gema do arco.
+- O componente `Icon` passa a marcar `data-icon` no SVG, para um tema poder trocar o desenho de um ícone pelo CSS.
+
 ## [1.1.2] — 2026-12-04
 
 ### Adicionado

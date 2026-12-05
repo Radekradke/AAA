@@ -1,3 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="560" viewBox="0 0 480 560" fill="none">
-  <g stroke="#a98764" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M240 24 384 92v183c0 116-58 199-144 259C154 474 96 391 96 275V92z"/><path d="M240 48 362 107v167c0 97-47 173-122 229-75-56-122-132-122-229V107z" opacity=".55"/><path d="M240 83v78m0 221v95M135 182l61 39m149-39-61 39M155 355l60-28m110 28-60-28"/><path d="m240 133-81 107 81 151 81-151z"/><path d="M240 133v75l-24 33 35 47-11 103m0-183 27 25-16 55" stroke="#d8c29e"/><path d="M96 133C60 115 47 79 54 54c39 9 61 30 72 64M384 133c36-18 49-54 42-79-39 9-61 30-72 64" stroke-width="3"/></g><path d="m240 167-59 79 59 112 59-112z" fill="#173a2c" opacity=".7"/><circle cx="240" cy="253" r="13" fill="#619d69" stroke="#dbc9a7" stroke-width="4"/><path d="m240 11 8 14-8 14-8-14zM240 520l8 14-8 14-8-14z" fill="#dbc9a7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 34 300 434" width="300" height="434">
+  <g fill="none" stroke="#a28a6d" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(42 250 265)">
+      <line x1="250" y1="75" x2="250" y2="445" stroke-width="5.5" />
+      <path d="M 250 68 L 236 105 L 250 96 L 264 105 Z" fill="#a28a6d" stroke-width="3.5" />
+      <line x1="250" y1="68" x2="250" y2="112" stroke-width="4" />
+      <g stroke-width="3.5">
+        <path d="M 250 355 C 234 365, 232 415, 244 438 L 250 432" fill="#1a1c18" />
+        <path d="M 250 355 C 266 365, 268 415, 256 438 L 250 432" fill="#1a1c18" />
+        <line x1="250" y1="368" x2="238" y2="378" />
+        <line x1="250" y1="380" x2="236" y2="391" />
+        <line x1="250" y1="392" x2="236" y2="404" />
+        <line x1="250" y1="404" x2="238" y2="417" />
+        <line x1="250" y1="416" x2="241" y2="429" />
+        <line x1="250" y1="368" x2="262" y2="378" />
+        <line x1="250" y1="380" x2="264" y2="391" />
+        <line x1="250" y1="392" x2="264" y2="404" />
+        <line x1="250" y1="404" x2="262" y2="417" />
+        <line x1="250" y1="416" x2="259" y2="429" />
+      </g>
+    </g>
+    <g transform="rotate(-42 250 265)">
+      <line x1="250" y1="75" x2="250" y2="445" stroke-width="5.5" />
+      <path d="M 250 68 L 236 105 L 250 96 L 264 105 Z" fill="#a28a6d" stroke-width="3.5" />
+      <line x1="250" y1="68" x2="250" y2="112" stroke-width="4" />
+      <g stroke-width="3.5">
+        <path d="M 250 355 C 234 365, 232 415, 244 438 L 250 432" fill="#1a1c18" />
+        <path d="M 250 355 C 266 365, 268 415, 256 438 L 250 432" fill="#1a1c18" />
+        <line x1="250" y1="368" x2="238" y2="378" />
+        <line x1="250" y1="380" x2="236" y2="391" />
+        <line x1="250" y1="392" x2="236" y2="404" />
+        <line x1="250" y1="404" x2="238" y2="417" />
+        <line x1="250" y1="416" x2="241" y2="429" />
+        <line x1="250" y1="368" x2="262" y2="378" />
+        <line x1="250" y1="380" x2="264" y2="391" />
+        <line x1="250" y1="392" x2="264" y2="404" />
+        <line x1="250" y1="404" x2="262" y2="417" />
+        <line x1="250" y1="416" x2="259" y2="429" />
+      </g>
+    </g>
+    <g>
+      <path d="M 245 145 L 255 145 L 252 440 L 250 462 L 248 440 Z" fill="#a28a6d" stroke="none" />
+      <line x1="250" y1="150" x2="250" y2="380" stroke="#dad4c7" stroke-width="1.2" opacity="0.5" />
+      <path d="M 250 112 C 205 112, 200 148, 250 148" stroke-width="5.5" />
+      <ellipse cx="250" cy="148" rx="54" ry="16" stroke-width="5.5" />
+      <path d="M 250 148 C 295 148, 295 182, 250 182" stroke-width="5.5" />
+      <path d="M 212 138 C 230 165, 270 165, 288 138" stroke-width="4.5" />
+      <rect x="244" y="68" width="12" height="78" rx="3" fill="#a28a6d" stroke-width="2" />
+      <line x1="244" y1="82" x2="256" y2="86" stroke="#111210" stroke-width="2" />
+      <line x1="244" y1="95" x2="256" y2="99" stroke="#111210" stroke-width="2" />
+      <line x1="244" y1="108" x2="256" y2="112" stroke="#111210" stroke-width="2" />
+      <line x1="244" y1="121" x2="256" y2="125" stroke="#111210" stroke-width="2" />
+      <circle cx="250" cy="58" r="10" fill="#57784c" stroke-width="2.5" />
+      <circle cx="250" cy="46" r="4" fill="#a28a6d" stroke="none" />
+    </g>
+  </g>
 </svg>

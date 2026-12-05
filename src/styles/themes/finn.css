@@ -240,7 +240,7 @@
   background: #365044;
 }
 
-/* ---------- menu principal: o sigilo (losango com flecha) e cada opção entalhada ---------- */
+/* ---------- menu principal: o brasão (duas flechas cruzadas e a adaga) e cada opção entalhada ---------- */
 [data-theme='finn'] .fv-menu-brand > .fv-brand-mark,
 [data-theme='finn'] .fv-topbar-brand > .fv-brand-mark {
   display: none;
@@ -248,8 +248,8 @@
 [data-theme='finn'] .fv-menu-brand::before {
   content: '';
   display: block;
-  width: clamp(84px, 13vh, 124px);
-  aspect-ratio: 120 / 140;
+  width: clamp(70px, 11vh, 104px);
+  aspect-ratio: 300 / 434;
   margin: 0 auto 12px;
   background: url('/themes/finn/emblema.svg') center / contain no-repeat;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
@@ -257,8 +257,8 @@
 [data-theme='finn'] .fv-topbar-brand::before {
   content: '';
   flex-shrink: 0;
-  width: 28px;
-  height: 33px;
+  width: 27px;
+  height: 39px;
   background: url('/themes/finn/emblema.svg') center / contain no-repeat;
 }
 [data-theme='finn'] .fv-menu-tag {
