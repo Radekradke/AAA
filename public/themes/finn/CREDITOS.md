@@ -2,6 +2,6 @@
 
 | Arquivo | Origem | Licença |
 |---|---|---|
-| floresta.webp, moldura.webp | Artes originais feitas para o tema pelo dono do personagem Finn | uso no Ficha Viva, com autorização do dono |
-| olho.webp, ../print/finn.webp | Artes do personagem Finn, cedidas pelo dono do personagem | uso no Ficha Viva, com autorização do dono |
-| grao.webp, emblema.svg | Desenhados para o Ficha Viva | próprios do projeto |
+| floresta.webp, moldura.webp, emblema.svg, divisor.svg, moldura-retrato.svg, icones/*.svg, couro.webp, metal.webp, papel.webp, ../print/finn.webp | Artes originais feitas para o tema pelo dono do personagem Finn (divisor-centro e divisor-ponta são recortes do divisor) | uso no Ficha Viva, com autorização do dono |
+| olho.webp | Arte do personagem Finn, cedida pelo dono do personagem | uso no Ficha Viva, com autorização do dono |
+| cantoneira.svg, cantoneira-fim.svg, grao.webp | Desenhados para o Ficha Viva | próprio do projeto |

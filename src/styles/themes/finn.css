@@ -6,8 +6,8 @@
    nos ornamentos; o verde da gema do arco é a cor de identidade.
    Formas élficas angulares: chanfros, cantoneiras e losangos.
    Silêncio: quase nenhum brilho, nada de neon, luz só onde o olho pousa.
-   No fundo: a floresta sob a lua de cobre, com ruínas élficas, e uma
-   moldura de névoa verde e arcos de bronze nos cantos.
+   No fundo: Finn com o arco na floresta sob a lua de cobre (uma versão
+   vertical no celular) e uma moldura de névoa verde e arcos de bronze.
    Imagens em public/themes/finn/ (CREDITOS.md).
    Tipografia: Cormorant SC (títulos e números), Cinzel (rótulos),
    Alegreya Sans (texto), Crimson Pro itálico (anotações do diário).
@@ -30,6 +30,11 @@
   --brand-deep: #4a6741;
   --frame: #3d4437;
   --grain: url('/themes/finn/grao.webp') center / 160px;
+  /* texturas originais: couro (painéis), metal escurecido (pedras e botões), papel envelhecido (anotações) */
+  --leather: linear-gradient(180deg, rgba(38, 40, 35, 0.66) 0%, rgba(36, 38, 33, 0.72) 40%, rgba(32, 34, 29, 0.8) 100%), url('/themes/finn/couro.webp') center / 512px;
+  --metal: linear-gradient(180deg, rgba(35, 37, 31, 0.5), rgba(26, 27, 24, 0.66)), url('/themes/finn/metal.webp') center / 256px;
+  --metal-hover: linear-gradient(180deg, rgba(46, 49, 42, 0.42), rgba(32, 34, 29, 0.6)), url('/themes/finn/metal.webp') center / 256px;
+  --paper: linear-gradient(180deg, rgba(60, 46, 28, 0.1), rgba(60, 46, 28, 0.18)), url('/themes/finn/papel.webp') center / 512px;
   /* losango de bronze (ornamento de divisor) */
   --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1l5 5-5 5-5-5z' fill='%23111210' stroke='%23A28A6D'/%3E%3Cpath d='M6 4.2L7.8 6 6 7.8 4.2 6z' fill='%239EBB83'/%3E%3C/svg%3E");
 
@@ -58,7 +63,7 @@
   --shadow-soft: 0 12px 24px -16px rgba(0, 0, 0, 0.85);
   --panel-texture: url('/themes/finn/grao.webp') center / 160px;
   /* de cima para baixo: a moldura de névoa verde e arcos de bronze nos cantos,
-     uma sombra leve à esquerda (onde fica o texto) e a floresta sob a lua */
+     uma sombra leve à esquerda (onde fica o texto) e Finn na floresta sob a lua */
   --scene:
     url('/themes/finn/moldura.webp') center / 100% 100% no-repeat,
     linear-gradient(90deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0.2) 45%, transparent 70%),
@@ -66,7 +71,7 @@
     #111210;
 }
 
-/* celular: a lua e a trilha no centro, a floresta mais escura atrás do texto */
+/* celular: a arte vertical, com Finn embaixo e a lua no alto */
 @media (max-width: 600px) {
   [data-theme='finn'] {
     --scene:
@@ -84,36 +89,32 @@
 
 /* ---------- painéis: couro com grão, costura escura e cantoneiras de bronze ---------- */
 [data-theme='finn'] :is(.fv-panel, .fv-surface) {
-  background: var(--grain), linear-gradient(180deg, #262823 0%, var(--panel) 40%, #20221d 100%);
+  background: var(--leather), var(--panel);
   border: 1px solid var(--frame);
   border-radius: var(--radius-lg);
 }
 [data-theme='finn'] .fv-panel {
   box-shadow: var(--shadow-panel);
 }
-/* cantoneiras: canto de cima à esquerda e de baixo à direita */
+/* cantoneiras élficas (chanfro, gema verde e ramos de folhas): canto de cima à esquerda e de baixo à direita */
 [data-theme='finn'] .fv-panel::before {
   content: '';
   position: absolute;
-  inset: -1px;
+  inset: -3px;
   pointer-events: none;
-  border-radius: inherit;
   background:
-    linear-gradient(var(--orn), var(--orn)) left top / 16px 1px no-repeat,
-    linear-gradient(var(--orn), var(--orn)) left top / 1px 16px no-repeat,
-    linear-gradient(var(--orn), var(--orn)) right bottom / 16px 1px no-repeat,
-    linear-gradient(var(--orn), var(--orn)) right bottom / 1px 16px no-repeat;
+    url('/themes/finn/cantoneira.svg') left top / 64px 64px no-repeat,
+    url('/themes/finn/cantoneira-fim.svg') right bottom / 64px 64px no-repeat;
 }
-/* no topo, no lugar do fio dourado: um losango de bronze com a gema verde */
+/* no topo, no lugar do fio dourado: o centro do divisor (losango com a gema verde) */
 [data-theme='finn'] .fv-panel::after,
 [data-theme='finn'] .fv-surface::after {
-  left: calc(50% - 6px);
+  left: calc(50% - 30px);
   right: auto;
-  top: -6px;
-  width: 12px;
-  height: 12px;
-  background: var(--rhomb) center / 12px 12px no-repeat;
-  opacity: 0.9;
+  top: -9px;
+  width: 60px;
+  height: 18px;
+  background: url('/themes/finn/divisor-centro.svg') center / 60px 18px no-repeat;
 }
 
 /* rótulo de seção: entalhe em Cinzel, com um fio e um losango à direita */
@@ -134,10 +135,11 @@
 [data-theme='finn'] .fv-panel > div:first-child > .fv-label:only-child::after {
   content: '';
   flex: 1;
-  height: 8px;
+  min-width: 70px;
+  height: 18px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 .7L7.3 4 4 7.3.7 4z' fill='none' stroke='%23A28A6D'/%3E%3C/svg%3E") right center / 8px 8px no-repeat,
-    linear-gradient(90deg, var(--frame), var(--frame)) left center / calc(100% - 12px) 1px no-repeat;
+    url('/themes/finn/divisor-ponta.svg') right center / 60px 18px no-repeat,
+    linear-gradient(90deg, var(--frame), var(--frame)) left center / calc(100% - 50px) 1px no-repeat;
 }
 [data-theme='finn'] .fv-panel > div:first-child:has(> .fv-label:only-child) {
   flex: 1;
@@ -185,7 +187,7 @@
   border-radius: 0;
   clip-path: var(--cut);
   border-color: var(--frame);
-  background: var(--grain), var(--panel2);
+  background: var(--metal), var(--panel2);
   box-shadow: none;
   font-family: var(--font-display);
   font-weight: 600;
@@ -193,7 +195,7 @@
 }
 [data-theme='finn'] :is(.fv-btn-ghost, .fv-foot-back):hover:not(:disabled) {
   border-color: var(--acc);
-  background: var(--grain), #2e312a;
+  background: var(--metal-hover), #2e312a;
 }
 [data-theme='finn'] :is(.fv-btn-ghost, .fv-foot-back):focus-visible {
   outline: 2px solid var(--acc);
@@ -217,8 +219,25 @@
   font-size: 17px;
   line-height: 28px;
   background:
-    repeating-linear-gradient(180deg, transparent 0 27px, rgba(162, 138, 109, 0.14) 27px 28px) 0 12px / 100% calc(100% - 12px) no-repeat,
-    var(--well);
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(112, 88, 60, 0.28) 27px 28px) 0 12px / 100% calc(100% - 12px) no-repeat,
+    var(--paper),
+    #d7c7a8;
+  color: #2a251e;
+  caret-color: #365044;
+  border-color: #7a6448;
+  box-shadow: inset 0 2px 6px rgba(42, 37, 30, 0.35);
+}
+[data-theme='finn'] textarea.fv-input::placeholder {
+  color: #6a5c49;
+  opacity: 1;
+}
+[data-theme='finn'] textarea.fv-input:focus {
+  border-color: #365044;
+  box-shadow: inset 0 2px 6px rgba(42, 37, 30, 0.35), 0 0 0 1px #365044, 0 0 0 3px var(--acc);
+}
+[data-theme='finn'] textarea.fv-input::selection {
+  color: #f2eee4;
+  background: #365044;
 }
 
 /* ---------- menu principal: o sigilo (losango com flecha) e cada opção entalhada ---------- */
@@ -288,7 +307,7 @@
   box-shadow: none;
 }
 [data-theme='finn'] .fv-menu-icon {
-  background: var(--grain), var(--panel2);
+  background: var(--metal), var(--panel2);
   color: var(--gold);
 }
 [data-theme='finn'] .fv-menu-item.is-primary .fv-menu-icon {
@@ -305,11 +324,23 @@
 }
 
 /* ---------- ficha ---------- */
+/* retrato: a moldura de bronze com folhas, desenhada para Finn, por cima da foto */
 [data-theme='finn'] .fv-sh-portrait-ring {
+  inset: -8% !important;
+  padding: 9%;
   border-radius: 0 !important;
-  clip-path: var(--cut);
-  border: 1px solid var(--orn) !important;
+  border: 0 !important;
   box-shadow: none !important;
+}
+[data-theme='finn'] .fv-sh-portrait-ring > div {
+  clip-path: inset(0 round 3px);
+}
+[data-theme='finn'] .fv-sh-portrait-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/themes/finn/moldura-retrato.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 [data-theme='finn'] .fv-sh-name {
   letter-spacing: 0.03em;
@@ -376,12 +407,12 @@
   border-radius: 0;
   clip-path: var(--cut);
   border: 1px solid var(--frame);
-  background: var(--grain), linear-gradient(180deg, #23251f, var(--panel2));
+  background: var(--metal), var(--panel2);
   box-shadow: inset 0 1px 0 rgba(218, 212, 199, 0.04);
 }
 [data-theme='finn'] .fv-stat-chip.is-rollable:hover {
   border-color: var(--acc);
-  background: var(--grain), linear-gradient(180deg, #2c2f28, #20221d);
+  background: var(--metal-hover), #2c2f28;
 }
 [data-theme='finn'] .fv-stat-chip.is-rollable:focus-visible {
   outline: 2px solid var(--acc);
@@ -407,8 +438,8 @@
   border: 1px solid var(--frame);
   background:
     linear-gradient(90deg, transparent 10px, color-mix(in srgb, var(--c), #a28a6d 45%) 10px calc(100% - 10px), transparent calc(100% - 10px)) top / 100% 2px no-repeat,
-    var(--grain),
-    linear-gradient(180deg, #23251f, var(--panel2));
+    var(--metal),
+    var(--panel2);
   box-shadow: none;
 }
 [data-theme='finn'] .fv-mabil-key {
@@ -485,6 +516,41 @@
   border-top: 1px solid var(--frame);
   background: var(--grain), #161714;
 }
+
+/* ícones próprios do tema nas abas e na navegação (traço fino, desenhados para Finn) */
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='banner'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='crest'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='swords'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='satchel'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='quill'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='levelup'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='moon'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='image'],
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='d20'] {
+  background-color: currentColor;
+  -webkit-mask: var(--finn-ico) center / 100% 100% no-repeat;
+  mask: var(--finn-ico) center / 100% 100% no-repeat;
+}
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='banner'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='crest'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='swords'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='satchel'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='quill'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='levelup'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='moon'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='image'] > *,
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='d20'] > * {
+  display: none;
+}
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='banner'] { --finn-ico: url('/themes/finn/icones/jogar.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='crest'] { --finn-ico: url('/themes/finn/icones/ficha.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='swords'] { --finn-ico: url('/themes/finn/icones/combate.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='satchel'] { --finn-ico: url('/themes/finn/icones/inventario.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='quill'] { --finn-ico: url('/themes/finn/icones/diario.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='levelup'] { --finn-ico: url('/themes/finn/icones/evoluir.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='moon'] { --finn-ico: url('/themes/finn/icones/descanso.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='image'] { --finn-ico: url('/themes/finn/icones/retrato.svg'); }
+[data-theme='finn'] :is(.fv-sheet-tab, .fv-mobile-nav, .fv-nav-more-item) svg[data-icon='d20'] { --finn-ico: url('/themes/finn/icones/dados.svg'); }
 
 /* ---------- criação ---------- */
 [data-theme='finn'] .fv-rail-title {
