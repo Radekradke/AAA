@@ -18,6 +18,8 @@ export interface RollResult {
   modifier: number;
   total: number;
   sides: number;
+  /** Lados de cada dado de `rolls`, quando a rolagem mistura tipos (1d8 da arma + 3d6 do Furtivo). */
+  faces?: number[];
   count: number;
   crit: boolean;
   fail: boolean;
@@ -139,6 +141,16 @@ export function roll(sides: number, options: RollOptions = {}): RollResult {
     ...(options.cantrip && { cantrip: true }),
     ...(options.deathSave && { deathSave: true }),
   };
+}
+
+/** Lados de cada dado sorteado (todos `sides`, se a rolagem não mistura tipos). */
+export function facesOf(r: Pick<RollResult, 'rolls' | 'sides' | 'faces'>): number[] {
+  return r.faces && r.faces.length === r.rolls.length ? r.faces : r.rolls.map(() => r.sides);
+}
+
+/** Junta os dados de `extra` aos de `base` (total, dados e o tipo de cada um). */
+export function appendDice(base: RollResult, extra: RollResult, expr: string): RollResult {
+  return { ...base, rolls: [...base.rolls, ...extra.rolls], faces: [...facesOf(base), ...facesOf(extra)], total: base.total + extra.total, expr };
 }
 
 /** Atalho para um teste 1d20 + modificador (atributo, perícia, resistência, ataque). */

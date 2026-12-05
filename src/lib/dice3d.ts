@@ -1,6 +1,7 @@
 import type DiceBox from '@3d-dice/dice-box-threejs';
 import type { DiceBoxColorset } from '@3d-dice/dice-box-threejs';
 import type { RollResult } from '@/engine/dice';
+import { facesOf } from '@/engine/dice';
 import type { ThemeName } from '@/types/dnd';
 import { DICE_SKINS } from '@/data/diceSkins';
 import type { DiceSkin } from '@/data/diceSkins';
@@ -100,7 +101,21 @@ export function loadDice3d(theme: ThemeName): Promise<DiceBox | null> {
 
 /** Esta rolagem pode ser encenada em 3D? */
 export function canRoll3d(r: RollResult): boolean {
-  return !failed && SUPPORTED.has(r.sides) && r.rolls.length > 0 && r.rolls.length <= MAX_DICE;
+  return !failed && r.rolls.length > 0 && r.rolls.length <= MAX_DICE && facesOf(r).every((f) => SUPPORTED.has(f));
+}
+
+/**
+ * Notação da biblioteca com cada dado no tipo certo: "2d20@7,15" na vantagem,
+ * "1d8+3d6@5,2,6,4" no arco com Ataque Furtivo (antes os d6 caíam como d8).
+ */
+export function notation3d(r: RollResult): string {
+  const groups: { sides: number; count: number }[] = [];
+  for (const f of facesOf(r)) {
+    const last = groups[groups.length - 1];
+    if (last && last.sides === f) last.count++;
+    else groups.push({ sides: f, count: 1 });
+  }
+  return `${groups.map((g) => `${g.count}d${g.sides}`).join('+')}@${r.rolls.join(',')}`;
 }
 
 /**
@@ -122,8 +137,8 @@ export async function roll3d(r: RollResult, theme: ThemeName, timeoutMs = 3500, 
     await b.updateConfig({ theme_customColorset: colorset(theme, over) });
   }
   setVisible(true);
-  // vantagem/desvantagem: 1d20 com duas rolagens → dois d20 na mesa
-  const notation = `${r.rolls.length}d${r.sides}@${r.rolls.join(',')}`;
+  // vantagem/desvantagem: 1d20 com duas rolagens → dois d20 na mesa; dano misto → cada tipo de dado
+  const notation = notation3d(r);
   const slow = new Promise<Roll3dOutcome>((res) => setTimeout(() => res('slow'), timeoutMs));
   const landed = b.roll(notation).then((): Roll3dOutcome => 'landed', (): Roll3dOutcome => 'unavailable');
   return Promise.race([landed, slow]);

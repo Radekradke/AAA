@@ -1,5 +1,12 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.6 — 05/12/2026
+
+Correção nos dados 3D do dano.
+
+- O arco com Ataque Furtivo agora mostra o d8 do arco **e** os d6 do Furtivo na mesa (antes todos apareciam como d8). Vale para qualquer dano extra: Marca do Caçador, Destruição Divina, armas mágicas.
+- Os dados param sempre acima do painel do resultado, então nenhum some atrás dele, nem no crítico.
+
 ## Versão 1.1.5 — 05/12/2026
 
 O talento **Precisão Élfica** agora funciona sozinho. Quando você ataca com vantagem usando Destreza, Inteligência, Sabedoria ou Carisma, a ficha rola **três d20** e fica com o maior.

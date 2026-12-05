@@ -1,7 +1,7 @@
 import { subclassOf } from '@/engine/characterClasses';
 import type { Character } from '@/types/character';
 import type { DerivedAttack } from './dndRules';
-import { roll } from './dice';
+import { roll, appendDice } from './dice';
 import type { RollResult } from './dice';
 import { rollDamage } from './combat';
 import { grantedSpells, syncSpellSlots, knownSpellIds } from './spellcasting';
@@ -249,7 +249,7 @@ export function withExtraDice(base: RollResult, extras: ExtraDice[], crit: boole
   for (const x of extras) {
     const n = x.count * (crit ? 2 : 1);
     const r = roll(x.die, { count: n });
-    out = { ...out, rolls: [...out.rolls, ...r.rolls], total: out.total + r.total, expr: `${out.expr} + ${n}d${x.die} ${x.type}` };
+    out = appendDice(out, r, `${out.expr} + ${n}d${x.die} ${x.type}`);
   }
   if (flat) out = { ...out, total: out.total + flat, modifier: out.modifier + flat, expr: `${out.expr} +${flat}` };
   return out;
