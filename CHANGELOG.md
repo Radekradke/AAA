@@ -4,6 +4,12 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.6] — 2026-12-05
+
+### Corrigido
+- **Dados 3D no dano com dados extras:** o arco com Ataque Furtivo (1d8 + 3d6), Marca do Caçador, Destruição Divina e outros extras caía na mesa como se todos fossem do dado da arma (4d8). Agora cada dado aparece no tipo certo (`RollResult.faces` e notação "1d8+3d6@…").
+- A mesa dos dados 3D termina acima do painel do resultado, então nenhum dado para escondido atrás dele (no tablet, no crítico com 8 dados, todos ficam à vista).
+
 ## [1.1.5] — 2026-12-05
 
 ### Adicionado

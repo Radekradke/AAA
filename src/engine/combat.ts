@@ -1,4 +1,4 @@
-import { roll, modStr, rollDie } from './dice';
+import { roll, modStr, rollDie, appendDice } from './dice';
 import type { RollResult } from './dice';
 import type { DerivedAttack } from './dndRules';
 
@@ -38,12 +38,7 @@ export function rollDamage(atk: DerivedAttack, opts: { versatile?: boolean; crit
   // dano extra de outro tipo (ex.: +2d6 fogo) — dobra os dados no crítico
   const bonusCount = atk.bonusDamage.dice * (opts.crit ? 2 : 1);
   const extra = roll(atk.bonusDamage.die, { count: bonusCount });
-  return {
-    ...main,
-    rolls: [...main.rolls, ...extra.rolls],
-    total: main.total + extra.total,
-    expr: `${main.expr} + ${bonusCount}d${atk.bonusDamage.die} ${atk.bonusDamage.type}`,
-  };
+  return appendDice(main, extra, `${main.expr} + ${bonusCount}d${atk.bonusDamage.die} ${atk.bonusDamage.type}`);
 }
 
 /** Texto do dano para exibição (ex.: "1d8 +4" ou "1d8 +4 +2d6 fogo"). */

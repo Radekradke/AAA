@@ -670,10 +670,12 @@
   font-size: 14px;
 }
 
-/* mesa dos dados 3D: canvas fixo sobre a tela, sem capturar toques */
+/* mesa dos dados 3D: canvas fixo sobre a tela, sem capturar toques.
+   Termina acima do painel do resultado (que fica embaixo com os dados 3D),
+   para nenhum dado parar escondido atrás dele. */
 .fv-dice3d {
   position: fixed;
-  inset: 0;
+  inset: 0 0 calc(min(270px, 40vh) + env(safe-area-inset-bottom)) 0;
   z-index: 190;
   pointer-events: none;
   opacity: 0;
@@ -682,10 +684,10 @@
 .fv-dice3d.is-visible {
   opacity: 1;
 }
-/* "mesa" sob os dados: um véu suave que separa os números do fundo do tema */
+/* "mesa" sob os dados: um véu suave que separa os números do fundo do tema (a tela toda) */
 .fv-dice3d::before {
   content: '';
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: radial-gradient(58% 52% at 50% 52%, var(--dice-scrim, rgba(0, 0, 0, 0.34)), transparent 76%);
 }
