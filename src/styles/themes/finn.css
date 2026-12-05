@@ -1,0 +1,582 @@
+/* ============================================================
+   ELFO SEM MANA — "o diário de Finn" (só escuro)
+   Ideia: a ficha é o próprio diário do ladino arqueiro que não
+   consegue usar mana e perdeu três anos de memória. Couro gasto
+   (superfícies com grão), papel pautado, metal escurecido e bronze
+   nos ornamentos; o verde da gema do arco é a cor de identidade.
+   Formas élficas angulares: chanfros, cantoneiras e losangos.
+   Silêncio: quase nenhum brilho, nada de neon, luz só onde o olho pousa.
+   No fundo: o próprio Finn mirando o arco sob a lua, bem apagado.
+   Imagens em public/themes/finn/ (CREDITOS.md).
+   Tipografia: Cormorant SC (títulos e números), Cinzel (rótulos),
+   Alegreya Sans (texto), Crimson Pro itálico (anotações do diário).
+   ============================================================ */
+
+[data-theme='finn'] {
+  --font-display: 'Cinzel', 'Cormorant SC', serif;
+  --font-body: 'Alegreya Sans', system-ui, sans-serif;
+  --font-num: 'Cormorant SC', 'Cinzel', serif;
+  --font-title: 'Cormorant SC', 'Cinzel', serif;
+  --font-diary: 'Crimson Pro', Georgia, serif;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  /* chanfro élfico: cantos cortados em 45° */
+  --cut: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  --cut-sm: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  --orn: #a28a6d;
+  --brand: #57784c;
+  --brand-deep: #4a6741;
+  --frame: #3d4437;
+  --grain: url('/themes/finn/grao.webp') center / 160px;
+  /* losango de bronze (ornamento de divisor) */
+  --rhomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1l5 5-5 5-5-5z' fill='%23111210' stroke='%23A28A6D'/%3E%3Cpath d='M6 4.2L7.8 6 6 7.8 4.2 6z' fill='%239EBB83'/%3E%3C/svg%3E");
+
+  --bg: #111210;
+  --bg2: #1a1c18;
+  --panel: #242621;
+  --panel2: #1a1b18;
+  --well: #121311;
+  --steel: #3d4437;
+  --line: #3d4437;
+  --line-strong: #57604d;
+  --acc: #9ebb83;
+  --acc2: #a28a6d;
+  --lift: rgba(218, 212, 199, 0.04);
+  --accSoft: rgba(158, 187, 131, 0.06);
+  --gold: #a28a6d;
+  --goldB: #cdb898;
+  --on-gold: #111210;
+  --on-acc: #111210;
+  --ink: #dad4c7;
+  --muted: #aba596;
+  --danger: #d9776a;
+  --bloom: rgba(158, 187, 131, 0.1);
+  --particle: #c9b596;
+  --shadow-panel: 0 18px 36px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(218, 212, 199, 0.04);
+  --shadow-soft: 0 12px 24px -16px rgba(0, 0, 0, 0.85);
+  --panel-texture: url('/themes/finn/grao.webp') center / 160px;
+  /* de cima para baixo: vinheta, o arqueiro sob a lua (à direita, apagado) e a noite */
+  --scene:
+    linear-gradient(90deg, #111210 0%, rgba(17, 18, 16, 0.94) 38%, rgba(17, 18, 16, 0.6) 70%, rgba(17, 18, 16, 0.78) 100%),
+    linear-gradient(180deg, rgba(17, 18, 16, 0.2) 0%, rgba(17, 18, 16, 0.55) 55%, #111210 92%),
+    url('/themes/finn/cena.webp') right top / min(1280px, 110vw) auto no-repeat,
+    url('/themes/finn/grao.webp') center / 160px,
+    #111210;
+}
+
+/* celular: a arte fica só no alto, mais apagada atrás do texto */
+@media (max-width: 600px) {
+  [data-theme='finn'] {
+    --scene:
+      linear-gradient(180deg, rgba(17, 18, 16, 0.55) 0%, rgba(17, 18, 16, 0.9) 34%, #111210 52%),
+      url('/themes/finn/cena.webp') 70% top / auto 46vh no-repeat,
+      url('/themes/finn/grao.webp') center / 160px,
+      #111210;
+  }
+}
+
+[data-theme='finn'] ::selection {
+  color: #111210;
+  background: rgba(158, 187, 131, 0.8);
+}
+
+/* ---------- painéis: couro com grão, costura escura e cantoneiras de bronze ---------- */
+[data-theme='finn'] :is(.fv-panel, .fv-surface) {
+  background: var(--grain), linear-gradient(180deg, #262823 0%, var(--panel) 40%, #20221d 100%);
+  border: 1px solid var(--frame);
+  border-radius: var(--radius-lg);
+}
+[data-theme='finn'] .fv-panel {
+  box-shadow: var(--shadow-panel);
+}
+/* cantoneiras: canto de cima à esquerda e de baixo à direita */
+[data-theme='finn'] .fv-panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(var(--orn), var(--orn)) left top / 16px 1px no-repeat,
+    linear-gradient(var(--orn), var(--orn)) left top / 1px 16px no-repeat,
+    linear-gradient(var(--orn), var(--orn)) right bottom / 16px 1px no-repeat,
+    linear-gradient(var(--orn), var(--orn)) right bottom / 1px 16px no-repeat;
+}
+/* no topo, no lugar do fio dourado: um losango de bronze com a gema verde */
+[data-theme='finn'] .fv-panel::after,
+[data-theme='finn'] .fv-surface::after {
+  left: calc(50% - 6px);
+  right: auto;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--rhomb) center / 12px 12px no-repeat;
+  opacity: 0.9;
+}
+
+/* rótulo de seção: entalhe em Cinzel, com um fio e um losango à direita */
+[data-theme='finn'] .fv-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+[data-theme='finn'] .fv-panel > .fv-label:first-child,
+[data-theme='finn'] .fv-panel > div:first-child > .fv-label:only-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+[data-theme='finn'] .fv-panel > .fv-label:first-child::after,
+[data-theme='finn'] .fv-panel > div:first-child > .fv-label:only-child::after {
+  content: '';
+  flex: 1;
+  height: 8px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 .7L7.3 4 4 7.3.7 4z' fill='none' stroke='%23A28A6D'/%3E%3C/svg%3E") right center / 8px 8px no-repeat,
+    linear-gradient(90deg, var(--frame), var(--frame)) left center / calc(100% - 12px) 1px no-repeat;
+}
+[data-theme='finn'] .fv-panel > div:first-child:has(> .fv-label:only-child) {
+  flex: 1;
+}
+
+/* títulos: serifa elegante, tinta de pergaminho, sem brilho */
+[data-theme='finn'] :is(.fv-step-head h2, .fv-sh-name, .fv-page-title, .fv-menu-title, .fv-home-title) {
+  font-family: var(--font-title) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em;
+  color: var(--ink) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+[data-theme='finn'] .fv-sh-sub {
+  font-family: var(--font-diary);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--gold);
+}
+
+/* ---------- botões: couro verde chanfrado (principal) e couro escuro (secundário) ---------- */
+[data-theme='finn'] .fv-btn-gold {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border: 1px solid #9ebb83;
+  background: var(--grain), linear-gradient(180deg, #557548 0%, var(--brand-deep) 100%);
+  color: #f2eee4;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  padding-inline: max(22px, 1.4em);
+  min-height: 44px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+}
+[data-theme='finn'] .fv-btn-gold:hover:not(:disabled) {
+  background: var(--grain), linear-gradient(180deg, #5f8150 0%, #4f6e45 100%);
+}
+/* o chanfro corta o anel de foco por fora: o foco vem por dentro */
+[data-theme='finn'] .fv-btn-gold:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #111210, inset 0 0 0 4px #dad4c7;
+}
+[data-theme='finn'] :is(.fv-btn-ghost, .fv-foot-back) {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border-color: var(--frame);
+  background: var(--grain), var(--panel2);
+  box-shadow: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+[data-theme='finn'] :is(.fv-btn-ghost, .fv-foot-back):hover:not(:disabled) {
+  border-color: var(--acc);
+  background: var(--grain), #2e312a;
+}
+[data-theme='finn'] :is(.fv-btn-ghost, .fv-foot-back):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -4px;
+}
+[data-theme='finn'] .fv-input {
+  font-family: var(--font-body);
+  font-size: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--well);
+  border-color: var(--frame);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+[data-theme='finn'] .fv-input:focus {
+  border-color: var(--acc);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--acc);
+}
+/* anotações longas (diário, histórias): pauta de papel e letra de diário */
+[data-theme='finn'] textarea.fv-input {
+  font-family: var(--font-diary);
+  font-size: 17px;
+  line-height: 28px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(162, 138, 109, 0.14) 27px 28px) 0 12px / 100% calc(100% - 12px) no-repeat,
+    var(--well);
+}
+
+/* ---------- menu principal: o sigilo (losango com flecha) e cada opção entalhada ---------- */
+[data-theme='finn'] .fv-menu-brand > .fv-brand-mark,
+[data-theme='finn'] .fv-topbar-brand > .fv-brand-mark {
+  display: none;
+}
+[data-theme='finn'] .fv-menu-brand::before {
+  content: '';
+  display: block;
+  width: clamp(84px, 13vh, 124px);
+  aspect-ratio: 120 / 140;
+  margin: 0 auto 12px;
+  background: url('/themes/finn/emblema.svg') center / contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+}
+[data-theme='finn'] .fv-topbar-brand::before {
+  content: '';
+  flex-shrink: 0;
+  width: 28px;
+  height: 33px;
+  background: url('/themes/finn/emblema.svg') center / contain no-repeat;
+}
+[data-theme='finn'] .fv-menu-tag {
+  font-family: var(--font-diary);
+  font-style: italic;
+  font-size: 1.05em;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}
+[data-theme='finn'] .fv-menu-item {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background:
+    linear-gradient(90deg, var(--frame), var(--frame)) left bottom / 100% 1px no-repeat;
+  transition: background-color 0.2s ease;
+}
+[data-theme='finn'] .fv-menu-item:hover,
+[data-theme='finn'] .fv-menu-item:focus-visible {
+  background:
+    linear-gradient(90deg, var(--acc), var(--frame) 60%) left bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(158, 187, 131, 0.07), transparent 70%);
+}
+[data-theme='finn'] .fv-menu-item:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+/* Continuar: a página marcada com a fita verde */
+[data-theme='finn'] .fv-menu-item.is-primary {
+  color: var(--ink);
+  background:
+    linear-gradient(var(--brand), var(--brand)) left top / 3px 100% no-repeat,
+    linear-gradient(90deg, var(--acc), var(--frame) 70%) left bottom / 100% 1px no-repeat,
+    linear-gradient(90deg, rgba(158, 187, 131, 0.09), transparent 75%);
+}
+[data-theme='finn'] .fv-menu-item.is-primary .fv-menu-text b {
+  color: var(--ink);
+}
+[data-theme='finn'] .fv-menu-item.is-primary .fv-menu-text small {
+  color: var(--muted);
+}
+[data-theme='finn'] :is(.fv-menu-icon, .fv-menu-face, .fv-menu-avatar) {
+  border-radius: 0;
+  clip-path: var(--cut-sm);
+  border: 1px solid var(--frame);
+  box-shadow: none;
+}
+[data-theme='finn'] .fv-menu-icon {
+  background: var(--grain), var(--panel2);
+  color: var(--gold);
+}
+[data-theme='finn'] .fv-menu-item.is-primary .fv-menu-icon {
+  color: var(--acc);
+  border-color: var(--brand);
+}
+[data-theme='finn'] .fv-menu-text b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+[data-theme='finn'] .fv-menu-text small {
+  font-family: var(--font-body);
+}
+
+/* ---------- ficha ---------- */
+[data-theme='finn'] .fv-sh-portrait-ring {
+  border-radius: 0 !important;
+  clip-path: var(--cut);
+  border: 1px solid var(--orn) !important;
+  box-shadow: none !important;
+}
+[data-theme='finn'] .fv-sh-name {
+  letter-spacing: 0.03em;
+}
+
+/* abas: marcadores de página; a aberta ganha o fio verde e o losango */
+[data-theme='finn'] .fv-sheet-tabs {
+  column-gap: 2px;
+  padding: 8px 4px 4px;
+  border-bottom: 1px solid var(--frame);
+}
+[data-theme='finn'] .fv-sheet-tab {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+[data-theme='finn'] .fv-sheet-tab:hover {
+  color: var(--ink);
+  background: rgba(218, 212, 199, 0.04);
+}
+[data-theme='finn'] .fv-sheet-tab.is-on {
+  color: var(--ink);
+  border: 0;
+  background: linear-gradient(180deg, transparent, rgba(158, 187, 131, 0.07));
+  box-shadow: none;
+  text-shadow: none;
+}
+[data-theme='finn'] .fv-sheet-tab.is-on::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -1px;
+  height: 2px;
+  background: var(--acc);
+}
+[data-theme='finn'] .fv-sheet-tab.is-on::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  top: 1px;
+  width: 8px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 .7L7.3 4 4 7.3.7 4z' fill='%23111210' stroke='%23A28A6D'/%3E%3C/svg%3E") center / 8px 8px no-repeat;
+}
+[data-theme='finn'] .fv-sheet-tab.is-on svg {
+  color: var(--acc);
+}
+[data-theme='finn'] .fv-sheet-tab:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -3px;
+}
+
+/* números do cabeçalho e da aba Jogar: pedras rúnicas chanfradas */
+[data-theme='finn'] :is(.fv-header-stat, .fv-stat-chip) {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border: 1px solid var(--frame);
+  background: var(--grain), linear-gradient(180deg, #23251f, var(--panel2));
+  box-shadow: inset 0 1px 0 rgba(218, 212, 199, 0.04);
+}
+[data-theme='finn'] .fv-stat-chip.is-rollable:hover {
+  border-color: var(--acc);
+  background: var(--grain), linear-gradient(180deg, #2c2f28, #20221d);
+}
+[data-theme='finn'] .fv-stat-chip.is-rollable:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -4px;
+}
+[data-theme='finn'] :is(.fv-stat-chip-val, .fv-header-stat-val) {
+  font-family: var(--font-num);
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: none;
+}
+[data-theme='finn'] :is(.fv-stat-chip-label, .fv-header-stat-label) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+/* atributos: lascas de pedra com o fio da cor do atributo no topo */
+[data-theme='finn'] .fv-mabil {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border: 1px solid var(--frame);
+  background:
+    linear-gradient(90deg, transparent 10px, color-mix(in srgb, var(--c), #a28a6d 45%) 10px calc(100% - 10px), transparent calc(100% - 10px)) top / 100% 2px no-repeat,
+    var(--grain),
+    linear-gradient(180deg, #23251f, var(--panel2));
+  box-shadow: none;
+}
+[data-theme='finn'] .fv-mabil-key {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+}
+[data-theme='finn'] .fv-mabil-mod {
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* vida: trilho de couro com marcas de corte; a mana (que Finn não tem) nunca aparece aqui */
+[data-theme='finn'] .fv-hp-bar {
+  clip-path: none;
+  border-radius: 0;
+  background: var(--well);
+  border: 1px solid var(--frame);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+[data-theme='finn'] .fv-hp-notches {
+  background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), rgba(162, 138, 109, 0.4) calc(20% - 1px) 20%);
+}
+[data-theme='finn'] .fv-hpq {
+  font-family: var(--font-display);
+  font-size: 13px;
+  border-radius: 0;
+  clip-path: var(--cut-sm);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c), #242621 82%), var(--panel2));
+  box-shadow: none;
+}
+[data-theme='finn'] .fv-turn-btn {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+}
+
+/* a cor da vida segue o estado (verde, âmbar, vermelho), mas apagada como couro
+   tingido e sem o brilho em volta */
+[data-theme='finn'] :is(.fv-combat-hpfill, .fv-mesa-hpfill) {
+  filter: saturate(0.5) brightness(0.85);
+  box-shadow: none !important;
+}
+[data-theme='finn'] :is(.fv-combat-hp-num, .fv-mesa-hpnum) {
+  font-family: var(--font-num);
+  filter: saturate(0.45) brightness(1.08);
+}
+
+/* nada de pílulas redondas: barra superior, abas do celular, chips e o botão Anotar
+   ganham cantos vivos como o resto do diário */
+[data-theme='finn'] :is(.fv-topnav, .fv-topnav a, .fv-topnav button, .fv-topbar-icon, .fv-topbar-tools > button, .fv-topbar-tools > a, .fv-quicknote-fab, .fv-pill, .fv-chip, .fv-mobile-nav-btn) {
+  border-radius: 2px;
+}
+[data-theme='finn'] .fv-quicknote-fab {
+  clip-path: var(--cut);
+  border: 1px solid var(--orn);
+  background: var(--grain), var(--panel2);
+  font-family: var(--font-display);
+}
+[data-theme='finn'] .fv-mobile-nav {
+  border-top: 1px solid var(--frame);
+  background: var(--grain), #161714;
+}
+
+/* ---------- criação ---------- */
+[data-theme='finn'] .fv-rail-title {
+  font-family: var(--font-display);
+  color: var(--gold);
+  letter-spacing: 0.24em;
+}
+[data-theme='finn'] .fv-forge-rail ol::before {
+  background: var(--frame);
+}
+[data-theme='finn'] .fv-forge-rail button {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 0;
+}
+[data-theme='finn'] .fv-rail-mark {
+  border-radius: 0;
+  clip-path: var(--cut-sm);
+  font-family: var(--font-num);
+}
+[data-theme='finn'] .fv-forge-rail button.is-current {
+  color: var(--ink);
+  background: linear-gradient(90deg, rgba(158, 187, 131, 0.1), transparent);
+}
+[data-theme='finn'] .fv-forge-rail button.is-current .fv-rail-mark {
+  color: var(--on-acc);
+  border-color: var(--acc);
+  background: var(--acc);
+  box-shadow: none;
+}
+[data-theme='finn'] .fv-option {
+  border-radius: 0;
+  clip-path: var(--cut);
+  border-color: var(--frame);
+  background: var(--grain), var(--panel2);
+}
+[data-theme='finn'] .fv-option:hover {
+  border-color: var(--line-strong);
+}
+[data-theme='finn'] .fv-option.is-selected {
+  border-color: var(--acc);
+  background: linear-gradient(180deg, rgba(158, 187, 131, 0.09), transparent 70%), var(--grain), var(--panel2);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+[data-theme='finn'] .fv-option-line {
+  font-family: var(--font-diary);
+  font-style: italic;
+}
+
+/* ---------- janelas: uma página do diário, com o olho de Finn espiando no alto ---------- */
+[data-theme='finn'] .fv-modal {
+  border-radius: var(--radius-lg);
+  border-color: var(--frame);
+  background:
+    linear-gradient(180deg, rgba(36, 38, 33, 0.55) 0, var(--panel) 120px) top / 100% 100% no-repeat,
+    url('/themes/finn/olho.webp') center top / 100% auto no-repeat,
+    var(--grain),
+    var(--panel);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.4), 0 40px 80px -30px rgba(0, 0, 0, 0.95);
+}
+
+/* ============================================================
+   MOVIMENTO (pouco, e só transform e opacidade)
+   - o cenário respira devagar, como a floresta à noite;
+   - algumas folhas secas caem por cima das telas.
+   Nada disso para quem prefere menos movimento.
+   ============================================================ */
+[data-theme='finn'] .fv-bg-scene {
+  inset: -4% !important;
+  animation: finnBreath 80s ease-in-out infinite alternate;
+  will-change: transform;
+}
+#root > [data-theme='finn']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -640px;
+  height: calc(100% + 640px);
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(3px 1.5px at 22% 18%, #a28a6d 60%, transparent),
+    radial-gradient(2.5px 1.2px at 71% 41%, #9ebb83 60%, transparent),
+    radial-gradient(3px 1.4px at 48% 77%, #a28a6d 60%, transparent),
+    radial-gradient(2px 1px at 90% 12%, #cdb898 60%, transparent);
+  background-size: 620px 640px;
+  animation: finnLeaves 90s linear infinite;
+  will-change: transform;
+}
+@keyframes finnBreath {
+  from { transform: scale(1) translate(0, 0); }
+  to { transform: scale(1.04) translate(-1%, 0.6%); }
+}
+@keyframes finnLeaves {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-90px, 640px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='finn'] .fv-bg-scene {
+    animation: none;
+  }
+  #root > [data-theme='finn']::after {
+    display: none;
+  }
+}

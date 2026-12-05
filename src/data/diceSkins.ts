@@ -22,6 +22,7 @@ export interface DiceSkin {
 
 export const DICE_SKINS: Record<ThemeName, DiceSkin> = {
   frio: { label: 'Vidro estelar', body: ['#1D3C8F'], ink: ['#EAF3FF'], outline: ['#0A1236'], texture: 'stars', material: 'glass' },
+  finn: { label: 'Gema do arco', body: ['#3E5636'], ink: ['#E8E2D2'], outline: ['#111210'], texture: 'none', material: 'glass' },
   brasa: { label: 'Cobre em brasa', body: ['#B5561E'], ink: ['#FFE9B0'], outline: ['#3A1405'], texture: 'fire', material: 'glass' },
   verdejante: { label: 'Jade e folha de ouro', body: ['#1F7A55'], ink: ['#F6E7AE'], outline: ['#062A1C'], texture: 'marble', material: 'glass' },
   carmesim: { label: 'Rubi aveludado', body: ['#8C1736'], ink: ['#FFE0D2'], outline: ['#2E0612'], texture: 'cloudy_2', material: 'glass' },

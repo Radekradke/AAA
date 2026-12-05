@@ -11,6 +11,7 @@ import eclipse from '@/styles/themes/eclipse.css?url';
 import rubra from '@/styles/themes/rubra.css?url';
 import orfeu from '@/styles/themes/orfeu.css?url';
 import artemis from '@/styles/themes/artemis.css?url';
+import finn from '@/styles/themes/finn.css?url';
 
 /**
  * CSS do tema sob demanda: cada pessoa baixa só o tema que usa (~40% do CSS
@@ -19,7 +20,7 @@ import artemis from '@/styles/themes/artemis.css?url';
  * O <link> do tema entra logo ANTES do link dos ajustes, então trocar de tema
  * (ou a ficha ilustrada usar outro) nunca passa por cima das correções.
  */
-const URLS: Record<ThemeName, string> = { astral, frio, brasa, verdejante, carmesim, ouro, eclipse, rubra, orfeu, artemis };
+const URLS: Record<ThemeName, string> = { astral, frio, brasa, verdejante, carmesim, ouro, eclipse, rubra, orfeu, artemis, finn };
 
 const loaded = new Map<string, Promise<void>>();
 
