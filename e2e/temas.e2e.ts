@@ -2,7 +2,7 @@ import { test, expect } from './fixtures/test';
 import { signIn } from './fixtures/supabase';
 
 /**
- * Temas oferecidos: Véu Astral, Corte Carmesim, Eclipse e Guilda Rubra.
+ * Temas oferecidos: Véu Astral, Elfo Sem Mana, Corte Carmesim, Eclipse e Guilda Rubra.
  * Os outros (inclusive Lira de Orfeu e Lua de Ártemis) continuam no código, só escondidos (THEME_ORDER em
  * src/data/themes.ts). Quem tinha um deles salvo abre no Véu Astral.
  */
@@ -17,12 +17,12 @@ test.describe('temas oferecidos', () => {
     expect(bootBg.toLowerCase()).toBe('#0e0a24');
   });
 
-  test('Configurações mostra só os 4 temas, e escolher um troca na hora', async ({ page }) => {
+  test('Configurações mostra só os 5 temas, e escolher um troca na hora', async ({ page }) => {
     await signIn(page, 'guest', { characters: [] });
     await page.goto('/config');
     const temas = page.getByRole('radiogroup', { name: 'Tema visual' }).getByRole('radio');
-    await expect(temas).toHaveCount(4);
-    await expect(temas).toContainText(['Véu Astral', 'Corte Carmesim', 'Eclipse', 'Guilda Rubra']);
+    await expect(temas).toHaveCount(5);
+    await expect(temas).toContainText(['Véu Astral', 'Elfo Sem Mana', 'Corte Carmesim', 'Eclipse', 'Guilda Rubra']);
     await temas.filter({ hasText: 'Corte Carmesim' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'carmesim');
   });
