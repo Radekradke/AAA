@@ -1,5 +1,11 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.9 — 06/12/2026
+
+- **Vantagens guardadas:** na aba Jogar, em Recursos & Descanso, anote as vantagens que o mestre der (botão "+") e gaste quando quiser ("Usar"). A ficha só guarda a quantidade; como cada uma funciona, vocês decidem na mesa. Elas não somem no descanso.
+- **Finn animado também na ficha**, mais escuro atrás dos painéis. Para desligar (ou ligar, se o aparelho estiver com animações reduzidas), use Configurações > Aparência > Fundo animado.
+- **Correção:** sumiram os losangos soltos no fim da aba Jogar.
+
 ## Versão 1.1.8 — 06/12/2026
 
 A ficha ficou mais leve em tablets como o **Galaxy Tab S6 Lite**.

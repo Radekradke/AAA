@@ -13,7 +13,7 @@ import { survivorHeal } from '@/engine/fighter';
 import { canConcentrate, clearConcentration, INCAPACITATING_CONDITIONS } from '@/engine/concentration';
 
 /** Combate e descanso: PV, PV temporários, turno, condições, concentração, efeitos de magia, recursos, dados de vida, testes contra a morte e descansos. */
-export function combatActions({ get, mutate }: StoreCtx): Pick<CharacterState, 'applyDamage' | 'heal' | 'setTempHp' | 'toggleTurn' | 'resetTurn' | 'adjustMove' | 'toggleCondition' | 'setExhaustion' | 'toggleConcentration' | 'setMark' | 'startRage' | 'endRage' | 'applySpellEffect' | 'removeSpellEffect' | 'endConcentrationEffects' | 'gainTempHp' | 'useTurn' | 'markEventApplied' | 'useSneakAttack' | 'useDivineStrike' | 'markTurn' | 'setPortent' | 'noteOverchannel' | 'wildShape' | 'dash' | 'setResource' | 'spendHitDie' | 'setDeathSave' | 'shortRest' | 'longRest'> {
+export function combatActions({ get, mutate }: StoreCtx): Pick<CharacterState, 'applyDamage' | 'heal' | 'setTempHp' | 'toggleTurn' | 'resetTurn' | 'adjustMove' | 'toggleCondition' | 'setExhaustion' | 'toggleConcentration' | 'setMark' | 'startRage' | 'endRage' | 'applySpellEffect' | 'removeSpellEffect' | 'endConcentrationEffects' | 'gainTempHp' | 'useTurn' | 'markEventApplied' | 'useSneakAttack' | 'useDivineStrike' | 'markTurn' | 'setPortent' | 'noteOverchannel' | 'wildShape' | 'dash' | 'setResource' | 'setStoredAdvantages' | 'spendHitDie' | 'setDeathSave' | 'shortRest' | 'longRest'> {
   return {
     applyDamage(id, amount, opts) {
       const char = get().getCharacter(id);
@@ -277,6 +277,11 @@ export function combatActions({ get, mutate }: StoreCtx): Pick<CharacterState, '
     setResource(id, resId, value) {
       mutate(id, (c) => {
         c.combat.resources[resId] = Math.max(0, value);
+      });
+    },
+    setStoredAdvantages(id, value) {
+      mutate(id, (c) => {
+        c.combat.storedAdvantages = Math.max(0, Math.min(99, Math.floor(value)));
       });
     },
     spendHitDie(id, die) {

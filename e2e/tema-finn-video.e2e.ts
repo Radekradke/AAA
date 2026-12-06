@@ -1,8 +1,8 @@
 import { test, expect } from './fixtures/test';
 import { signIn, WIZARD } from './fixtures/supabase';
 
-// Tema Elfo Sem Mana: Finn animado só no menu inicial e na lista de heróis (as fichas ficam com o fundo parado)
-test('tema Finn: vídeo no menu e na lista de heróis, fundo parado na ficha', async ({ page }) => {
+// Tema Elfo Sem Mana: Finn animado no menu inicial, na lista de heróis e na ficha
+test('tema Finn: vídeo no menu, na lista de heróis e na ficha', async ({ page }) => {
   // os testes rodam com movimento reduzido; aqui o vídeo precisa aparecer
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await signIn(page, 'guest', { characters: [WIZARD], ui: { theme: 'finn', onboarded: true, toursSeen: { sheet: true }, dice3d: false } });
@@ -18,7 +18,8 @@ test('tema Finn: vídeo no menu e na lista de heróis, fundo parado na ficha', a
 
   await page.goto(`/ficha/${WIZARD.id}`);
   await expect(page.locator('.fv-sheet-tab').first()).toBeVisible();
-  await expect(page.locator('.fv-finn-video')).toHaveCount(0);
+  await expect(page.locator('.fv-finn-video')).toHaveAttribute('data-screen', 'ficha');
+  await expect(page.locator('.fv-finn-video video')).toHaveCount(1);
 });
 
 test('com movimento reduzido fica a imagem parada do Finn, sem vídeo', async ({ page }) => {
@@ -27,6 +28,12 @@ test('com movimento reduzido fica a imagem parada do Finn, sem vídeo', async ({
   await page.goto('/');
   await expect(page.locator('.fv-finn-video img')).toHaveAttribute('src', '/themes/finn/finn-arco.webp');
   await expect(page.locator('.fv-finn-video video')).toHaveCount(0);
+
+  // a chave "Fundo animado" em Configurações liga o vídeo mesmo assim
+  await page.goto('/config');
+  await page.getByRole('switch', { name: 'Fundo animado' }).click();
+  await page.goto('/');
+  await expect(page.locator('.fv-finn-video video')).toHaveAttribute('src', '/themes/finn/finn-arco.mp4');
 });
 
 test('outro tema não carrega o vídeo do Finn', async ({ page }) => {

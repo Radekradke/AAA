@@ -1,4 +1,5 @@
 import { WhoAmI } from '@/components/diary/WhoAmI';
+import { toast } from '@/store/feedbackStore';
 import { RestPreview, useRestPreview } from './RestPreview';
 import { useSpendHitDie } from './useSpendHitDie';
 import { HpPops, HpTrail, useValueDelta } from '@/components/ui/HpFeedback';
@@ -418,6 +419,12 @@ export function TabMesa({ char, derived, goTab }: TabProps) {
             <h2 className="fv-label">Recursos &amp; Descanso</h2>
             <GoTab to="descanso" label="Descanso" goTab={goTab} />
           </div>
+          <StoredAdvantagesRow
+            count={char.combat.storedAdvantages ?? 0}
+            onSet={(n) => store.setStoredAdvantages(char.id, n)}
+            useColor={t.danger}
+            addColor={t.acc}
+          />
           {resources.length === 0 && <div className="fv-mesa-empty fv-mesa-empty-pad">Nenhum recurso de classe neste nível.</div>}
           {resources.map((res) => {
             const left = Math.min(res.max, char.combat.resources[res.id] ?? res.max);
@@ -476,10 +483,32 @@ function StatChip({ label, value, info, onRoll }: { label: string; value: string
   );
 }
 
-/** `label`: o nome lido pelo leitor de tela quando o texto do botão sozinho não diz o que faz ("−5"). */
-function QuickBtn({ children, color, strong, label, onClick }: { children: React.ReactNode; color: string; strong?: boolean; label?: string; onClick: () => void }) {
+/**
+ * Vantagens guardadas: o mestre dá, o jogador anota e gasta depois. A ficha só
+ * conta; como cada uma funciona (vantagem num teste, reroll…) a mesa decide.
+ */
+function StoredAdvantagesRow({ count, onSet, useColor, addColor }: { count: number; onSet: (n: number) => void; useColor: string; addColor: string }) {
+  const use = () => {
+    if (count <= 0) return;
+    onSet(count - 1);
+    toast(`Vantagem usada · ${count - 1 === 0 ? 'nenhuma guardada' : `restam ${count - 1}`}.`, { action: { label: 'Desfazer', run: () => onSet(count) } });
+  };
   return (
-    <button type="button" className={'fv-hpq' + (strong ? ' is-strong' : '')} onClick={onClick} aria-label={label} style={{ '--c': color } as React.CSSProperties}>
+    <div className="fv-mesa-res fv-mesa-stored">
+      <LoreTooltip info={passiveLore('Vantagens guardadas', String(count), 'Vantagens que o mestre deu para usar depois. A ficha só guarda a quantidade: anote ao ganhar e toque em Usar ao gastar. Como cada uma funciona é regra da mesa. Não somem no descanso.', ['Regra da mesa'])}>
+        <span className="fv-mesa-res-name">Vantagens guardadas</span>
+      </LoreTooltip>
+      <span className={'fv-mesa-res-left' + (count > 0 ? ' is-on' : '')} aria-live="polite">{count}</span>
+      <QuickBtn color={useColor} label={`Usar 1 vantagem guardada (restam ${count})`} onClick={use} disabled={count <= 0}>Usar</QuickBtn>
+      <QuickBtn color={addColor} label="Guardar 1 vantagem" onClick={() => onSet(count + 1)} disabled={count >= 99}>+</QuickBtn>
+    </div>
+  );
+}
+
+/** `label`: o nome lido pelo leitor de tela quando o texto do botão sozinho não diz o que faz ("−5"). */
+function QuickBtn({ children, color, strong, label, onClick, disabled }: { children: React.ReactNode; color: string; strong?: boolean; label?: string; onClick: () => void; disabled?: boolean }) {
+  return (
+    <button type="button" className={'fv-hpq' + (strong ? ' is-strong' : '')} onClick={onClick} disabled={disabled} aria-label={label} style={{ '--c': color } as React.CSSProperties}>
       {children}
     </button>
   );

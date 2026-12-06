@@ -301,6 +301,11 @@ export interface CombatState {
   castThisTurn?: string[];
   /** Recursos de classe consumidos (id -> usados). */
   resources: Record<string, number>;
+  /**
+   * Vantagens guardadas: só um contador (o mestre dá, o jogador gasta). Quanto
+   * vale cada uma é regra da mesa; não some no descanso.
+   */
+  storedAdvantages?: number;
   /** Usos gastos de magias concedidas por itens (chave `uid:spellId` -> usados). */
   itemSpellUses?: Record<string, number>;
   /** Cargas gastas de itens com cargas (uid -> gastas). */

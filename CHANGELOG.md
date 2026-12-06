@@ -4,6 +4,19 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.9] — 2026-12-06
+
+### Adicionado
+- **Vantagens guardadas** na aba Jogar (painel Recursos & Descanso): um contador livre para vantagens que o mestre dá e o jogador gasta depois. "+" guarda uma, "Usar" gasta uma (com Desfazer no aviso). A ficha só conta; como cada uma funciona é regra da mesa. Fica em `combat.storedAdvantages` (0 a 99) e não some nos descansos.
+- **Configurações > Aparência > Fundo animado** (no tema Finn): liga ou desliga o vídeo. Começa desligado para quem pediu menos movimento ao sistema ou usa economia de dados, e a chave liga mesmo assim.
+
+### Alterado
+- **Tema Finn: o vídeo também toca na ficha**, com véu mais escuro, para o Finn aparecer nas margens e nos vãos sem atrapalhar a leitura. A versão de imprimir continua sem vídeo.
+
+### Corrigido
+- **Tema Finn, aba Jogar:** um losango e pedaços de cantoneira apareciam soltos no fim das colunas. Eram o enfeite do topo do painel que abria a coluna seguinte, que o navegador jogava para o pé da anterior. Agora cada painel leva o enfeite junto.
+- O "+" do nível e o selo de regras voltam a rolar até o ponto certo da aba Evoluir com a troca de aba adiada.
+
 ## [1.1.8] — 2026-12-06
 
 ### Alterado
