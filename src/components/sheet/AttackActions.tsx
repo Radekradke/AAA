@@ -217,7 +217,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
         </button>
       </LoreTooltip>
       <LoreTooltip info={calcLore(`Dano · ${atk.name}`, atk.damageBreakdown, { intro: `${atk.damageDice}d${atk.damageDie} ${atk.damageType} + os bônus abaixo (crítico: dobre os dados).` })}>
-        <button type="button" onClick={onDamage} style={dmgStyle} aria-expanded={!!stage}>
+        <button type="button" onClick={onDamage} style={dmgStyle} aria-expanded={!!stage} data-attack-dmg={atk.uid}>
           {damageExpr(atk)}
           <div style={subStyle}>{dmgSub}</div>
           <span className="fv-sr-only"> de {atk.name}</span>

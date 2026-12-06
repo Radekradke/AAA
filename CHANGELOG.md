@@ -4,6 +4,22 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.7] — 2026-12-05
+
+### Adicionado
+- **Tema Elfo Sem Mana: Finn animado no fundo** do menu inicial e da lista de heróis. É um loop de 5 s sem emenda (fusão cruzada de 1 s entre o fim e o começo), 1280×720, sem som e com 810 KB (`public/themes/finn/finn-arco.mp4`, pôster `finn-arco.webp`).
+  - Componente `FinnVideo`: só no tema Finn e só nessas duas telas (nas fichas, o fundo continua parado). Pausa com a aba escondida; com movimento reduzido ou economia de dados, fica a imagem parada.
+  - Enquadramento próprio para tablet em pé e celular, para o brasão não cair no rosto do Finn, e véu mais forte na lista de heróis.
+  - Não entra no precache do app.
+
+### Alterado
+- **Tema Elfo Sem Mana, polimento fino em todas as telas:**
+  - aba Jogar: CA e os outros números viram placas fundas no couro; atributos viram pedras de metal com gema na cor de cada um; ação, bônus e reação viram tiras de couro costuradas, que ficam apagadas depois de usadas;
+  - os selos de Inspiração e dos recipientes (Equipado, Mochila, Baú) perdem o reflexo arco-íris e viram placas de couro com filete de bronze e luz de esmeralda quando acesos;
+  - nenhuma pílula redonda sobrando: modo de rolagem, salvamento, nível, perícias, chips de lembrete, botões do inventário, de ataque e dano, dados de vida, deslocamento, descanso, aba Dados e títulos do Retrato ganham o chanfro do diário;
+  - Retrato: atributos, números e etiquetas no mesmo estilo da ficha;
+  - cabeçalho da ficha só com as cantoneiras élficas, e o menu inicial sem a marca-d'água do dragão.
+
 ## [1.1.6] — 2026-12-05
 
 ### Corrigido

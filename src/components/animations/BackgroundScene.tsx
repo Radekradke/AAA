@@ -1,11 +1,13 @@
 import { ParticleField } from './ParticleField';
 import { RuneDrift } from './RuneDrift';
 import { useTheme } from '@/lib/useTheme';
+import { FinnVideo } from './FinnVideo';
 
 /**
  * Cena de fundo de toda tela: escurecimento na cor do clima, a luz própria do
  * tema, o motivo animado (runas, fagulhas, folhas, pétalas, estrelas) e uma
- * vinheta. Sem vídeo: os vídeos de fundo saíram do app (pesavam vários MB).
+ * vinheta. Os vídeos de fundo antigos saíram do app (pesavam vários MB); o
+ * único que ficou é o do tema Elfo Sem Mana, leve e só nas telas calmas.
  */
 export function BackgroundScene() {
   const motif = useTheme().motif;
@@ -25,6 +27,8 @@ export function BackgroundScene() {
       />
       {/* luz própria do clima: céu, calor da forja, luar, salão carmesim, nebulosa */}
       <div className="fv-bg-scene" style={{ position: 'absolute', inset: 0, background: 'var(--scene)' }} />
+      {/* tema Elfo Sem Mana: Finn animado no menu e na lista de heróis */}
+      <FinnVideo />
       {/* temas chapados (Ouro Velho) não têm partículas nem runas */}
       {motif !== 'none' && (
         <>
