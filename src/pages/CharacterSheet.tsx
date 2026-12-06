@@ -55,6 +55,16 @@ export function CharacterSheet() {
   // a aba tocada acende na hora; o conteúdo novo vem logo atrás, sem travar o toque
   // (no tablet, a aba Combate leva alguns décimos de segundo para montar)
   const deferredTab = useDeferredValue(tab);
+  // ir a um ponto de outra aba (regras, subir de nível): rola só quando o conteúdo dela já montou
+  const [scrollTarget, setScrollTarget] = useState<{ tab: string; id: string } | null>(null);
+  useEffect(() => {
+    if (!scrollTarget || deferredTab !== scrollTarget.tab) return;
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(scrollTarget.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setScrollTarget(null);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [deferredTab, scrollTarget]);
 
   // dados 3D: pré-carrega em segundo plano (a 1ª rolagem já sai em 3D)
   const dice3d = useUiStore((s) => s.dice3d);
@@ -126,13 +136,13 @@ export function CharacterSheet() {
   // regras desta ficha: ficam na aba Evoluir; o selo do cabeçalho leva direto ao painel
   const openRules = () => {
     setTab('evoluir');
-    setTimeout(() => document.getElementById('fv-regras')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    setScrollTarget({ tab: 'evoluir', id: 'fv-regras' });
   };
 
   // "+" do nível no cabeçalho: abre o plano do próximo nível (PV, escolhas) em vez de subir sem elas
   const openLevelUp = () => {
     setTab('evoluir');
-    setTimeout(() => document.getElementById('fv-subir')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    setScrollTarget({ tab: 'evoluir', id: 'fv-subir' });
   };
 
   const renderTab = () => {
