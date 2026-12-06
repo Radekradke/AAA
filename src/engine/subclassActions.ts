@@ -5,7 +5,7 @@ import { characterResources } from './classResources';
 import { canConcentrate } from './concentration';
 import { levelIn } from './damageExtras';
 import type { MarkId } from './damageExtras';
-import { RUNES } from '@/data/classChoices';
+import { ARCANE_SHOTS, RUNES } from '@/data/classChoices';
 import { getItem } from '@/data/items';
 
 /**
@@ -16,7 +16,11 @@ import { getItem } from '@/data/items';
  * Cobertas: Fanático, Forja, Sonhos, Cavaleiro Rúnico, Kensei, Conquista,
  * Perseguidor Sombrio, Espadachim, Alma Divina, Lâmina Maldita e Cantor da
  * Lâmina; e as leves: Samurai, Inquisitivo, Mentor, Batedor, Feitiçaria da
- * Tempestade, Magia de Guerra e Vigilantes. Homebrew: Dead Eye (Ladino).
+ * Tempestade, Magia de Guerra e Vigilantes; e as 13 restantes do Xanathar
+ * (Guardião Ancestral, Arauto da Tempestade, Sepultura, Pastor, Arqueiro
+ * Arcano, Cavaleiro, Mestre Bêbado, Alma Solar, Redenção, Andarilho do
+ * Horizonte, Matador de Monstros, Magia das Sombras e Celestial).
+ * Homebrew: Dead Eye (Ladino).
  * O dano das armas fica em damageExtras.ts.
  */
 export interface SubclassAction {
@@ -505,6 +509,322 @@ export function subclassPanels(char: Character, d: DerivedCharacter): SubclassPa
       notes: [
         ...(paladin >= 7 ? [`Aura da Sentinela (${paladin >= 18 ? 9 : 3} m): você e os aliados na aura somam +${prof} na iniciativa (o seu já está na ficha).`] : []),
       ],
+    });
+  }
+
+  // ================= Xanathar: as 13 restantes =================
+  const choice = (key: string) => char.choices?.[key] ?? [];
+  const isRaging = marks.includes('rage');
+
+  // ---------- Bárbaro · Guardião Ancestral ----------
+  if (barb >= 3 && subclassOf(char, 'barbarian') === 'ancestral') {
+    const actions: SubclassAction[] = [];
+    if (barb >= 6) {
+      const n = barb >= 14 ? 4 : barb >= 10 ? 3 : 2;
+      actions.push({ key: 'spiritShield', label: 'Escudo Espiritual', sub: `reação · −${n}d6 de dano`, title: `Em Fúria, reação quando um aliado que você vê a 9 m sofre dano: reduz o dano em ${n}d6.${barb >= 14 ? ' Ancestrais Vingativos: o atacante sofre de energia o mesmo tanto que foi reduzido.' : ''}`, turn: 'reaction', roll: { count: n, die: 6, flat: 0, label: 'Escudo Espiritual', kind: 'plain' }, toast: `Escudo Espiritual: o aliado sofre {n} a menos de dano.${barb >= 14 ? ' Ancestrais Vingativos: o atacante leva {n} de energia.' : ''}`, disabled: !isRaging });
+    }
+    if (barb >= 10)
+      actions.push({ key: 'consult', label: 'Consultar os Espíritos', sub: `augúrio ou clarividência · ${uses('consultSpirits')}`, title: 'Conjura augúrio ou clarividência sem espaço nem componentes materiais. Na clarividência, o sensor é um espírito ancestral invisível.', resId: 'consultSpirits', toast: 'Consultar os Espíritos: augúrio ou clarividência, sem espaço (SAB é o atributo).' });
+    out.push({
+      id: 'ancestral',
+      label: 'Caminho do Guardião Ancestral',
+      head: isRaging ? 'Em Fúria: os ancestrais protegem seus aliados' : 'Os poderes valem enquanto você está em Fúria',
+      actions,
+      notes: [
+        'Protetores Ancestrais: em Fúria, o 1º alvo que você acerta no seu turno tem desvantagem em ataques contra outros que não você, e quem ele acertar (fora você) tem resistência ao dano, até o início do seu próximo turno.',
+      ],
+    });
+  }
+
+  // ---------- Bárbaro · Arauto da Tempestade ----------
+  if (barb >= 3 && subclassOf(char, 'barbarian') === 'stormherald') {
+    const aura = choice('barbarian.stormAura')[0];
+    const flat = barb >= 20 ? 6 : barb >= 15 ? 5 : barb >= 10 ? 4 : barb >= 5 ? 3 : 2;
+    const seaDice = barb >= 20 ? 4 : barb >= 15 ? 3 : barb >= 10 ? 2 : 1;
+    const dc = 8 + prof + mod('con');
+    const actions: SubclassAction[] = [];
+    const sub = isRaging ? 'ação bônus · 3 m' : 'só em Fúria';
+    if (aura === 'desert') actions.push({ key: 'auraDesert', label: 'Aura do Deserto', sub: `${sub} · ${flat} fogo`, title: `Ao entrar em Fúria (e com ação bônus nos turnos seguintes): cada criatura à sua escolha a 3 m sofre ${flat} de fogo.`, turn: 'bonus', toast: `Aura do Deserto: ${flat} de fogo em cada criatura à sua escolha a 3 m.`, disabled: !isRaging });
+    if (aura === 'sea') actions.push({ key: 'auraSea', label: 'Aura do Mar', sub: `${sub} · ${seaDice}d6 elétrico`, title: `Ao entrar em Fúria (e com ação bônus nos turnos seguintes): uma criatura a 3 m faz salvaguarda de DES CD ${dc}; sofre ${seaDice}d6 elétrico, ou metade se passar.`, turn: 'bonus', roll: { count: seaDice, die: 6, flat: 0, label: 'Aura do Mar', kind: 'plain' }, toast: `Aura do Mar: {n} elétrico (salvaguarda de DES CD ${dc}, metade se passar).`, disabled: !isRaging });
+    if (aura === 'tundra') actions.push({ key: 'auraTundra', label: 'Aura da Tundra', sub: `${sub} · ${flat} PV temp.`, title: `Ao entrar em Fúria (e com ação bônus nos turnos seguintes): você e cada criatura à sua escolha a 3 m ganham ${flat} PV temporários.`, turn: 'bonus', temp: flat, toast: `Aura da Tundra: ${flat} PV temporários para você (já aplicados) e para cada aliado à sua escolha a 3 m.`, disabled: !isRaging });
+    const notes: Record<string, string[]> = {
+      desert: ['Alma da Tempestade: resistência a fogo (já na ficha); você não sente calor extremo e pode acender objetos inflamáveis com o toque.', 'Tempestade Protetora: aliados na aura têm resistência a fogo.', `Tempestade Furiosa: reação quando alguém na aura te acerta — salvaguarda de DES CD ${dc} ou sofre ${Math.floor(barb / 2)} de fogo.`],
+      sea: ['Alma da Tempestade: resistência a elétrico (já na ficha); você respira debaixo d’água e nada 9 m.', 'Tempestade Protetora: aliados na aura têm resistência a elétrico.', `Tempestade Furiosa: reação quando você acerta alguém na aura — salvaguarda de FOR CD ${dc} ou cai.`],
+      tundra: ['Alma da Tempestade: resistência a frio (já na ficha); você não sente frio extremo e pode congelar 1,5 m de água com o toque.', 'Tempestade Protetora: aliados na aura têm resistência a frio.', `Tempestade Furiosa: quando a aura ativa, uma criatura na aura faz salvaguarda de FOR CD ${dc} ou fica com deslocamento 0 até o início do seu próximo turno.`],
+    };
+    const lvNotes = aura ? notes[aura].filter((_, i) => barb >= [6, 10, 14][i]) : [];
+    out.push({
+      id: 'stormherald',
+      label: 'Caminho do Arauto da Tempestade',
+      head: aura ? `Aura de 3 m enquanto em Fúria · CD ${dc}` : 'Escolha o ambiente da aura na aba Evoluir',
+      actions,
+      notes: lvNotes,
+    });
+  }
+
+  // ---------- Clérigo · Domínio da Sepultura ----------
+  if (cleric >= 1 && subclassOf(char, 'cleric') === 'grave') {
+    const actions: SubclassAction[] = [
+      { key: 'eyesGrave', label: 'Olhos da Sepultura', sub: `ação · 18 m · ${uses('eyesGrave')}`, title: 'Ação: até o fim do seu próximo turno, você sabe onde está cada morto-vivo a 18 m que não esteja atrás de cobertura total nem protegido de adivinhação.', resId: 'eyesGrave', turn: 'action', toast: 'Olhos da Sepultura: você sente os mortos-vivos a 18 m até o fim do seu próximo turno.' },
+    ];
+    if (cleric >= 6)
+      actions.push({ key: 'sentinel', label: 'Sentinela à Porta da Morte', sub: `reação · ${uses('sentinelDoor')}`, title: 'Reação: quando você ou uma criatura que você vê a 9 m sofre um crítico, ele vira acerto normal (e qualquer efeito do crítico é cancelado).', resId: 'sentinelDoor', turn: 'reaction', toast: 'Sentinela à Porta da Morte: o crítico vira acerto normal.' });
+    out.push({
+      id: 'grave',
+      label: 'Domínio da Sepultura',
+      head: 'Magias de domínio sempre preparadas · Canalizar no painel do Clérigo',
+      actions,
+      notes: [
+        'Círculo da Mortalidade: ao curar com magia uma criatura que está a 0 PV, os dados de cura dão o máximo. Você conhece poupar os moribundos (anote na aba Magias), com alcance de 9 m e como ação bônus.',
+        ...(cleric >= 8 ? ['Conjuração Potente: + SAB no dano dos seus truques de clérigo (já na rolagem).'] : []),
+        ...(cleric >= 17 ? ['Guardião das Almas: quando um inimigo morre a 18 m, você ou um aliado a 18 m recupera PV iguais aos dados de vida do inimigo (1× por rodada, sem estar incapacitado).'] : []),
+      ],
+    });
+  }
+
+  // ---------- Druida · Círculo do Pastor ----------
+  if (druid >= 2 && subclassOf(char, 'druid') === 'shepherd') {
+    const totem = (key: string, label: string, title: string, extra: Partial<SubclassAction> = {}): SubclassAction => ({ key, label, sub: `ação bônus · 1 minuto · ${uses('spiritTotem')}`, title, resId: 'spiritTotem', turn: 'bonus', toast: title, ...extra });
+    const bearTemp = 5 + druid;
+    const actions: SubclassAction[] = [
+      totem('bear', 'Espírito do Urso', `Totem do Urso (aura de 9 m, 1 minuto): cada aliado na aura, você incluso, ganha ${bearTemp} PV temporários e vantagem em testes e salvaguardas de FOR.`, { temp: bearTemp, toast: `Espírito do Urso: ${bearTemp} PV temporários (já aplicados em você) e vantagem em FOR para os aliados na aura de 9 m.` }),
+      totem('hawk', 'Espírito do Falcão', 'Totem do Falcão (aura de 9 m, 1 minuto): com a sua reação, dá vantagem num ataque de um aliado na aura; aliados na aura têm vantagem em Percepção (Sabedoria).'),
+      totem('unicorn', 'Espírito do Unicórnio', `Totem do Unicórnio (aura de 9 m, 1 minuto): aliados têm vantagem para detectar criaturas na aura; quando você cura alguém com magia de espaço, cada criatura à sua escolha na aura recupera ${druid} PV.`),
+    ];
+    if (druid >= 14)
+      actions.push({ key: 'faithful', label: 'Invocações Fiéis', sub: `ao cair a 0 PV · ${uses('faithfulSummons')}`, title: 'Ao cair a 0 PV ou ficar incapacitado contra a vontade: conjura conjurar animais no 9º círculo (quatro feras de ND 2 ou menos) que te protegem por 1 hora, sem concentração.', resId: 'faithfulSummons', toast: 'Invocações Fiéis: quatro feras de ND 2 aparecem para te proteger por 1 hora.' });
+    out.push({
+      id: 'shepherd',
+      label: 'Círculo do Pastor',
+      head: 'Mover o totem: ação bônus, até 18 m',
+      actions,
+      notes: [
+        'Fala dos Bosques: você fala Silvestre (já na ficha) e entende e é entendido por feras.',
+        ...(druid >= 6 ? ['Invocador Poderoso: feras e fadas que você invoca ganham +2 PV por dado de vida e os ataques naturais delas contam como mágicos.'] : []),
+        ...(druid >= 10 ? [`Espírito Guardião: feras e fadas suas que terminam o turno na aura do totem recuperam ${Math.floor(druid / 2)} PV.`] : []),
+      ],
+    });
+  }
+
+  // ---------- Guerreiro · Arqueiro Arcano ----------
+  if (fighter >= 3 && subclassOf(char, 'fighter') === 'arcanearcher') {
+    const dc = 8 + prof + mod('int');
+    const big = fighter >= 18 ? 4 : 2;
+    const small = fighter >= 18 ? 2 : 1;
+    const SHOT_ROLL: Record<string, { count: number; type: string } | null> = {
+      banishing: fighter >= 18 ? { count: 2, type: 'energia' } : null,
+      beguiling: { count: big, type: 'psíquico' },
+      bursting: { count: big, type: 'energia (alvo e quem está a 3 m)' },
+      enfeebling: { count: big, type: 'necrótico' },
+      grasping: { count: big, type: 'veneno' },
+      piercing: { count: small, type: 'perfurante extra (salvaguarda de DES, metade se passar)' },
+      seeking: { count: small, type: 'energia extra (salvaguarda de DES, metade se passar)' },
+      shadow: { count: big, type: 'psíquico' },
+    };
+    const actions: SubclassAction[] = choice('fighter.arcaneShot').map((id) => {
+      const opt = ARCANE_SHOTS.find((o) => o.id === id);
+      const r = SHOT_ROLL[id];
+      return {
+        key: `shot-${id}`,
+        label: opt?.label ?? id,
+        sub: `${r ? `+${r.count}d6 · ` : ''}CD ${dc} · ${uses('arcaneShot')}`,
+        title: `${opt?.desc ?? ''} CD ${dc}.`,
+        resId: 'arcaneShot',
+        roll: r ? { count: r.count, die: 6, flat: 0, label: opt?.label ?? 'Tiro Arcano', kind: 'plain' as const } : undefined,
+        toast: `${opt?.label ?? 'Tiro Arcano'}${r ? `: +{n} ${r.type}` : ''} — CD ${dc}.`,
+      };
+    });
+    if (fighter >= 7)
+      actions.push({ key: 'curving', label: 'Tiro Curvo', sub: 'ação bônus · flecha mágica errada', title: 'Ação bônus: quando um ataque com flecha mágica erra, você a desvia para outro alvo a 18 m do primeiro e rola o ataque de novo.', turn: 'bonus', toast: 'Tiro Curvo: role o ataque de novo contra outro alvo a 18 m do primeiro.' });
+    out.push({
+      id: 'arcanearcher',
+      label: 'Arqueiro Arcano',
+      head: `Tiro Arcano: 1 por turno, ao acertar com arco · ${uses('arcaneShot')}`,
+      actions,
+      notes: [
+        ...(actions.length ? [] : ['Escolha suas opções de Tiro Arcano na aba Evoluir.']),
+        ...(fighter >= 7 ? ['Flecha Mágica: as flechas que você dispara com arco contam como mágicas.'] : []),
+        ...(fighter >= 15 ? ['Tiro Sempre Pronto: se rolar iniciativa sem nenhum Tiro Arcano, recupera 1.'] : []),
+      ],
+    });
+  }
+
+  // ---------- Guerreiro · Cavaleiro ----------
+  if (fighter >= 3 && subclassOf(char, 'fighter') === 'cavalier') {
+    const actions: SubclassAction[] = [
+      { key: 'unwavering', label: 'Marca Inabalável', sub: `ação bônus · +${Math.floor(fighter / 2)} dano · ${uses('unwaveringMark')}`, title: `Quando uma criatura marcada causa dano a alguém que não é você: no seu turno seguinte, com ação bônus, faça um ataque corpo a corpo com vantagem contra ela; se acertar, +${Math.floor(fighter / 2)} de dano.`, resId: 'unwaveringMark', turn: 'bonus', toast: `Marca Inabalável: ataque com vantagem; se acertar, some +${Math.floor(fighter / 2)} ao dano.` },
+    ];
+    if (fighter >= 7)
+      actions.push({ key: 'warding', label: 'Manobra Protetora', sub: `reação · +1d8 CA · ${uses('wardingManeuver')}`, title: 'Reação quando você ou uma criatura a 1,5 m é atingida: role 1d8 e some à CA contra o ataque; se ainda acertar, o alvo tem resistência ao dano dele.', resId: 'wardingManeuver', turn: 'reaction', roll: { count: 1, die: 8, flat: 0, label: 'Manobra Protetora', kind: 'plain' }, toast: 'Manobra Protetora: +{n} na CA contra este ataque; se ainda acertar, resistência ao dano.' });
+    out.push({
+      id: 'cavalier',
+      label: 'Cavaleiro',
+      head: 'Marque quem você acerta corpo a corpo',
+      actions,
+      notes: [
+        'Marca Inabalável: quem você acerta corpo a corpo fica marcado até o fim do seu próximo turno — desvantagem em ataques que não sejam contra você enquanto estiver a 1,5 m de você.',
+        'Nascido para a Sela: vantagem para não cair da montaria; cair até 3 m dela, você cai de pé; montar ou desmontar custa só 1,5 m.',
+        ...(fighter >= 10 ? ['Segurar a Linha: criaturas provocam ataque de oportunidade ao se mover 1,5 m ou mais dentro do seu alcance; acertar zera o deslocamento delas no turno.'] : []),
+        ...(fighter >= 15 ? ['Investida Feroz: andou 3 m em linha reta antes de acertar? Salvaguarda de FOR ou o alvo cai (1× por turno).'] : []),
+        ...(fighter >= 18 ? ['Defensor Vigilante: uma reação extra por rodada, só para ataques de oportunidade (não no seu turno).'] : []),
+      ],
+    });
+  }
+
+  // ---------- Monge · Mestre Bêbado e Alma Solar ----------
+  const kiLeft = left('ki');
+  const kiDc = 8 + prof + mod('wis');
+  if (monk >= 3 && subclassOf(char, 'monk') === 'drunken') {
+    const actions: SubclassAction[] = [];
+    if (monk >= 6)
+      actions.push({ key: 'redirect', label: 'Redirecionar Ataque', sub: 'reação · 1 ki', title: 'Gingado Embriagado: quando um ataque corpo a corpo te erra, gaste 1 ki e use a reação para que o atacante acerte outra criatura que você escolher a 1,5 m dele (não ele mesmo).', resId: 'ki', cost: 1, turn: 'reaction', toast: 'Redirecionar Ataque: o atacante acerta outra criatura a 1,5 m dele.' });
+    if (monk >= 11)
+      actions.push({ key: 'drunkLuck', label: 'Sorte do Bêbado', sub: '2 ki', title: 'Ao fazer um teste, ataque ou salvaguarda com desvantagem: gaste 2 ki para anular a desvantagem.', resId: 'ki', cost: 2, toast: 'Sorte do Bêbado: role sem desvantagem.' });
+    out.push({
+      id: 'drunken',
+      label: 'Caminho do Mestre Bêbado',
+      head: `Ki: ${kiLeft}/${res.ki?.max ?? 0}`,
+      actions,
+      notes: [
+        'Proficiência em Atuação (já na ficha) e suprimentos de cervejeiro.',
+        'Técnica Bêbada: ao usar Rajada de Golpes, você ganha Desengajar e +3 m de deslocamento até o fim do turno.',
+        ...(monk >= 6 ? ['Gingado Embriagado: levantar-se do chão custa só 1,5 m.'] : []),
+        ...(monk >= 17 ? ['Frenesi Embriagado: na Rajada de Golpes, até 3 ataques extras (5 no total), cada um contra uma criatura diferente.'] : []),
+      ],
+    });
+  }
+  if (monk >= 3 && subclassOf(char, 'monk') === 'sunsoul') {
+    const md = monk >= 17 ? 10 : monk >= 11 ? 8 : monk >= 5 ? 6 : 4;
+    const dex = mod('dex');
+    const actions: SubclassAction[] = [
+      { key: 'sunBolt', label: 'Raio de Sol Radiante', sub: `ação · ${signed(dex + prof)} · 1d${md}${signed(dex)} radiante`, title: `Ataque à distância (9 m) no lugar de um ataque da ação Atacar: d20 ${signed(dex + prof)}, 1d${md} ${signed(dex)} de dano radiante. Depois da ação Atacar, pode gastar 1 ki para fazer 2 como ação bônus.`, roll: { count: 1, die: md, flat: dex, label: 'Raio de Sol Radiante', kind: 'plain' }, toast: `Raio de Sol Radiante: {n} radiante (se o ataque ${signed(dex + prof)} acertar).` },
+    ];
+    if (monk >= 6)
+      actions.push({ key: 'arc', label: 'Golpe do Arco Abrasador', sub: `ação bônus · 2 ki · 3d6 fogo · CD ${kiDc}`, title: `Depois da ação Atacar, gaste 2 ki: mãos flamejantes (cone de 4,5 m, 3d6 de fogo, salvaguarda de DES CD ${kiDc} para metade). Cada ki a mais sobe um círculo (+1d6).`, resId: 'ki', cost: 2, turn: 'bonus', roll: { count: 3, die: 6, flat: 0, label: 'Golpe do Arco Abrasador', kind: 'plain' }, toast: `Golpe do Arco Abrasador: {n} de fogo no cone de 4,5 m (DES CD ${kiDc}, metade se passar).` });
+    if (monk >= 11) {
+      actions.push({ key: 'burst', label: 'Explosão Solar 2d6', sub: `ação · 45 m · CD ${kiDc}`, title: `Ação: esfera de 6 m a até 45 m; cada criatura nela faz salvaguarda de CON CD ${kiDc} ou sofre 2d6 radiante. Cada ki gasto (até 3) soma +2d6.`, turn: 'action', roll: { count: 2, die: 6, flat: 0, label: 'Explosão Solar Abrasadora', kind: 'plain' }, toast: `Explosão Solar: {n} radiante na esfera de 6 m (CON CD ${kiDc}, nada se passar).` });
+      actions.push({ key: 'burst3', label: 'Explosão Solar 8d6', sub: `ação · 3 ki · CD ${kiDc}`, title: `A Explosão Solar com 3 ki: 8d6 radiante (CON CD ${kiDc}).`, resId: 'ki', cost: 3, turn: 'action', roll: { count: 8, die: 6, flat: 0, label: 'Explosão Solar Abrasadora', kind: 'plain' }, toast: `Explosão Solar: {n} radiante na esfera de 6 m (CON CD ${kiDc}, nada se passar).` });
+    }
+    out.push({
+      id: 'sunsoul',
+      label: 'Caminho da Alma Solar',
+      head: `Ki: ${kiLeft}/${res.ki?.max ?? 0} · CD ${kiDc}`,
+      actions,
+      notes: [
+        ...(monk >= 17 ? [`Escudo Solar: ação bônus para acender (luz de 9 m); quem te acerta corpo a corpo leva ${5 + mod('wis')} radiante com a sua reação. Apaga com outra ação bônus.`] : []),
+      ],
+    });
+  }
+
+  // ---------- Paladino · Juramento da Redenção ----------
+  if (paladin >= 3 && subclassOf(char, 'paladin') === 'redemption') {
+    const half = Math.floor(paladin / 2);
+    out.push({
+      id: 'redemption',
+      label: 'Juramento da Redenção',
+      head: 'Canalizar Divindade e Emissário da Redenção ficam no painel do Paladino',
+      actions:
+        paladin >= 15
+          ? [{ key: 'protSpirit', label: 'Espírito Protetor', sub: `fim do turno · 1d6+${half}`, title: `No fim de cada turno seu, se estiver abaixo da metade dos PV e não incapacitado, recupera 1d6 + ${half} PV.`, roll: { count: 1, die: 6, flat: half, label: 'Espírito Protetor', kind: 'heal' }, toast: 'Espírito Protetor: {n} PV.' }]
+          : [],
+      notes: [
+        ...(paladin >= 7 ? [`Aura do Guardião (${paladin >= 18 ? 9 : 3} m): reação quando uma criatura na aura sofre dano — o dano passa para você (sem resistência nem redução).`] : []),
+      ],
+    });
+  }
+
+  // ---------- Patrulheiro · Andarilho do Horizonte ----------
+  if (ranger >= 3 && subclassOf(char, 'ranger') === 'horizonwalker') {
+    const n = ranger >= 11 ? 2 : 1;
+    const marked = marks.includes('planarWarrior');
+    const actions: SubclassAction[] = [
+      marked
+        ? { key: 'planarOff', label: 'Guerreiro Planar (marcado)', sub: 'toque para desmarcar', title: 'O próximo acerto neste turno já soma o dano de energia. Toque para desmarcar.', markOff: 'planarWarrior', toast: 'Guerreiro Planar desmarcado.' }
+        : { key: 'planar', label: 'Guerreiro Planar', sub: `ação bônus · +${n}d8 energia`, title: `Ação bônus: escolha uma criatura a 9 m. No próximo acerto contra ela neste turno, todo o dano vira energia e soma +${n}d8 (já no dano da arma).`, turn: 'bonus', markOn: 'planarWarrior', toast: `Guerreiro Planar: +${n}d8 de energia no próximo acerto deste turno (já no dano da arma).` },
+      { key: 'portal', label: 'Detectar Portal', sub: `ação · 1,5 km · ${uses('detectPortal')}`, title: 'Ação: sente a direção e a distância do portal planar mais próximo a até 1,5 km.', resId: 'detectPortal', turn: 'action', toast: 'Detectar Portal: o mestre diz a direção e a distância do portal mais próximo.' },
+    ];
+    if (ranger >= 7)
+      actions.push({ key: 'ethereal', label: 'Passo Etéreo', sub: `ação bônus · ${uses('etherealStep')}`, title: 'Ação bônus: conjura passeio etéreo sem espaço; a magia acaba no fim do turno.', resId: 'etherealStep', turn: 'bonus', toast: 'Passo Etéreo: você está no Plano Etéreo até o fim do turno.' });
+    if (ranger >= 15)
+      actions.push({ key: 'spectral', label: 'Defesa Espectral', sub: 'reação · resistência', title: 'Reação ao sofrer dano de um ataque: resistência a esse dano.', turn: 'reaction', toast: 'Defesa Espectral: metade do dano deste ataque.' });
+    out.push({
+      id: 'horizonwalker',
+      label: 'Andarilho do Horizonte',
+      head: 'Magias do Andarilho já nas suas magias, fora do limite',
+      actions,
+      notes: [...(ranger >= 11 ? ['Golpe Distante: na ação Atacar, teleporta até 3 m antes de cada ataque; se atacar duas criaturas diferentes, ganha um ataque extra contra uma terceira.'] : [])],
+    });
+  }
+
+  // ---------- Patrulheiro · Matador de Monstros ----------
+  if (ranger >= 3 && subclassOf(char, 'ranger') === 'monsterslayer') {
+    const dc = 8 + prof + mod('wis');
+    const prey = marks.includes('slayersPrey');
+    const actions: SubclassAction[] = [
+      { key: 'prey', label: prey ? 'Trocar a presa' : 'Presa do Matador', sub: 'ação bônus · 9 m · +1d6 1×/turno', title: 'Ação bônus: escolha uma criatura que você vê a 9 m. O primeiro acerto de cada turno contra ela soma +1d6 (já no dano da arma). Dura até um descanso curto ou longo, ou até você escolher outra.', turn: 'bonus', markOn: 'slayersPrey', toast: 'Presa do Matador: +1d6 no 1º acerto de cada turno contra ela (ligado no dano da arma).' },
+      { key: 'sense', label: 'Sentido do Caçador', sub: `ação · 18 m · ${uses('huntersSense')}`, title: 'Ação: descubra se uma criatura a 18 m tem imunidades, resistências ou vulnerabilidades a dano, e quais (proteções contra adivinhação bloqueiam).', resId: 'huntersSense', turn: 'action', toast: 'Sentido do Caçador: pergunte ao mestre as imunidades, resistências e vulnerabilidades da criatura.' },
+    ];
+    if (prey) actions.push({ key: 'preyOff', label: 'Encerrar presa', sub: 'sem custo', title: 'A presa morreu ou fugiu: desliga o dano extra.', markOff: 'slayersPrey', toast: 'Presa do Matador encerrada.' });
+    if (ranger >= 7)
+      actions.push({ key: 'superDef', label: 'Defesa Sobrenatural', sub: '+1d6 contra a presa', title: 'Quando a presa te força uma salvaguarda, ou você tenta escapar do agarrão dela, some 1d6.', roll: { count: 1, die: 6, flat: 0, label: 'Defesa Sobrenatural', kind: 'plain' }, toast: 'Defesa Sobrenatural: +{n} na salvaguarda ou no teste.', disabled: !prey });
+    if (ranger >= 11)
+      actions.push({ key: 'nemesis', label: 'Nêmesis dos Conjuradores', sub: `reação · SAB CD ${dc} · ${uses('casterNemesis')}`, title: `Reação quando alguém que você vê a 18 m conjura uma magia ou se teleporta: salvaguarda de SAB CD ${dc} ou a magia (ou o teleporte) falha e se perde.`, resId: 'casterNemesis', turn: 'reaction', toast: `Nêmesis dos Conjuradores: salvaguarda de SAB CD ${dc} ou a magia/teleporte falha.` });
+    out.push({
+      id: 'monsterslayer',
+      label: 'Matador de Monstros',
+      head: prey ? 'Presa marcada: +1d6 no 1º acerto de cada turno' : 'Magias do Matador já nas suas magias, fora do limite',
+      actions,
+      notes: [...(ranger >= 15 ? ['Contra-ataque do Matador: quando a presa te força uma salvaguarda, use a reação para atacá-la antes; se acertar, você passa automaticamente.'] : [])],
+    });
+  }
+
+  // ---------- Feiticeiro · Magia das Sombras ----------
+  if (sorc >= 1 && subclassOf(char, 'sorcerer') === 'shadowmagic') {
+    const sp = left('sorcery');
+    const actions: SubclassAction[] = [
+      { key: 'graveStr', label: 'Força da Sepultura', sub: `ao cair a 0 PV · ${uses('graveStrength')}`, title: 'Ao cair a 0 PV (sem ser por dano radiante nem por crítico): salvaguarda de CAR com CD 5 + dano sofrido; se passar, fica com 1 PV.', resId: 'graveStrength', toast: 'Força da Sepultura: salvaguarda de CAR (CD 5 + dano). Passou? Fique com 1 PV.' },
+    ];
+    if (sorc >= 3) actions.push({ key: 'darkness', label: 'Escuridão (2 PF)', sub: `ação · ${sp} PF`, title: 'Olhos da Escuridão: conjura escuridão gastando 2 Pontos de Feitiçaria (ou um espaço). Assim, você enxerga dentro dela.', resId: 'sorcery', cost: 2, turn: 'action', toast: 'Escuridão: esfera de 4,5 m por até 10 minutos (concentração). Você enxerga através dela.' });
+    if (sorc >= 6) actions.push({ key: 'hound', label: 'Cão do Mau Agouro', sub: `ação bônus · 3 PF · ${sp} PF`, title: 'Ação bônus, 3 PF: um cão das sombras persegue uma criatura a 36 m por 5 minutos. Ela tem desvantagem nas salvaguardas contra suas magias enquanto o cão estiver a 1,5 m dela.', resId: 'sorcery', cost: 3, turn: 'bonus', toast: 'Cão do Mau Agouro: o alvo tem desvantagem nas salvaguardas contra suas magias enquanto o cão estiver ao lado.' });
+    if (sorc >= 14) actions.push({ key: 'shadowWalk', label: 'Caminhar nas Sombras', sub: 'ação bônus · 36 m', title: 'Ação bônus, na penumbra ou escuridão: teleporta até 36 m para outro espaço na penumbra ou escuridão que você veja.', turn: 'bonus', toast: 'Caminhar nas Sombras: teleporte de até 36 m entre sombras.' });
+    if (sorc >= 18) actions.push({ key: 'umbral', label: 'Forma Umbral', sub: `ação bônus · 6 PF · ${sp} PF`, title: 'Ação bônus, 6 PF, 1 minuto: resistência a todo dano exceto energia e radiante e você atravessa criaturas e objetos (5 de energia se terminar o turno dentro de um).', resId: 'sorcery', cost: 6, turn: 'bonus', toast: 'Forma Umbral: resistência a tudo exceto energia e radiante; você atravessa coisas por 1 minuto.' });
+    out.push({
+      id: 'shadowmagic',
+      label: 'Magia das Sombras',
+      head: 'Olhos da Escuridão: visão no escuro de 36 m (já na ficha)',
+      actions,
+      notes: [],
+    });
+  }
+
+  // ---------- Bruxo · O Celestial ----------
+  if (warlock >= 1 && subclassOf(char, 'warlock') === 'celestial') {
+    const pool = left('healingLight');
+    const cha = mod('cha');
+    const maxSpend = Math.min(pool, Math.max(1, cha));
+    const actions: SubclassAction[] = [1, maxSpend]
+      .filter((n, i, arr) => n > 0 && arr.indexOf(n) === i)
+      .map((n) => ({
+        key: `heal${n}`,
+        label: `Luz Curativa ${n}d6`,
+        sub: `ação bônus · 18 m · ${pool}/${res.healingLight?.max ?? 0} dados`,
+        title: `Ação bônus: uma criatura que você vê a 18 m recupera ${n}d6 PV. Até ${Math.max(1, cha)} dados por vez.`,
+        resId: 'healingLight',
+        cost: n,
+        turn: 'bonus' as const,
+        roll: { count: n, die: 6, flat: 0, label: 'Luz Curativa', kind: 'heal' as const },
+        toast: 'Luz Curativa: {n} PV para a criatura.',
+      }));
+    if (warlock >= 10)
+      actions.push({ key: 'resilience', label: 'Resiliência Celestial', sub: `fim do descanso · ${warlock + cha} PV temp.`, title: `Ao terminar um descanso curto ou longo: você ganha ${warlock + cha} PV temporários; até 5 aliados ganham ${Math.floor(warlock / 2) + cha}.`, temp: warlock + cha, toast: `Resiliência Celestial: ${warlock + cha} PV temporários (já aplicados); até 5 aliados ganham ${Math.floor(warlock / 2) + cha}.` });
+    if (warlock >= 14)
+      actions.push({ key: 'vengeance', label: 'Vingança Abrasadora', sub: `teste contra a morte · ${uses('searingVengeance')}`, title: `No lugar de um teste contra a morte: levanta com ${Math.floor(d.maxHp / 2)} PV e pode ficar de pé; inimigos a 9 m sofrem 2d8 ${signed(cha)} radiante e ficam cegos até o fim do turno.`, resId: 'searingVengeance', heal: Math.floor(d.maxHp / 2), toast: `Vingança Abrasadora: ${Math.floor(d.maxHp / 2)} PV (já aplicados); inimigos a 9 m sofrem 2d8 ${signed(cha)} radiante e ficam cegos até o fim do turno.` });
+    out.push({
+      id: 'celestial',
+      label: 'O Celestial',
+      head: 'Luz e chama sagrada já nos seus truques',
+      actions,
+      notes: [...(warlock >= 6 ? [`Alma Radiante: resistência a radiante (já na ficha) e, ao conjurar magia que cause radiante ou fogo, + ${Math.max(0, cha)} no dano contra um alvo.`] : [])],
     });
   }
 

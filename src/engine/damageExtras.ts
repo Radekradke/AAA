@@ -29,9 +29,11 @@ import type { FlourishId } from './bard';
  * · Maldição da Lâmina (Lâmina Maldita 1º): + proficiência no dano contra o alvo.
  * · Golpe Hábil (Kensei 6º): 1 ki, + dado de artes marciais 1× por turno; Tiro do Kensei: +1d4 à distância.
  * · Canção da Vitória (Cantor da Lâmina 14º): + INT no dano corpo a corpo durante a Canção da Lâmina.
+ * · Guerreiro Planar (Andarilho do Horizonte 3º): +1d8 de energia (2d8 no 11º) no próximo acerto do turno.
+ * · Presa do Matador (Matador de Monstros 3º): +1d6 no 1º acerto de cada turno contra a presa.
  * No crítico, TODOS os dados dobram (os bônus fixos não).
  */
-export type MarkId = 'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful' | 'deadEyeTarget';
+export type MarkId = 'hex' | 'huntersMark' | 'rage' | 'frenzy' | 'reckless' | 'assassinate' | 'dodge' | 'sacredWeapon' | 'vow' | 'camouflage' | 'draconicWard' | 'arcaneWard' | 'overchannel' | 'bladesong' | 'agileParry' | 'hexCurse' | 'conqueror' | 'giantsMight' | 'kenseiShot' | 'insightful' | 'deadEyeTarget' | 'planarWarrior' | 'slayersPrey';
 
 export interface ExtraDice {
   count: number;
@@ -117,6 +119,10 @@ export interface ExtrasAvailable {
   songOfVictory: { bonus: number } | null;
   /** Mirar (Dead Eye, homebrew): contra o Alvo Observado, a DES soma de novo no dano à distância. */
   deadEye: { bonus: number } | null;
+  /** Guerreiro Planar (Andarilho do Horizonte): +1d8/2d8 de energia no próximo acerto, depois some. */
+  planarWarrior: { dice: number } | null;
+  /** Presa do Matador (Matador de Monstros): +1d6 no 1º acerto de cada turno contra a presa. */
+  slayersPrey: { used: boolean } | null;
 }
 
 export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailable {
@@ -161,6 +167,8 @@ export function weaponExtras(char: Character, atk: DerivedAttack): ExtrasAvailab
     deftStrike: atk.kensei && monk >= 6 ? { die: monk >= 17 ? 10 : monk >= 11 ? 8 : monk >= 5 ? 6 : 4, ki: resLeft(char, 'ki'), used: !!char.combat.turn.deftStrike } : null,
     kenseiShot: !!atk.kensei && atk.range === 'ranged' && hasMark(char, 'kenseiShot'),
     deadEye: atk.weapon && !melee && rogue >= 3 && subclassOf(char, 'rogue') === 'deadeye' && hasMark(char, 'deadEyeTarget') ? { bonus: Math.max(0, mod(effectiveAbilities(char).dex)) } : null,
+    planarWarrior: atk.weapon && ranger >= 3 && subclassOf(char, 'ranger') === 'horizonwalker' && hasMark(char, 'planarWarrior') ? { dice: ranger >= 11 ? 2 : 1 } : null,
+    slayersPrey: atk.weapon && ranger >= 3 && subclassOf(char, 'ranger') === 'monsterslayer' && hasMark(char, 'slayersPrey') ? { used: !!char.combat.turn.slayersPrey } : null,
     songOfVictory: atk.weapon && melee && levelIn(char, 'wizard') >= 14 && subclassOf(char, 'wizard') === 'bladesinging' && hasMark(char, 'bladesong') ? { bonus: Math.max(1, mod(effectiveAbilities(char).int)) } : null,
   };
 }
@@ -209,6 +217,8 @@ export interface ExtrasChoice {
   fireRune?: boolean;
   /** Golpe Hábil neste acerto (gasta 1 ki). */
   deftStrike?: boolean;
+  /** Presa do Matador: este acerto é contra a presa (1× por turno). */
+  slayersPrey?: boolean;
 }
 
 /** Dados extras e bônus fixo que valem para este acerto. */
@@ -229,6 +239,8 @@ export function resolveExtras(char: Character, atk: DerivedAttack, avail: Extras
   if (avail.fireRune && choice.fireRune && avail.fireRune.left > 0) dice.push({ count: 2, die: 6, type: 'fogo', source: 'Runa do Fogo' });
   if (avail.deftStrike && choice.deftStrike && !avail.deftStrike.used && avail.deftStrike.ki > 0) dice.push({ count: 1, die: avail.deftStrike.die, type: atk.damageType, source: 'Golpe Hábil' });
   if (avail.kenseiShot) dice.push({ count: 1, die: 4, type: atk.damageType, source: 'Tiro do Kensei' });
+  if (avail.planarWarrior) dice.push({ count: avail.planarWarrior.dice, die: 8, type: 'energia', source: 'Guerreiro Planar' });
+  if (avail.slayersPrey && choice.slayersPrey && !avail.slayersPrey.used) dice.push({ count: 1, die: 6, type: atk.damageType, source: 'Presa do Matador' });
   const rage = avail.rage && hasMark(char, 'rage') ? avail.rage.bonus : 0;
   const life = avail.lifedrinker && choice.lifedrinker ? avail.lifedrinker.bonus : 0;
   const power = atk.powerAttack && choice.power ? 10 : 0;

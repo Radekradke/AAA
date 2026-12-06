@@ -51,4 +51,21 @@ test.describe('subclasses do Xanathar e do Tasha na mesa', () => {
     await expect(panel).toContainText('Espírito de Luta: 2/3');
     await expect(page.getByRole('button', { name: /^PV temporários: 5/ })).toBeVisible();
   });
+
+  test('Matador de Monstros: marcar a presa liga +1d6 no dano da arma', async ({ page }) => {
+    await open(page, hero('ms3', 'ranger', 3, 'monsterslayer', { inventory: [LONGSWORD], equipped: { armor: null, shield: null, mainHand: 'l1', offHand: null, ranged: null } }));
+    const panel = page.getByRole('region', { name: 'Matador de Monstros' });
+    await panel.getByRole('button', { name: /^Presa do Matador/ }).click();
+    await expect(panel.getByRole('button', { name: /^Trocar a presa/ })).toBeVisible();
+    await page.getByRole('button', { name: /CORTANTE de Espada Longa/ }).first().click();
+    await expect(page.getByRole('button', { name: 'Presa do Matador +1d6' })).toBeVisible();
+  });
+
+  test('Celestial: Luz Curativa gasta dados da reserva', async ({ page }) => {
+    await open(page, hero('ce3', 'warlock', 3, 'celestial'));
+    const panel = page.getByRole('region', { name: 'O Celestial' });
+    await expect(panel.getByRole('button', { name: /^Luz Curativa 1d6/ })).toContainText('4/4 dados');
+    await panel.getByRole('button', { name: /^Luz Curativa 4d6/ }).click();
+    await expect(panel.getByRole('button', { name: /^Luz Curativa 1d6/ })).toBeDisabled();
+  });
 });

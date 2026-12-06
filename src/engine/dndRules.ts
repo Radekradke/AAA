@@ -18,6 +18,9 @@ import { breakdown, mod } from './effects';
 import { languagePicks, languagesLeftText, raceSkillProfs } from './originChoices';
 import { baseWeaponId, isArmorProficient, isWeaponProficient, proficienciesOf, proficiencySummary } from './proficiencies';
 
+/** Alma da Tempestade: resistência por ambiente da aura. */
+const STORM_RESIST: Record<string, string> = { desert: 'fogo', sea: 'elétrico', tundra: 'frio' };
+
 export interface DerivedAbility {
   key: AbilityKey;
   total: number;
@@ -533,7 +536,7 @@ export function deriveCharacter(char: Character): DerivedCharacter {
   const expertiseScout: SkillKey[] = [];
   // perícias vindas de escolhas de classe: Colégio do Conhecimento (3) e Influência Enganadora
   for (const [k, ids] of Object.entries(char.choices ?? {})) {
-    if (/\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill)$/.test(k)) ids.forEach((id) => skillProfs.add(id as SkillKey));
+    if (/\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill|subclassSkill)$/.test(k)) ids.forEach((id) => skillProfs.add(id as SkillKey));
     if (k.endsWith('.invocation') && ids.includes('beguilingInfluence')) {
       skillProfs.add('deception');
       skillProfs.add('persuasion');
@@ -549,6 +552,8 @@ export function deriveCharacter(char: Character): DerivedCharacter {
   }
   // Treino de Guerra e Canção (Cantor da Lâmina 2º): proficiência em Atuação
   if (subclassOf(char, 'wizard') === 'bladesinging' && levelIn('wizard') >= 2) skillProfs.add('performance');
+  // Mestre Bêbado (Monge XGE 3º): proficiência em Atuação
+  if (subclassOf(char, 'monk') === 'drunken' && levelIn('monk') >= 3) skillProfs.add('performance');
   // condições que dão desvantagem em testes de atributo (Envenenado, Amedrontado)
   const checkCondition = (char.combat?.conditions ?? []).find((x) => x === 'Envenenado' || x === 'Amedrontado');
   const expertiseSet = new Set<SkillKey>([...(char.skillExpertise ?? []), ...expertiseScout]);
@@ -817,6 +822,8 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     if (!darkvision || r > darkvision.range) darkvision = { range: r, source: 'Visão Umbral' };
   }
   if (subclassOf(char, 'fighter') === 'runeknight' && (char.choices?.['fighter.runes'] ?? []).includes('stone') && (!darkvision || darkvision.range < 36)) darkvision = { range: 36, source: 'Runa da Pedra' };
+  // Olhos da Escuridão (Magia das Sombras 1º): visão no escuro de 36 m
+  if (subclassOf(char, 'sorcerer') === 'shadowmagic' && (!darkvision || darkvision.range < 36)) darkvision = { range: 36, source: 'Olhos da Escuridão' };
   // "1 idioma à escolha" (raça/sub-raça) e os do antecedente viram escolhas reais
   const langPicks = languagePicks(char);
   const languages = Array.from(
@@ -866,6 +873,12 @@ export function deriveCharacter(char: Character): DerivedCharacter {
     // Feitiçaria da Tempestade: Coração da Tempestade (6º) e Alma do Vento (18º)
     ...(subclassOf(char, 'sorcerer') === 'storm' && levelIn('sorcerer') >= 18 ? [{ value: 'elétrico e trovejante (imune)', source: 'Alma do Vento' }]
       : subclassOf(char, 'sorcerer') === 'storm' && levelIn('sorcerer') >= 6 ? [{ value: 'elétrico e trovejante', source: 'Coração da Tempestade' }] : []),
+    // Alma da Tempestade (Arauto da Tempestade 6º): resistência pelo ambiente escolhido
+    ...(subclassOf(char, 'barbarian') === 'stormherald' && levelIn('barbarian') >= 6 && STORM_RESIST[char.choices?.['barbarian.stormAura']?.[0] ?? '']
+      ? [{ value: STORM_RESIST[char.choices!['barbarian.stormAura']![0]], source: 'Alma da Tempestade' }]
+      : []),
+    // Alma Radiante (Celestial 6º): resistência a radiante
+    ...(subclassOf(char, 'warlock') === 'celestial' && levelIn('warlock') >= 6 ? [{ value: 'radiante', source: 'Alma Radiante' }] : []),
     // Runa da Colina (Cavaleiro Rúnico): resistência a veneno
     ...(subclassOf(char, 'fighter') === 'runeknight' && (char.choices?.['fighter.runes'] ?? []).includes('hill') ? [{ value: 'veneno', source: 'Runa da Colina' }] : []),
   ];

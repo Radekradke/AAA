@@ -46,10 +46,12 @@ export function destroyUndeadCr(level: number): string | null {
   return level >= 17 ? '4' : level >= 14 ? '3' : level >= 11 ? '2' : level >= 8 ? '1' : level >= 5 ? '1/2' : null;
 }
 
-/** Conjuração Potente (Luz e Conhecimento 8º): + SAB no dano dos truques de clérigo. */
+const POTENT_DOMAINS = ['light', 'knowledge', 'grave'];
+
+/** Conjuração Potente (Luz, Conhecimento e Sepultura 8º): + SAB no dano dos truques de clérigo. */
 export function potentSpellcasting(char: Character, sp: Spell, wisMod: number): number {
   if (sp.level !== 0 || !sp.damage) return 0;
-  if (levelIn(char, 'cleric') < 8 || (subclassOf(char, 'cleric') !== 'light' && subclassOf(char, 'cleric') !== 'knowledge')) return 0;
+  if (levelIn(char, 'cleric') < 8 || !POTENT_DOMAINS.includes(subclassOf(char, 'cleric') ?? '')) return 0;
   if (sp.classes && !sp.classes.includes('cleric')) return 0;
   return Math.max(0, wisMod);
 }
@@ -100,6 +102,9 @@ function channelsFor(domain: string | null, level: number, dc: number): ClericCh
       break;
     case 'forge':
       add({ id: 'artisanBlessing', label: 'Bênção do Artesão', cost: 'action', desc: 'Ritual de 1 hora: cria um objeto não mágico de metal de até 100 po (arma, armadura, ferramenta, até 10 munições), consumindo metal do mesmo valor.' });
+      break;
+    case 'grave':
+      add({ id: 'pathGrave', label: 'Caminho para a Sepultura', cost: 'action', desc: 'Amaldiçoa uma criatura a 9 m até o fim do seu próximo turno: o próximo ataque que a acertar causa dano dobrado, e a maldição acaba.' });
       break;
     case 'trickery':
       add({ id: 'duplicity', label: 'Invocar Duplicidade', cost: 'action', desc: 'Cria uma ilusão perfeita de você a 9 m por 1 minuto (concentração). Você conjura como se estivesse no lugar dela e tem vantagem contra criaturas a 1,5 m dela.' });

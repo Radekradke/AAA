@@ -60,7 +60,7 @@ export function applyRest(c: Character, kind: RestKind): void {
         if (sorc && sorcLv >= 20) c.combat.resources.sorcery = Math.min(sorc.max, (c.combat.resources.sorcery ?? sorc.max) + 4);
         // a Fúria dura 1 minuto: não sobrevive a um descanso (Frenesi cobra 1 de exaustão)
         if ((c.combat.marks ?? []).includes('frenzy')) c.combat.exhaustion = Math.min(6, (c.combat.exhaustion ?? 0) + 1);
-        c.combat.marks = (c.combat.marks ?? []).filter((m) => !['rage', 'frenzy', 'reckless', 'assassinate', 'dodge', 'sacredWeapon', 'vow', 'camouflage', 'draconicWard', 'bladesong', 'agileParry', 'hexCurse', 'conqueror', 'giantsMight', 'kenseiShot', 'insightful', 'deadEyeTarget'].includes(m));
+        c.combat.marks = (c.combat.marks ?? []).filter((m) => !['rage', 'frenzy', 'reckless', 'assassinate', 'dodge', 'sacredWeapon', 'vow', 'camouflage', 'draconicWard', 'bladesong', 'agileParry', 'hexCurse', 'conqueror', 'giantsMight', 'kenseiShot', 'insightful', 'deadEyeTarget', 'planarWarrior', 'slayersPrey'].includes(m));
         // Fúria Implacável: a CD volta a 10 depois de um descanso
         delete c.combat.resources.relentless;
         // Contos do Além (Bardo dos Espíritos): o conto guardado se perde no descanso
