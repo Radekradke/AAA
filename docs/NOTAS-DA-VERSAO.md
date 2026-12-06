@@ -1,5 +1,9 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.11 — 06/12/2026
+
+- **Todas as subclasses do Guia de Xanathar:** chegaram as 13 que faltavam — Guardião Ancestral, Arauto da Tempestade, Sepultura, Pastor, Arqueiro Arcano, Cavaleiro, Mestre Bêbado, Alma Solar, Redenção, Andarilho do Horizonte, Matador de Monstros, Magia das Sombras e Celestial. Cada uma tem botões na aba Combate, as magias certas, as escolhas na aba Evoluir e o dano extra nas armas. Para vê-las, ligue o Xanathar em Configurações > Pacotes de conteúdo.
+
 ## Versão 1.1.10 — 06/12/2026
 
 - **Finn animado novo, só na abertura:** o vídeo do menu inicial agora é mais longo e com a volta suave, sem o pulo que aparecia a cada poucos segundos. Nas outras telas, o fundo da floresta fica parado.

@@ -236,7 +236,7 @@ export function catalogFor(spec: SpecContext, char?: Character): ChoiceOption[] 
   // perícias: só as que o personagem ainda não tem
   if (char && spec.catalog === 'skill') {
     const has = new Set<string>([...char.skillProfs, ...getBackground(char.backgroundId).skills, ...raceSkillProfs(char)]);
-    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill)$/.test(k)).flatMap(([, v]) => v));
+    const own = new Set(Object.entries(char.choices ?? {}).filter(([k]) => /\.(loreSkills|knowledgeSkills|natureSkill|squatSkill|prodigySkill|skillExpertSkill|samuraiSkill|subclassSkill)$/.test(k)).flatMap(([, v]) => v));
     all = all.filter((o) => !has.has(o.id) || own.has(o.id));
   }
   // ferramentas: esconde as que o personagem já tem por outra fonte

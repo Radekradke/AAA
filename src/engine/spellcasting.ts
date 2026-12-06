@@ -455,7 +455,8 @@ export interface GrantedSpell {
 /**
  * Magias sempre preparadas pela subclasse (não contam no limite):
  * Domínio do Clérigo, Juramento do Paladino, Círculo da Terra do Druida, o
- * truque luz do Domínio da Luz e o convocar familiar do Pacto da Corrente.
+ * truque luz do Domínio da Luz, os truques do Celestial, a escuridão da
+ * Magia das Sombras e o convocar familiar do Pacto da Corrente.
  */
 export function grantedSpells(char: Character): GrantedSpell[] {
   return levelsOf(char).flatMap((cl) => grantedSpellsForClass(char, cl.classId));
@@ -474,6 +475,10 @@ export function grantedSpellsForClass(char: Character, classId: string): Granted
   else if (sub.id === 'land') table = LAND_SPELLS[char.choices?.['druid.land']?.[0] ?? ''];
   else if (sub.classId === 'ranger') table = RANGER_SUBCLASS_SPELLS[sub.id];
   if (sub.id === 'light') out.push({ id: 'sp-luz', source: sub.label });
+  // O Celestial (XGE): luz e chama sagrada como truques de bruxo
+  if (sub.id === 'celestial') out.push({ id: 'sp-luz', source: sub.label }, { id: 'sp-chama', source: sub.label });
+  // Magia das Sombras (XGE, 3º): Olhos da Escuridão — aprende escuridão, fora do limite
+  if (sub.id === 'shadowmagic' && lv >= 3) out.push({ id: 'phb-darkness', source: sub.label });
   // Colégio dos Espíritos (3º): Sussurros Orientadores — orientação como truque de bardo (alcance 18 m)
   if (sub.id === 'spirits' && lv >= 3) out.push({ id: 'sp-orientacao', source: sub.label });
   for (const [need, ids] of Object.entries(table ?? {})) {

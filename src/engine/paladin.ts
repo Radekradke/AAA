@@ -52,6 +52,10 @@ const CHANNEL: Record<string, ChannelOption[]> = {
     { id: 'conqueringPresence', label: 'Presença Conquistadora', save: 'SAB', desc: 'Ação: cada criatura à sua escolha a 9 m faz salvaguarda de SAB ou fica amedrontada por 1 minuto (repete no fim de cada turno).' },
     { id: 'guidedStrike', label: 'Ataque Guiado', desc: '+10 numa jogada de ataque sua, depois de ver o d20 e antes de saber se acertou.' },
   ],
+  redemption: [
+    { id: 'emissaryPeace', label: 'Emissário da Paz', desc: 'Ação bônus: +5 nos testes de Persuasão (Carisma) por 10 minutos.' },
+    { id: 'rebukeViolent', label: 'Repreender o Violento', save: 'SAB', desc: 'Reação quando alguém a 9 m causa dano a outra criatura: o agressor faz salvaguarda de SAB e leva radiante igual ao dano que causou (metade se passar).' },
+  ],
   watchers: [
     { id: 'watcherWill', label: 'Vontade do Vigilante', desc: 'Ação: até CAR criaturas a 9 m (você incluso) têm vantagem em salvaguardas de INT, SAB e CAR por 1 minuto.' },
     { id: 'abjureExtraplanar', label: 'Abjurar o Extraplanar', save: 'SAB', desc: 'Ação: aberrações, celestiais, elementais, fadas e corruptores a 9 m fazem salvaguarda de SAB ou ficam expulsos por 1 minuto.' },
@@ -62,7 +66,7 @@ const CHANNEL: Record<string, ChannelOption[]> = {
   ],
 };
 
-const AVATAR_LABEL: Record<string, string> = { devotion: 'Nimbo Sagrado', ancients: 'Campeão Ancião', vengeance: 'Anjo Vingador', conquest: 'Conquistador Invencível', watchers: 'Baluarte Mortal' };
+const AVATAR_LABEL: Record<string, string> = { devotion: 'Nimbo Sagrado', ancients: 'Campeão Ancião', vengeance: 'Anjo Vingador', conquest: 'Conquistador Invencível', watchers: 'Baluarte Mortal', redemption: 'Emissário da Redenção' };
 
 export function paladinState(char: Character, prof: number, chaMod: number): PaladinState | null {
   const level = levelIn(char, 'paladin');

@@ -4,6 +4,18 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.11] — 2026-12-06
+
+### Adicionado
+- **Guia de Xanathar completo:** as 13 subclasses que faltavam, no mesmo padrão das 18 que já existiam (com o pacote XGE ligado): Caminho do Guardião Ancestral e do Arauto da Tempestade (Bárbaro), Domínio da Sepultura (Clérigo), Círculo do Pastor (Druida), Arqueiro Arcano e Cavaleiro (Guerreiro), Caminho do Mestre Bêbado e da Alma Solar (Monge), Juramento da Redenção (Paladino), Andarilho do Horizonte e Matador de Monstros (Patrulheiro), Magia das Sombras (Feiticeiro) e O Celestial (Bruxo).
+  - Painel de botões na aba Combate para cada uma, com usos, CD e rolagem (Escudo Espiritual, Aura da Tempestade, Totem Espiritual, opções de Tiro Arcano, Manobra Protetora, Raio de Sol Radiante, Explosão Solar, Luz Curativa, Cão do Mau Agouro…). Recursos novos em `classResources.ts`.
+  - Magias concedidas: Sepultura e Redenção (sempre preparadas), Andarilho e Matador (conhecidas, fora do limite), lista expandida do Celestial, os truques luz e chama sagrada do Celestial e escuridão da Magia das Sombras no 3º.
+  - Canalizar Divindade: Caminho para a Sepultura; Emissário da Paz e Repreender o Violento. Emissário da Redenção no 20º. Conjuração Potente vale também para a Sepultura.
+  - Escolhas na aba Evoluir: ambiente da Aura da Tempestade, opções de Tiro Arcano (2 no 3º, +1 em 7/10/15/18) e as perícias do Arqueiro Arcano e do Cavaleiro (chave `subclassSkill`).
+  - Dano nas armas: Guerreiro Planar (+1d8/2d8 de energia no próximo acerto do turno) e Presa do Matador (+1d6, 1× por turno), com as marcas `planarWarrior` e `slayersPrey`.
+  - Na ficha: resistência da Alma da Tempestade e da Alma Radiante, Atuação do Mestre Bêbado, visão no escuro de 36 m da Magia das Sombras e Silvestre do Pastor.
+  - Importação do D&D Beyond reconhece os nomes em inglês das 13, e toda característica nova tem explicação.
+
 ## [1.1.10] — 2026-12-06
 
 ### Alterado

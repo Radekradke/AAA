@@ -72,6 +72,8 @@ export type CatalogId =
   | 'monkTool'
   | 'weapon'
   | 'rune'
+  | 'arcaneShot'
+  | 'stormAura'
   /** Magias da biblioteca, filtradas pelo `spell` da escolha. */
   | 'spell';
 
@@ -334,6 +336,25 @@ export const RUNES: ChoiceOption[] = [
   { id: 'storm', label: 'Runa da Tempestade', tag: 'ação bônus', desc: 'Sempre: vantagem em Arcanismo e não é surpreendido. Invocar (ação bônus): por 1 minuto, sua reação dá vantagem ou desvantagem em jogadas a 18 m.', prereq: { level: 7 } },
 ];
 
+/* ---------- Guerreiro · Arqueiro Arcano (Xanathar): opções de Tiro Arcano ---------- */
+export const ARCANE_SHOTS: ChoiceOption[] = [
+  { id: 'banishing', label: 'Flecha Banidora', tag: 'CAR', desc: 'Salvaguarda de CAR ou o alvo some para a Agrestia das Fadas até o fim do seu próximo turno (incapacitado lá). No 18º, também +2d6 de energia.' },
+  { id: 'beguiling', label: 'Flecha Sedutora', tag: 'SAB · 2d6 psíquico', desc: '+2d6 psíquico e salvaguarda de SAB ou o alvo fica enfeitiçado por um aliado seu a 9 m até o início do seu próximo turno.' },
+  { id: 'bursting', label: 'Flecha Explosiva', tag: '2d6 energia em área', desc: 'A flecha explode: o alvo e cada criatura a 3 m dele levam 2d6 de energia.' },
+  { id: 'enfeebling', label: 'Flecha Debilitante', tag: 'CON · 2d6 necrótico', desc: '+2d6 necrótico e salvaguarda de CON ou o dano das armas do alvo cai pela metade até o início do seu próximo turno.' },
+  { id: 'grasping', label: 'Flecha Agarradora', tag: '2d6 veneno', desc: '+2d6 veneno; espinhos prendem o alvo por 1 minuto: −3 m de deslocamento e 2d6 cortante na primeira vez que se mover em cada turno. Sai com teste de FOR (Atletismo) contra sua CD.' },
+  { id: 'piercing', label: 'Flecha Perfurante', tag: 'DES · linha', desc: 'Sem jogada de ataque: a flecha atravessa uma linha de 9 m. Cada criatura nela faz salvaguarda de DES: dano da flecha + 1d6 perfurante (metade se passar).' },
+  { id: 'seeking', label: 'Flecha Buscadora', tag: 'DES · 1d6 energia', desc: 'Sem jogada de ataque: escolha uma criatura vista no último minuto. A flecha contorna obstáculos; salvaguarda de DES ou leva dano da flecha + 1d6 de energia (metade se passar) e você sabe onde ela está.' },
+  { id: 'shadow', label: 'Flecha Sombria', tag: 'SAB · 2d6 psíquico', desc: '+2d6 psíquico e salvaguarda de SAB ou o alvo não enxerga além de 1,5 m até o início do seu próximo turno.' },
+];
+
+/* ---------- Bárbaro · Arauto da Tempestade (Xanathar): ambiente da aura ---------- */
+export const STORM_AURAS: ChoiceOption[] = [
+  { id: 'desert', label: 'Deserto', tag: 'fogo', desc: 'Aura: dano de fogo a cada criatura à sua escolha na aura. 6º: resistência a fogo e acende objetos. 10º: aliados na aura ganham resistência a fogo. 14º: reação — quem te acerta leva fogo.' },
+  { id: 'sea', label: 'Mar', tag: 'elétrico', desc: 'Aura: um raio numa criatura na aura (salvaguarda de DES). 6º: resistência a elétrico e respira debaixo d’água. 10º: aliados ganham resistência a elétrico. 14º: reação — quem te acerta faz salvaguarda de FOR ou cai.' },
+  { id: 'tundra', label: 'Tundra', tag: 'frio', desc: 'Aura: PV temporários para cada criatura à sua escolha na aura. 6º: resistência a frio e congela água. 10º: aliados ganham resistência a frio. 14º: quem você acertar tem deslocamento 0 até seu próximo turno (salvaguarda de FOR).' },
+];
+
 /** Armas que podem ser kensei: simples ou marciais, sem Pesada nem Especial. */
 export const KENSEI_WEAPON_IDS = WEAPONS.filter((w) => w.weapon && !/-plus\d$/.test(w.id) && !w.weapon.properties.includes('Pesada') && !w.weapon.properties.some((p) => /especial|rede|lança de montaria/i.test(p)) && !/rede|lan[çc]a de montaria/i.test(w.name)).map((w) => w.id);
 /** Arma do Cantor da Lâmina: corpo a corpo de uma mão. */
@@ -367,6 +388,8 @@ export const CATALOGS: Record<CatalogId, ChoiceOption[]> = {
   monkTool: MONK_TOOLS,
   weapon: WEAPON_OPTIONS,
   rune: RUNES,
+  arcaneShot: ARCANE_SHOTS,
+  stormAura: STORM_AURAS,
   spell: [],
 };
 
@@ -526,6 +549,22 @@ export const SUBCLASS_CHOICES: Record<string, Record<number, ChoiceSpec[]>> = {
   },
   mastermind: {
     3: [{ key: 'mastermindLanguages', catalog: 'language', label: 'Mestre da Intriga (idiomas)', count: 2, hint: 'Dois idiomas à sua escolha. Você também é proficiente com kit de disfarce, kit de falsificação e um jogo.' }],
+  },
+  stormherald: {
+    3: [{ key: 'stormAura', catalog: 'stormAura', label: 'Aura da Tempestade', count: 1, hint: 'O ambiente da sua tempestade. Define a aura (3º), a resistência da Alma da Tempestade (6º) e os efeitos dos níveis 10 e 14.' }],
+  },
+  arcanearcher: {
+    3: [
+      { key: 'subclassSkill', catalog: 'skill', label: 'Conhecimento do Arqueiro Arcano', count: 1, only: ['arcana', 'nature'], hint: 'Proficiência em Arcanismo ou Natureza. Você também aprende o truque prestidigitação ou arte druídica (anote na aba Magias).' },
+      { key: 'arcaneShot', catalog: 'arcaneShot', label: 'Tiro Arcano', count: 2, hint: 'Efeitos mágicos para as flechas. Usos: 2 por descanso curto, 1 por turno, ao acertar (ou no disparo, nas que não pedem ataque). CD = 8 + proficiência + INT.' },
+    ],
+    7: [{ key: 'arcaneShot', catalog: 'arcaneShot', label: 'Tiro Arcano adicional', count: 1, canReplace: true }],
+    10: [{ key: 'arcaneShot', catalog: 'arcaneShot', label: 'Tiro Arcano adicional', count: 1, canReplace: true }],
+    15: [{ key: 'arcaneShot', catalog: 'arcaneShot', label: 'Tiro Arcano adicional', count: 1, canReplace: true }],
+    18: [{ key: 'arcaneShot', catalog: 'arcaneShot', label: 'Tiro Arcano adicional', count: 1, canReplace: true }],
+  },
+  cavalier: {
+    3: [{ key: 'subclassSkill', catalog: 'skill', label: 'Proficiência Adicional (Cavaleiro)', count: 1, only: ['animalHandling', 'history', 'insight', 'performance', 'persuasion'], hint: 'Uma destas perícias (o livro também permite um idioma no lugar).' }],
   },
   runeknight: {
     3: [{ key: 'runes', catalog: 'rune', label: 'Entalhador de Runas', count: 2, hint: 'Runas de gigante entalhadas no equipamento. Cada uma tem um efeito que vale sempre e outro que você invoca 1× por descanso curto (2× no 15º). CD = 8 + proficiência + CON.' }],

@@ -72,11 +72,11 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
   // Bardo das Espadas: qual Floreio de Lâmina (o número é rolado ao confirmar o dano)
   const [flourish, setFlourish] = useState<{ id: FlourishId; free: boolean } | null>(null);
   const hasOptions =
-    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish || !!avail.divineFury || !!avail.dreadAmbusher || !!avail.giantsMight || !!avail.fireRune || !!avail.hexCurse || !!avail.deftStrike || avail.kenseiShot || !!avail.songOfVictory || !!avail.deadEye;
+    !!atk.powerAttack || !!atk.versatileDie || !!avail.sneak || !!avail.divineStrike || !!avail.colossus || !!avail.foeSlayer || !!avail.smite || avail.improvedSmite || avail.hex || avail.huntersMark || !!avail.rage || !!avail.lifedrinker || maneuvers.length > 0 || stunOk || !!avail.psychicBlades || !!avail.flourish || !!avail.divineFury || !!avail.dreadAmbusher || !!avail.giantsMight || !!avail.fireRune || !!avail.hexCurse || !!avail.deftStrike || avail.kenseiShot || !!avail.songOfVictory || !!avail.deadEye || !!avail.planarWarrior || !!avail.slayersPrey;
 
   const openDamage = (crit: boolean, powered = false) => {
     // Furtivo já ligado por padrão quando ainda não foi usado neste turno
-    setChoice({ crit, sneak: !!avail.sneak && !avail.sneak.used, divineStrike: !!avail.divineStrike && !avail.divineStrike.used, lifedrinker: !!avail.lifedrinker, power: powered, divineFury: !!avail.divineFury && !avail.divineFury.used, giantsMight: !!avail.giantsMight && !avail.giantsMight.used });
+    setChoice({ crit, sneak: !!avail.sneak && !avail.sneak.used, divineStrike: !!avail.divineStrike && !avail.divineStrike.used, lifedrinker: !!avail.lifedrinker, power: powered, divineFury: !!avail.divineFury && !avail.divineFury.used, giantsMight: !!avail.giantsMight && !avail.giantsMight.used, slayersPrey: !!avail.slayersPrey && !avail.slayersPrey.used });
     setStun(false);
     setFlourish(null);
     setStage({ kind: 'damage' });
@@ -145,6 +145,9 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
     if (avail.divineFury && c.divineFury && !avail.divineFury.used) store.markTurn(char.id, 'divineFury');
     if (avail.dreadAmbusher && c.dreadAmbusher && !avail.dreadAmbusher.used) store.markTurn(char.id, 'dreadAmbusher');
     if (avail.giantsMight && c.giantsMight && !avail.giantsMight.used) store.markTurn(char.id, 'giantsMight');
+    if (avail.slayersPrey && c.slayersPrey && !avail.slayersPrey.used) store.markTurn(char.id, 'slayersPrey');
+    // Guerreiro Planar vale para um acerto só
+    if (avail.planarWarrior) store.setMark(char.id, 'planarWarrior', false);
     if (avail.deftStrike && c.deftStrike && !avail.deftStrike.used && avail.deftStrike.ki > 0) {
       store.markTurn(char.id, 'deftStrike');
       store.setResource(char.id, 'ki', avail.deftStrike.ki - 1);
@@ -391,7 +394,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
             </span>
           )}
 
-          {(avail.divineFury || avail.dreadAmbusher || avail.giantsMight || avail.deftStrike) && (
+          {(avail.divineFury || avail.dreadAmbusher || avail.giantsMight || avail.deftStrike || avail.slayersPrey) && (
             <span className="fv-atk-group">
               <small>Subclasse · 1× por turno cada</small>
               <span className="fv-atk-chips">
@@ -409,6 +412,11 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
                   chip(!!choice.giantsMight && !avail.giantsMight.used, `Poder do Gigante +1d${avail.giantsMight.die}${avail.giantsMight.used ? ' (usado)' : ''}`, () => setChoice((c) => ({ ...c, giantsMight: !c.giantsMight })), {
                     disabled: avail.giantsMight.used,
                     title: 'Cavaleiro Rúnico: enquanto o Poder do Gigante dura, um ataque por turno causa dano extra.',
+                  })}
+                {avail.slayersPrey &&
+                  chip(!!choice.slayersPrey && !avail.slayersPrey.used, `Presa do Matador +1d6${avail.slayersPrey.used ? ' (usada)' : ''}`, () => setChoice((c) => ({ ...c, slayersPrey: !c.slayersPrey })), {
+                    disabled: avail.slayersPrey.used,
+                    title: 'Matador de Monstros: o primeiro acerto de cada turno contra a criatura escolhida como presa causa +1d6. Desligue se o alvo não é a presa.',
                   })}
                 {avail.deftStrike &&
                   chip(!!choice.deftStrike && !avail.deftStrike.used, `Golpe Hábil +1d${avail.deftStrike.die} (1 ki)${avail.deftStrike.used ? ' (usado)' : ''}`, () => setChoice((c) => ({ ...c, deftStrike: !c.deftStrike })), {
@@ -440,7 +448,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
             </span>
           )}
 
-          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker || avail.hexCurse || avail.kenseiShot || avail.songOfVictory || avail.deadEye) && (
+          {(avail.hex || avail.huntersMark || avail.rage || avail.improvedSmite || avail.lifedrinker || avail.hexCurse || avail.kenseiShot || avail.songOfVictory || avail.deadEye || avail.planarWarrior) && (
             <span className="fv-atk-group">
               <small>Ligados (valem em todo acerto)</small>
               <span className="fv-atk-chips">
@@ -450,6 +458,7 @@ export function AttackActions({ char, atk, hitStyle, dmgStyle, subStyle, dmgSub 
                 {avail.improvedSmite && <span className="fv-atk-fixed">Destruição Aprimorada +1d8 radiante</span>}
                 {avail.hexCurse && chip(true, `Maldição da Lâmina +${avail.hexCurse.bonus}`, () => mark('hexCurse'), { title: 'Só contra o alvo amaldiçoado. Toque para encerrar a maldição.' })}
                 {avail.kenseiShot && <span className="fv-atk-fixed">Tiro do Kensei +1d4</span>}
+                {avail.planarWarrior && chip(true, `Guerreiro Planar +${avail.planarWarrior.dice}d8 energia`, () => mark('planarWarrior'), { title: 'Só no próximo acerto deste turno contra o alvo marcado; todo o dano vira energia. Toque para desmarcar.' })}
                 {avail.deadEye && chip(true, `Mirar +${avail.deadEye.bonus} (Alvo Observado)`, () => mark('deadEyeTarget'), { title: 'Só contra o Alvo Observado: a DES soma de novo no dano. Toque para encerrar a observação.' })}
                 {avail.songOfVictory && <span className="fv-atk-fixed">Canção da Vitória +{avail.songOfVictory.bonus}</span>}
                 {avail.lifedrinker &&
