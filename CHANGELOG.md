@@ -4,6 +4,12 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.10] — 2026-12-06
+
+### Alterado
+- **Tema Finn: vídeo novo e só no menu inicial.** Novo loop de 9,4 s, tirado do vídeo maior enviado pelo dono do personagem: trecho de 1 s até o fim, com fusão cruzada de 1,5 s no ponto em que o começo e o fim mais se parecem. O movimento segue a velocidade original, sem o "salto" a cada 5 s do loop anterior. 1280×720, 1,7 MB, sem som (`public/themes/finn/finn-loop.mp4`, pôster `finn-loop.webp`). O nome do arquivo mudou para o aparelho não reaproveitar o vídeo antigo do cache.
+- A lista de heróis e a ficha voltam ao fundo da floresta parada. A chave **Fundo animado** (Configurações > Aparência) continua valendo para o menu inicial.
+
 ## [1.1.9] — 2026-12-06
 
 ### Adicionado

@@ -2,29 +2,24 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useUiStore } from '@/store/uiStore';
 
-/** Onde o Finn aparece animado: menu inicial, lista de heróis e a ficha (não na versão de imprimir). */
-function screenOf(pathname: string): 'inicio' | 'herois' | 'ficha' | null {
-  if (pathname === '/') return 'inicio';
-  if (pathname === '/personagens') return 'herois';
-  if (/^\/ficha\/[^/]+\/?$/.test(pathname)) return 'ficha';
-  return null;
-}
+/** O Finn animado é a abertura do app: só no menu inicial. Nas outras telas, a floresta parada. */
+const SCREEN = '/';
 
-const SRC = '/themes/finn/finn-arco.mp4';
-const POSTER = '/themes/finn/finn-arco.webp';
+// nome novo a cada troca de vídeo: o aparelho não reaproveita o arquivo antigo do cache
+const SRC = '/themes/finn/finn-loop.mp4';
+const POSTER = '/themes/finn/finn-loop.webp';
 
 /**
  * Fundo animado do tema Elfo Sem Mana: Finn puxando o arco sob a lua, em loop
- * de 5 s sem emenda (810 KB, sem som). Só no tema Finn. Na ficha, um véu mais
- * escuro deixa o Finn como clima atrás dos painéis. Com "Fundo animado"
- * desligado (Configurações > Aparência; começa desligado com movimento reduzido
- * ou economia de dados), fica a imagem parada. Aba escondida: o vídeo pausa.
+ * de 9,4 s sem emenda (fusão cruzada de 1,5 s, 1,7 MB, sem som). Só no tema
+ * Finn e só no menu inicial. Com "Fundo animado" desligado (Configurações >
+ * Aparência; começa desligado com movimento reduzido ou economia de dados),
+ * fica a imagem parada. Aba escondida: o vídeo pausa.
  */
 export function FinnVideo() {
   const theme = useUiStore((s) => s.theme);
   const { pathname } = useLocation();
-  const screen = screenOf(pathname);
-  const on = theme === 'finn' && screen !== null;
+  const on = theme === 'finn' && pathname === SCREEN;
   const still = !useUiStore((s) => s.bgVideo);
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
@@ -40,7 +35,7 @@ export function FinnVideo() {
 
   if (!on) return null;
   return (
-    <div className="fv-finn-video" data-screen={screen} data-ready={ready || still ? 'true' : undefined}>
+    <div className="fv-finn-video" data-screen="inicio" data-ready={ready || still ? 'true' : undefined}>
       {still ? (
         <img src={POSTER} alt="" decoding="async" />
       ) : (

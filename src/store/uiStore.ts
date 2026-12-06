@@ -55,7 +55,7 @@ interface UiState {
   /** Dados 3D com física no lugar do dado 2D do overlay. */
   dice3d: boolean;
   toggleDice3d: () => void;
-  /** Fundo em vídeo dos temas que têm um (Finn animado): no início, nos heróis e na ficha. */
+  /** Fundo em vídeo dos temas que têm um (Finn animado no menu inicial). */
   bgVideo: boolean;
   toggleBgVideo: () => void;
   /** Crítico cinematográfico: 20 natural em tela cheia, 1 natural com tropeço. */

@@ -724,7 +724,7 @@
   background: url('/themes/finn/moldura.webp') center / 100% 100% no-repeat;
   opacity: 0.5;
 }
-/* ---- Finn animado (menu inicial e lista de heróis) ----
+/* ---- Finn animado (só no menu inicial) ----
    O vídeo entra devagar por cima da floresta parada (que fica de reserva enquanto
    carrega). O véu escurece o miolo, onde ficam o brasão e o menu, e a base; Finn,
    à esquerda, e a lua, à direita, continuam à vista. A névoa de cobre vai por cima. */
@@ -784,22 +784,6 @@
     object-position: 43% 30%;
   }
 }
-/* ficha: os painéis cobrem quase tudo; o Finn aparece nas margens e nos vãos, mais escuro */
-[data-theme='finn'] .fv-finn-video[data-screen='ficha'] :is(video, img) {
-  filter: saturate(0.75) contrast(1.02) brightness(0.8);
-}
-[data-theme='finn'] .fv-finn-video[data-screen='ficha']::before {
-  background:
-    linear-gradient(180deg, rgba(14, 15, 13, 0.5), rgba(14, 15, 13, 0.3) 35%, rgba(14, 15, 13, 0.6)),
-    linear-gradient(90deg, rgba(14, 15, 13, 0.25), transparent 25%, transparent 75%, rgba(14, 15, 13, 0.25));
-}
-/* lista de heróis: os cartões ficam por cima do Finn, então ele vira só clima de fundo */
-[data-theme='finn'] .fv-finn-video[data-screen='herois']::before {
-  background:
-    linear-gradient(90deg, rgba(14, 15, 13, 0.72), rgba(14, 15, 13, 0.5) 45%, rgba(14, 15, 13, 0.4) 75%, rgba(14, 15, 13, 0.55)),
-    linear-gradient(180deg, rgba(14, 15, 13, 0.3), transparent 30%, rgba(14, 15, 13, 0.7));
-}
-
 /* folhas secas: só do tamanho da tela (fixas), não da página inteira. Antes a camada
    tinha a altura da ficha toda e virava uma textura enorme na GPU do tablet */
 #root > [data-theme='finn']::after {
