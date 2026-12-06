@@ -780,13 +780,15 @@
     linear-gradient(180deg, rgba(14, 15, 13, 0.3), transparent 30%, rgba(14, 15, 13, 0.7));
 }
 
+/* folhas secas: só do tamanho da tela (fixas), não da página inteira. Antes a camada
+   tinha a altura da ficha toda e virava uma textura enorme na GPU do tablet */
 #root > [data-theme='finn']::after {
   content: '';
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   top: -640px;
-  height: calc(100% + 640px);
+  height: calc(100vh + 640px);
   z-index: 11;
   pointer-events: none;
   opacity: 0.35;
@@ -806,6 +808,18 @@
 @keyframes finnLeaves {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-90px, 640px, 0); }
+}
+/* modo leve (tablet modesto): o fundo fica parado e as folhas, quietas no lugar */
+[data-perf='lite'] [data-theme='finn'] .fv-bg-scene {
+  inset: 0 !important;
+  animation: none;
+  will-change: auto;
+}
+[data-perf='lite'] #root > [data-theme='finn']::after {
+  top: 0;
+  height: 100vh;
+  animation: none;
+  will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-theme='finn'] .fv-bg-scene {

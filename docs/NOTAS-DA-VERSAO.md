@@ -1,5 +1,13 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.8 — 06/12/2026
+
+A ficha ficou mais leve em tablets como o **Galaxy Tab S6 Lite**.
+
+- **Modo leve automático:** em aparelhos com pouca memória, a ficha desliga sozinha os efeitos que ficam redesenhando a tela (partículas, desfoque e "respiração" do fundo). O visual continua o mesmo, mas a rolagem fica lisa e a bateria dura mais.
+- **Abas mais rápidas:** a aba tocada acende na hora, e Retrato e Diário já ficam baixados enquanto você joga.
+- **Abertura mais rápida:** as imagens do menu ficaram bem menores.
+
 ## Versão 1.1.7 — 05/12/2026
 
 O tema **Elfo Sem Mana** ganhou vida e acabamento.

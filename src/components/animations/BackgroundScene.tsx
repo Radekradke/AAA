@@ -2,6 +2,7 @@ import { ParticleField } from './ParticleField';
 import { RuneDrift } from './RuneDrift';
 import { useTheme } from '@/lib/useTheme';
 import { FinnVideo } from './FinnVideo';
+import { isLitePerf } from '@/lib/devicePerf';
 
 /**
  * Cena de fundo de toda tela: escurecimento na cor do clima, a luz própria do
@@ -32,7 +33,7 @@ export function BackgroundScene() {
       {/* temas chapados (Ouro Velho) não têm partículas nem runas */}
       {motif !== 'none' && (
         <>
-          <RuneDrift count={9} />
+          <RuneDrift count={isLitePerf() ? 4 : 9} />
           <ParticleField />
         </>
       )}

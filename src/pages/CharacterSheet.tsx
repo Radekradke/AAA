@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { toast } from '@/store/feedbackStore';
 import { itemGrantedSpells } from '@/engine/spellcasting';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -25,6 +25,7 @@ import { useUiStore } from '@/store/uiStore';
 import { mayAutoShow } from '@/services/onboardingSync';
 import { loadDice3d } from '@/lib/dice3d';
 import { downloadCharacterJson } from '@/lib/exportCharacter';
+import { prefetchOnIdle } from '@/lib/prefetch';
 
 // diário puxa handouts/NPCs da mesa (código e estilos do palco): só quando a aba abre
 const SheetHistoryModal = lazy(() => import('@/components/sheet/SheetHistoryModal').then((m) => ({ default: m.SheetHistoryModal })));
@@ -51,6 +52,9 @@ export function CharacterSheet() {
   const [history, setHistory] = useState(false);
 
   const derived = useMemo(() => (char ? deriveCharacter(char) : null), [char]);
+  // a aba tocada acende na hora; o conteúdo novo vem logo atrás, sem travar o toque
+  // (no tablet, a aba Combate leva alguns décimos de segundo para montar)
+  const deferredTab = useDeferredValue(tab);
 
   // dados 3D: pré-carrega em segundo plano (a 1ª rolagem já sai em 3D)
   const dice3d = useUiStore((s) => s.dice3d);
@@ -65,6 +69,9 @@ export function CharacterSheet() {
     const id = setTimeout(warm, 1200);
     return () => clearTimeout(id);
   }, [dice3d]);
+
+  // Retrato e Diário: o pedaço de cada aba já vem no ócio (trocar de aba não espera a rede)
+  useEffect(() => prefetchOnIdle('retrato', 'diario'), []);
 
   // toda rolagem feita com esta ficha aberta entra no histórico dela
   const setActiveChar = useUiStore((s) => s.setActiveChar);
@@ -109,6 +116,7 @@ export function CharacterSheet() {
   // a aba Magias aparece para conjuradores e para quem tem magias de itens ou talentos
   const isCaster = derived.isCaster || itemGrantedSpells(char).length > 0;
   const activeTab = tab === 'magias' && !isCaster ? 'ficha' : tab;
+  const contentTab = deferredTab === 'magias' && !isCaster ? 'ficha' : deferredTab;
 
   const exportJson = () => {
     downloadCharacterJson(char);
@@ -128,7 +136,7 @@ export function CharacterSheet() {
   };
 
   const renderTab = () => {
-    switch (activeTab) {
+    switch (contentTab) {
       case 'mesa': return <TabMesa char={char} derived={derived} goTab={setTab} />;
       case 'evoluir': return <TabEvoluir char={char} derived={derived} />;
       case 'combate': return <TabCombate char={char} derived={derived} />;
@@ -175,7 +183,7 @@ export function CharacterSheet() {
         }}
       >
         {/* na Mesa, o painel de vitais já traz CA/iniciativa/etc. — o cabeçalho fica só com a identidade */}
-        <SheetHeader char={char} derived={derived} compact={activeTab === 'mesa' || activeTab === 'retrato'} onShare={() => setSharing(true)} onRules={openRules} onLevelUp={openLevelUp} />
+        <SheetHeader char={char} derived={derived} compact={contentTab === 'mesa' || contentTab === 'retrato'} onShare={() => setSharing(true)} onRules={openRules} onLevelUp={openLevelUp} />
 
         <div className="fv-desktop-only">
           <SheetTabs active={activeTab} onSelect={setTab} isCaster={isCaster} />

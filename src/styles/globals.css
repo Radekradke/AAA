@@ -197,6 +197,18 @@ svg:not([data-free]) {
     transform: scale(1.012);
   }
 }
+/* modo leve (tablets modestos, ver src/lib/devicePerf.ts): sem pulsar e sem desfoque por trás */
+[data-perf='lite'] .animate-breathe {
+  animation: none;
+}
+[data-perf='lite'] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* sem o desfoque, a barra do topo fica opaca (o texto rolado não aparece por trás) */
+html[data-perf='lite'][data-theme] .fv-topbar.is-scrolled {
+  background: var(--bg);
+}
 
 /* runas flutuando e subindo lentamente pela cena */
 @keyframes runeFloat {
