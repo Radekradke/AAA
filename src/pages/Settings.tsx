@@ -79,6 +79,8 @@ export function Settings() {
   const sound = useUiStore((s) => s.sound);
   const toggleSound = useUiStore((s) => s.toggleSound);
   const dice3d = useUiStore((s) => s.dice3d);
+  const bgVideo = useUiStore((s) => s.bgVideo);
+  const toggleBgVideo = useUiStore((s) => s.toggleBgVideo);
   const shortcuts = useUiStore((s) => s.shortcuts);
   const discordWebhook = useUiStore((s) => s.discordWebhook);
   const setDiscordWebhook = useUiStore((s) => s.setDiscordWebhook);
@@ -168,6 +170,11 @@ export function Settings() {
             própria (layout, formas, fontes e o dado), com paleta clara e escura.
           </p>
           <ThemeGrid />
+          {theme === 'finn' && (
+            <Row title="Fundo animado" hint="Finn puxando o arco no fundo do início, dos heróis e da ficha. Desligado, fica a imagem parada (gasta menos bateria).">
+              <Switch on={bgVideo} label="Fundo animado" onToggle={toggleBgVideo} />
+            </Row>
+          )}
         </section>
 
         <section id="cfg-som" className="fv-panel fv-set-card" aria-labelledby="cfg-som-t">

@@ -172,3 +172,7 @@ body .fv-mesa .fv-mesa-rest.is-long {
   color: var(--color-metal);
   background: color-mix(in srgb, var(--color-metal) 8%, transparent);
 }
+.fv-hpq:disabled {
+  cursor: default;
+  opacity: 0.38;
+}

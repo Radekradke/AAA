@@ -140,6 +140,8 @@ export interface CharacterState {
   /** Mago: copia uma magia para o grimório pagando ouro. */
   copySpell: (id: string, spellId: string, cost: number, classId?: string) => void;
   setResource: (id: string, resId: string, value: number) => void;
+  /** Vantagens guardadas (0 a 99): contador livre, a mesa decide o efeito. */
+  setStoredAdvantages: (id: string, value: number) => void;
   spendHitDie: (id: string, die?: number) => void;
   setDeathSave: (id: string, type: 'success' | 'fail', n: number) => void;
   shortRest: (id: string) => void;

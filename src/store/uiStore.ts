@@ -55,6 +55,9 @@ interface UiState {
   /** Dados 3D com física no lugar do dado 2D do overlay. */
   dice3d: boolean;
   toggleDice3d: () => void;
+  /** Fundo em vídeo dos temas que têm um (Finn animado): no início, nos heróis e na ficha. */
+  bgVideo: boolean;
+  toggleBgVideo: () => void;
   /** Crítico cinematográfico: 20 natural em tela cheia, 1 natural com tropeço. */
   cinematics: boolean;
   toggleCinematics: () => void;
@@ -159,6 +162,10 @@ export function historyFor(history: RollResult[], charId: string | null | undefi
 let _rollTimer: ReturnType<typeof setTimeout> | null = null;
 let _modeBeforeInspiration: RollMode = 'normal';
 
+function saveDataOn(): boolean {
+  return typeof navigator !== 'undefined' && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+}
+
 function prefersReducedMotion(): boolean {
   try {
     return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -235,6 +242,12 @@ export const useUiStore = create<UiState>()(
         set((s) => ({ dice3d: !s.dice3d }));
       },
 
+      // mesmo critério do 3D: quem pediu menos animação (ou economia de dados) começa parado;
+      // a chave em Configurações > Aparência liga mesmo assim
+      bgVideo: !prefersReducedMotion() && !saveDataOn(),
+      toggleBgVideo() {
+        set((s) => ({ bgVideo: !s.bgVideo }));
+      },
       cinematics: true,
       toggleCinematics() {
         set((s) => ({ cinematics: !s.cinematics, cinematic: null }));
@@ -356,7 +369,7 @@ export const useUiStore = create<UiState>()(
       },
       // tema + linha do tempo das rolagens (a sessão sobrevive a um F5);
       // rolagem em destaque e partículas são efêmeras
-      partialize: (s) => ({ theme: s.theme, modes: s.modes, history: s.history, dice3d: s.dice3d, shortcuts: s.shortcuts, discordWebhook: s.discordWebhook, packs: s.packs, onboarded: s.onboarded, toursSeen: s.toursSeen, tipsOff: s.tipsOff, cinematics: s.cinematics, keepAwake: s.keepAwake, physicalDice: s.physicalDice }),
+      partialize: (s) => ({ theme: s.theme, modes: s.modes, history: s.history, dice3d: s.dice3d, bgVideo: s.bgVideo, shortcuts: s.shortcuts, discordWebhook: s.discordWebhook, packs: s.packs, onboarded: s.onboarded, toursSeen: s.toursSeen, tipsOff: s.tipsOff, cinematics: s.cinematics, keepAwake: s.keepAwake, physicalDice: s.physicalDice }),
     },
   ),
 );

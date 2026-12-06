@@ -12,6 +12,9 @@ const LOADERS = {
   // baixar aqui só põe no cache, as rotas instalam ao abrir
   rules: () => import('@/store/character/heavy'),
   icons: () => import('@/components/ui/gameIcons'),
+  // abas da ficha baixadas sob demanda: com a ficha aberta, vêm no ócio
+  retrato: () => import('@/components/sheet/TabRetrato'),
+  diario: () => import('@/components/sheet/TabDiario'),
 } as const;
 
 export type PrefetchKey = keyof typeof LOADERS;

@@ -106,6 +106,17 @@
     url('/themes/finn/cantoneira.svg') left top / 64px 64px no-repeat,
     url('/themes/finn/cantoneira-fim.svg') right bottom / 64px 64px no-repeat;
 }
+/* aba Jogar (colunas tipo masonry): o losango e as cantoneiras saem 9px acima do painel.
+   No painel que abre uma coluna, o navegador jogava esse pedaço para o pé da coluna
+   anterior (um losango solto no fim da tela). Como bloco em linha, o painel leva a
+   margem de cima junto e o enfeite fica na coluna dele. */
+[data-theme='finn'] .fv-masonry > * {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+  margin-top: 10px;
+  margin-bottom: max(2px, calc(clamp(12px, 1.4vw, 16px) - 10px));
+}
 /* no topo, no lugar do fio dourado: o centro do divisor (losango com a gema verde) */
 [data-theme='finn'] .fv-panel::after,
 [data-theme='finn'] .fv-surface::after {
@@ -773,6 +784,15 @@
     object-position: 43% 30%;
   }
 }
+/* ficha: os painéis cobrem quase tudo; o Finn aparece nas margens e nos vãos, mais escuro */
+[data-theme='finn'] .fv-finn-video[data-screen='ficha'] :is(video, img) {
+  filter: saturate(0.75) contrast(1.02) brightness(0.8);
+}
+[data-theme='finn'] .fv-finn-video[data-screen='ficha']::before {
+  background:
+    linear-gradient(180deg, rgba(14, 15, 13, 0.5), rgba(14, 15, 13, 0.3) 35%, rgba(14, 15, 13, 0.6)),
+    linear-gradient(90deg, rgba(14, 15, 13, 0.25), transparent 25%, transparent 75%, rgba(14, 15, 13, 0.25));
+}
 /* lista de heróis: os cartões ficam por cima do Finn, então ele vira só clima de fundo */
 [data-theme='finn'] .fv-finn-video[data-screen='herois']::before {
   background:
@@ -780,13 +800,15 @@
     linear-gradient(180deg, rgba(14, 15, 13, 0.3), transparent 30%, rgba(14, 15, 13, 0.7));
 }
 
+/* folhas secas: só do tamanho da tela (fixas), não da página inteira. Antes a camada
+   tinha a altura da ficha toda e virava uma textura enorme na GPU do tablet */
 #root > [data-theme='finn']::after {
   content: '';
-  position: absolute;
+  position: fixed;
   left: 0;
   right: 0;
   top: -640px;
-  height: calc(100% + 640px);
+  height: calc(100vh + 640px);
   z-index: 11;
   pointer-events: none;
   opacity: 0.35;
@@ -806,6 +828,18 @@
 @keyframes finnLeaves {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-90px, 640px, 0); }
+}
+/* modo leve (tablet modesto): o fundo fica parado e as folhas, quietas no lugar */
+[data-perf='lite'] [data-theme='finn'] .fv-bg-scene {
+  inset: 0 !important;
+  animation: none;
+  will-change: auto;
+}
+[data-perf='lite'] #root > [data-theme='finn']::after {
+  top: 0;
+  height: 100vh;
+  animation: none;
+  will-change: auto;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-theme='finn'] .fv-bg-scene {

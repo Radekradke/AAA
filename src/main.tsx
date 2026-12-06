@@ -6,6 +6,7 @@ import { App } from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { installGlobalErrorHandlers } from './lib/errorReporter';
 import { installCardTilt } from './lib/cardTilt';
+import { installPerfMode } from './lib/devicePerf';
 import { useUiStore } from './store/uiStore';
 import './styles/fonts';
 import './styles/tokens.css';
@@ -40,6 +41,8 @@ else {
 
 // erros fora do React (eventos, promessas) e código antigo após atualização
 installGlobalErrorHandlers();
+// modo leve em aparelhos modestos (tablets de 4 GB): antes do primeiro desenho
+installPerfMode();
 installCardTilt();
 
 function render() {

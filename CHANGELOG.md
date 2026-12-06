@@ -4,6 +4,32 @@ Mudanças do Ficha Viva por versão. Formato baseado em [Keep a Changelog](https
 
 ## [Não lançado]
 
+## [1.1.9] — 2026-12-06
+
+### Adicionado
+- **Vantagens guardadas** na aba Jogar (painel Recursos & Descanso): um contador livre para vantagens que o mestre dá e o jogador gasta depois. "+" guarda uma, "Usar" gasta uma (com Desfazer no aviso). A ficha só conta; como cada uma funciona é regra da mesa. Fica em `combat.storedAdvantages` (0 a 99) e não some nos descansos.
+- **Configurações > Aparência > Fundo animado** (no tema Finn): liga ou desliga o vídeo. Começa desligado para quem pediu menos movimento ao sistema ou usa economia de dados, e a chave liga mesmo assim.
+
+### Alterado
+- **Tema Finn: o vídeo também toca na ficha**, com véu mais escuro, para o Finn aparecer nas margens e nos vãos sem atrapalhar a leitura. A versão de imprimir continua sem vídeo.
+
+### Corrigido
+- **Tema Finn, aba Jogar:** um losango e pedaços de cantoneira apareciam soltos no fim das colunas. Eram o enfeite do topo do painel que abria a coluna seguinte, que o navegador jogava para o pé da anterior. Agora cada painel leva o enfeite junto.
+- O "+" do nível e o selo de regras voltam a rolar até o ponto certo da aba Evoluir com a troca de aba adiada.
+
+## [1.1.8] — 2026-12-06
+
+### Alterado
+- **Modo leve automático para tablets modestos** (pensado no Galaxy Tab S6 Lite: 4 GB de RAM, GPU de entrada). Liga sozinho com `deviceMemory <= 4`, `hardwareConcurrency <= 4` ou economia de dados e fica em `<html data-perf="lite">` (`src/lib/devicePerf.ts`; para testar, `localStorage['fv-perf']` = `lite` ou `full`). O visual é o mesmo; saem os efeitos que redesenham a tela sem parar:
+  - partículas do fundo a 30 quadros por segundo, na resolução CSS e com no máximo 24 pontos;
+  - 4 runas flutuando em vez de 9;
+  - sem a "respiração" do fundo e do cabeçalho, sem o vaivém das folhas do tema Finn;
+  - sem desfoque por trás dos painéis (a barra do topo fica opaca ao rolar).
+  - Medido com CPU 4× mais lenta: ficha parada de 36 para 60 quadros por segundo, rolagem de 34 ms para 17 ms por quadro.
+- **Troca de aba da ficha:** a aba tocada acende na hora e o conteúdo vem logo atrás (`useDeferredValue`); as abas Retrato e Diário são baixadas em segundo plano com a ficha aberta.
+- Tema Finn: a camada de folhas passa a cobrir só a tela (`position: fixed`), não a altura inteira da ficha.
+- Imagens mais leves: emblema do dragão de 347 KB para 58 KB (640 px, tons de cinza) e pôster do vídeo do Finn de 110 KB para 67 KB.
+
 ## [1.1.7] — 2026-12-05
 
 ### Adicionado

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useUiStore } from '@/store/uiStore';
 import { useTheme } from '@/lib/useTheme';
+import { isLitePerf } from '@/lib/devicePerf';
 import { hexA } from '@/lib/color';
 
 /** Brilho redondo pré-desenhado: 1 gradiente por cor em vez de 1 por partícula a cada quadro. */
@@ -74,9 +75,13 @@ export function ParticleField() {
     if (st.reduced) return;
     let sprite: HTMLCanvasElement | null = null;
     let spriteColor = '';
+    // modo leve (tablet modesto): brilhos desfocados não perdem nada na resolução CSS,
+    // e 30 quadros por segundo bastam para eles subirem suaves
+    const lite = isLitePerf();
+    let last = 0;
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = lite ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       st.w = canvas.clientWidth;
       st.h = canvas.clientHeight;
       canvas.width = st.w * dpr;
@@ -86,15 +91,19 @@ export function ParticleField() {
     size();
     window.addEventListener('resize', size);
 
-    const tick = () => {
+    const tick = (now: number) => {
       st.raf = requestAnimationFrame(tick);
+      if (lite) {
+        if (now - last < 32) return;
+        last = now;
+      }
       const { w, h } = st;
       ctx.clearRect(0, 0, w, h);
 
       const inten = st.intensity;
       const base = st.touch ? 0.16 : 0.32;
       const rate = base + inten * 0.9;
-      const max = st.touch ? 42 : 82;
+      const max = lite ? 24 : st.touch ? 42 : 82;
 
       if (st.parts.length < max && Math.random() < rate) {
         st.parts.push({

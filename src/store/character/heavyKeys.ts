@@ -66,6 +66,7 @@ export const HEAVY_ACTIONS = [
   'setNotes',
   'setPortent',
   'setResource',
+  'setStoredAdvantages',
   'setTempHp',
   'setToolAbility',
   'shortRest',
