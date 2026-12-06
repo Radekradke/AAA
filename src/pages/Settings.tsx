@@ -171,7 +171,7 @@ export function Settings() {
           </p>
           <ThemeGrid />
           {theme === 'finn' && (
-            <Row title="Fundo animado" hint="Finn puxando o arco no fundo do início, dos heróis e da ficha. Desligado, fica a imagem parada (gasta menos bateria).">
+            <Row title="Fundo animado" hint="Finn puxando o arco no fundo do menu inicial. Desligado, fica a imagem parada (gasta menos bateria).">
               <Switch on={bgVideo} label="Fundo animado" onToggle={toggleBgVideo} />
             </Row>
           )}

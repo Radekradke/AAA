@@ -1,5 +1,9 @@
 # Novidades do Ficha Viva
 
+## Versão 1.1.10 — 06/12/2026
+
+- **Finn animado novo, só na abertura:** o vídeo do menu inicial agora é mais longo e com a volta suave, sem o pulo que aparecia a cada poucos segundos. Nas outras telas, o fundo da floresta fica parado.
+
 ## Versão 1.1.9 — 06/12/2026
 
 - **Vantagens guardadas:** na aba Jogar, em Recursos & Descanso, anote as vantagens que o mestre der (botão "+") e gaste quando quiser ("Usar"). A ficha só guarda a quantidade; como cada uma funciona, vocês decidem na mesa. Elas não somem no descanso.
